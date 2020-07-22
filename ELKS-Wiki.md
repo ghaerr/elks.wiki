@@ -1,18 +1,18 @@
-The ELKS Wiki (under construction).
+(This page under construction).
 
 ## How to use ELKS
 
 1. [Binaries](#Binaries)
     - [Images]()
-2. [Building](##Building)
+2. [Building](#Building)
     - [Toolchain]()
     - [Configuration Options]()
-3. [Booting](##Booting)
+3. [Booting](#Booting)
     - [Boot Options]()
     - [Serial Console]()
     - [QEMU]()
     - [Hard Drives]()
-4. [Logins](##Logins)
+4. [Logins](#Logins)
     - [Switching run levels]()
     - [Initial startup run level]()
     - [Single user run levels 1-2]()
