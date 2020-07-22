@@ -14,9 +14,9 @@ The ELKS Wiki (under construction).
     - [Hard Drives]()
 4. [Logins](##Logins)
     - [Switching run levels]()
-    - [Init startup run level]()
-    - [Single user run levels]()
-    - [Multi user, multi console run levels]()
+    - [Initial startup run level]()
+    - [Single user run levels 1-2]()
+    - [Multi user, multi console run levels 3-6]()
     - [Login device management]()
     - [sh vs sash]()
 5. [Serial Connectivity](#Serial-Connectivity)
@@ -67,7 +67,7 @@ The system can be switched to a new run level by specifying the new run level to
 
 #### Initial startup run level
 
-The first line in the file /etc/inittab specifies the boot run level. By default, it is set to single user:
+The first line in the file /etc/inittab specifies the boot run level. By default, it is set to single user console (run level 1):
 
     id:1:initdefault:
 
@@ -76,6 +76,10 @@ The first line in the file /etc/inittab specifies the boot run level. By default
 Additional lines in /etc/inittab specify which commands to run for a series of run levels. For instance, the following line specifies to run `/bin/getty` (the program that prints 'login:') on /dev/ttyS1 at 9600 baud, for run levels 4 and 6:
 
     s1:46:respawn:/bin/getty /dev/ttyS1 9600
+
+#### sh vs sash shells
+
+Two shells are available on ELKS. The standard shell `sh` is used when logging in as 'root', and provides a BASH-compatible scripting shell with modern capabilities including line editing using the arrow keys and TAB command completion. An alternative shell, `sash` (Stand Alone Shell), is provided for smaller-footprint use and is available when logging in as 'toor'. The file /etc/passwd specifies which shell to run based on login name.
 
 
 ### Serial-Connectivity
@@ -87,5 +91,4 @@ Additional lines in /etc/inittab specify which commands to run for a series of r
 ### Filesystems
 
 ### Useful-Commands
-
 
