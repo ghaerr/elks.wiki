@@ -47,6 +47,8 @@ The ELKS Wiki (under construction).
 ### Logins
 
 ELKS supports single-user operation, as well as allowing multiple logins over the serial ports as well as virtual consoles.
+Virtual consoles all run on the main system display and can be switched between by using the ALT-Fnkey keyboard sequence, for instance ALT-F2 will switch to virtual console 2, which will have another login, if running in a multiuser run level.
+
 Each mode of operation is called a run level and is assigned a number from 1 through 6, and the file `/etc/inittab` specifies which serial port or virtual console should be used for the login, along with some other parameters. The ELKS run levels are:
 
 Run Level | Description | Device(s)
@@ -85,6 +87,5 @@ Additional lines in /etc/inittab specify which commands to run for a series of r
 ### Filesystems
 
 ### Useful-Commands
-
 
 
