@@ -13,10 +13,11 @@ The ELKS Wiki (under construction).
     - [QEMU]()
     - [Hard Drives]()
 4. [Logins](##Logins)
-    - [Init startup mode]()
-    - [Single user modes]()
-    - [Multi user/Multi console]()
-    - [Getty management]()
+    - [Switching run levels]()
+    - [Init startup run level]()
+    - [Single user run levels]()
+    - [Multi user, multi console run levels]()
+    - [Login device management]()
     - [sh vs sash]()
 5. [Serial Connectivity](#Serial-Connectivity)
     - [Logins]()
@@ -45,6 +46,36 @@ The ELKS Wiki (under construction).
 
 ### Logins
 
+ELKS supports single-user operation, as well as allowing multiple logins over the serial ports as well as virtual consoles.
+Each mode of operation is called a run level and is assigned a number from 1 through 6, and the file `/etc/inittab` specifies which serial port or virtual console should be used for the login, along with some other parameters. The ELKS run levels are:
+
+Run Level | Description | Device(s)
+-- | -- | --
+1 | Single User Console | tty1 only
+2 | Single User Serial | ttyS0 only
+3 | Multiuser Console and Serial | tty1,ttyS0
+4 | Multiuser Serial | ttyS0,ttyS1
+5 | Multiuser Console | tty1,tty2,tty3
+6 | Multiuser All | tty1,tty2,tty3,ttyS0,ttyS1
+
+#### Switching run levels
+
+The system can be switched to a new run level by specifying the new run level to init, e.g. `init 3` will switch to multiuser serial.
+
+
+#### Initial startup run level
+
+The first line in the file /etc/inittab specifies the boot run level. By default, it is set to single user:
+
+    id:1:initdefault:
+
+#### Login Device Management
+
+Additional lines in /etc/inittab specify which commands to run for a series of run levels. For instance, the following line specifies to run `/bin/getty` (the program that prints 'login:') on /dev/ttyS1 at 9600 baud, for run levels 4 and 6:
+
+    s1:46:respawn:/bin/getty /dev/ttyS1 9600
+
+
 ### Serial-Connectivity
 
 ### Networking
@@ -54,7 +85,6 @@ The ELKS Wiki (under construction).
 ### Filesystems
 
 ### Useful-Commands
-
 
 
 
