@@ -35,6 +35,7 @@ The ELKS Wiki (under construction).
    - [Minix native filesystem]()
    - [FAT MSDOS compatible filesystem]()
    - [Hard disk partitions]()
+9. [Useful Commands](#Useful-Commands)
 
 ### Binaries
 
@@ -51,6 +52,9 @@ The ELKS Wiki (under construction).
 ### Processes-and-Memory
 
 ### Filesystems
+
+### Useful-Commands
+
 
 
 
