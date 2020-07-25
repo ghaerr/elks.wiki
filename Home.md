@@ -197,6 +197,78 @@ After starting networking, the `netstat` and `arp` commands will display network
 
 ### Processes-and-Memory
 
+#### ps
+
+Details on ELKS internal process status can be seen by running the ps command:
+```
+# ps
+  PID   GRP  TTY USER STAT CSEG DSEG  HEAP   FREE   SIZE COMMAND
+    1     0      root    S 2eb2 305c  3072   2016  15584 /bin/init 
+    7     7    1 root    S 36c8 3865     0   1967  13056 /bin/getty /dev/tty1 
+    8     8   S0 root    S 3d06 484f  1166   6818  64896 -/bin/sh 
+    9     8   S0 root    R 39f8 3280  1024   5952  18624 ps 
+```
+This display shows process 1 `/bin/init`, which reads the /etc/inittab file and controls ELKS run levels. A `getty` process is running on /dev/tty1 (the console), which displays a 'login:' prompt and is awaiting a login. A login shell '-/bin/sh' is running on ttyS0.
+
+The labels are PID and GRP for process ID and group, TTY shows the controlling terminal, USER is the user ID of the process, and the STAT column shows the process run status:
+```
+R running
+S sleeping (waiting on read or child exit, etc)
+s uninterruptible sleeping
+T stopped
+Z zombie (exited with saved exit status for parent)
+E exiting
+```
+
+The HEAP and FREE columns show the process heap usage and (free) stack available, which are useful for tuning using the `chmem` command, explained below.
+
+#### meminfo
+
+ELKS internal memory usage is displayed via meminfo:
+```
+# meminfo
+  HEAP   TYPE  SIZE    SEG   TYPE    SIZE  CNT
+  eb8a   SEG     12   1eb2   BUF    65536    1
+  eb9e   SEG     12   2eb2   CSEG    6816    1
+  ebb2   SEG     12   305c   DSEG    8768    1
+  ebc6   SEG     12   3280   DSEG   12112    1
+  ebda   free    12
+  ebee   SEG     12   36c8   CSEG    6608    1
+  ec02   TTY    128
+  ec8a   TTY     64
+  ecd2   SEG     12   3865   DSEG    6448    1
+  ece6   SEG     12   39f8   CSEG    4576    1
+  ecfa   TTY   1024
+  f102   TTY     64
+  f14a   SEG     12   3b16   free    7936    0
+  f15e   SEG     12   3d06   CSEG   46224    1
+  f172   SEG     12   484f   DSEG   18672    1
+  f186   SEG     12   4cde   free  339488    0
+  f19a   SEG     12   3575   free    5424    0
+  f1ae   free  3666
+  Total heap   5246     Total mem  528608
+  Memory usage  517KB total,  172KB used,  345KB free
+```
+The HEAP column shows the kernel local heap address, memory segment type and size. Type SEG is a main memory segment, used for code (CSEG) and data (DSEG), and BUF (level 2 cache external file buffers). TTY segments are the variable-sized TTY (console, serial and PTY) input/output queues. The last lines show the total kernel local heap use, total memory installed, used and free.
+
+#### chmem
+
+ELKS is designed to use small, separate heap and stack areas for minimum RAM usage. The default heap and stack sizes are 2k bytes. The `chmem` command is useful for working with `ps` output to set and show the heap and stack usage for any process. To show the a programs settings, run chmem with no arguments:
+```
+# chmem /bin/vi
+ TEXT   DATA    BSS   HEAP  STACK  TOTDATA  TOTAL
+62400   7008  26336      0      0    41536 103936 /bin/vi
+```
+
+The HEAP and STACK displayed as 0 indicate the system should use the default settings (2k each) for those values.
+
+The following shows telnetd using a smaller heap and stack of 1k bytes:
+```
+# chmem /bin/telnetd
+ TEXT   DATA    BSS   HEAP  STACK  TOTDATA  TOTAL
+ 5856    368   3568   1024   1024     5984  11840 /bin/telnetd
+```
+
 ### Filesystems
 
 ### Useful-Commands
