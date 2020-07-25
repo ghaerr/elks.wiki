@@ -8,9 +8,9 @@
     - [Toolchain]()
     - [Configuration Options]()
 3. [Booting](#Booting)
-    - [Boot Options]()
-    - [Serial Console]()
-    - [QEMU]()
+    - [Boot options]()
+    - [Serial console]()
+    - [QEMU boot]()
     - [Hard Drives]()
 4. [Logins](#Logins)
     - [Switching run levels]()
@@ -44,6 +44,16 @@
 ### Building
 
 ### Booting
+
+ELKS is booted by copying one of the floppy or hard disk images produced during the build directly to the media (usually using 'dd'), and can also be booted virtually using a PC emulator such as `qemu`. Both the native filesystem format Minix (v1) as well as FAT (MSDOS) are supported, for both floppy disk, USB FAT and hard disks. The ELKS build process automatically adds the appropriate boot sector into the created image.oot 
+
+#### Boot options
+
+When ELKS boots, the boot sector searches for /Linux on the root filesystem and loads it. It also searches for the file /bootopts, which contains boot options. Currently, the only boot option is Serial Console, which will displays all kernel messages to the serial port, which is very useful for debugging. This options is set by setting the contents of the file /bootopts to the string "serial".
+
+#### QEMU boot
+
+The provided shells script qemu.sh can be used to boot ELKS with any of the ELKS-produced disk images. This script is also used to redirect the serial port to the shell as well as provide additional images to mount after boot. See qemu.sh for more details.
 
 ### Logins
 
@@ -146,6 +156,9 @@ $ ktcp -b -p eth 10.0.2.15 10.0.2.2 255.255.255.0     [start ethernet networking
 $ ktcp -b -p slip 10.0.2.15 10.0.2.2 255.255.255.0    [start slip networking]
 $ telnetd                                             [start telnetd]
 ```
+
+A shell script 'slattach.sh' is provided to help configure a remote Linux system for SLIP or CSLIP connectivity with ELKS.
+
 
 #### Netstat and Arp
 
