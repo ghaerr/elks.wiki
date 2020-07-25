@@ -84,7 +84,7 @@ When ELKS boots, the boot sector searches for /Linux on the root filesystem and 
 
 #### QEMU boot
 
-The provided shell script qemu.sh can be used to boot ELKS with any of the ELKS-produced disk images. This script is also used to redirect the serial port to the shell as well as provide additional images to mount after boot. See qemu.sh for more details. Running `./qemu.sh` will run QEMU with the default options and boot the file 'images/fd1440.bin'.
+The provided shell script qemu.sh can be used to boot ELKS with any of the ELKS-produced disk images. This script is also used to redirect the serial port to the shell as well as provide additional images to mount after boot. See qemu.sh for more details, and uncomment the desired IMAGE= for the desired disk image. Running `./qemu.sh` will run QEMU with the default options and boot the file 'images/fd1440.bin'.
 
 ### Logins
 
@@ -296,6 +296,17 @@ The following shows telnetd using a smaller heap and stack of 1k bytes:
 ```
 
 ### Filesystems
+
+The native filesystem for ELKS is Minix v1, which support 14 character filenames. In addition, MSDOS FAT12, FAT16 and FAT32 filesystems are supported, with VFAT long filename support. The block device for mounting filesystems is /dev/bda for the first hard drive, and /dev/bdb for the second. Partitioned filesystems 1-4 are accessed by appending the digit to the block device, e.g. partition 2 on the first drive would be /dev/bda2. Floppy drives are /dev/fd0 for first floppy, and /dev/fd1 the second.
+
+To mount a filesystem after booting ELKS, use the `mount` command and specify the filesystem type, e.g.:
+
+```
+# mount /dev/fd1 /mnt          [mount MINIX floppy B on /mnt]
+# mount /dev/bda1 /mnt         [mount MINIX partition 1 on /mnt]
+# mount -t msdos /dev/fd1 /mnt [mount FAT floppy B on /mnt]
+```
+Be sure to `sync` the data on drives before rebooting, and use `umount /dev/fd1` to unmount (eject) the floppy after use.
 
 ### Useful-Commands
 
