@@ -22,10 +22,11 @@
 5. [Serial Connectivity](#Serial-Connectivity)
     - [Logins]()
     - [Mouse]()
+    - [QEMU]()
 6. [Networking](#Networking)
-    - [Ethernet]()
-    - [SLIP]()
     - [Starting networking with net start]()
+    - [Ethernet]()
+    - [Serial SLIP/CSLIP]()
     - [ktcp Options]()
     - [Netstat / Arp]()
 7. [Processes and Memory](#Processes-and-Memory)
@@ -85,6 +86,41 @@ Two shells are available on ELKS. The standard shell `sh` is used when logging i
 ### Serial-Connectivity
 
 ### Networking
+
+ELKS supports TCP/IP networking via a sockets library in the kernel and a user mode networking stack `ktcp`. NE2K-compatible network cards are supported for ethernet networking, and serial connectivity via SLIP and CSLIP. Networking is started via the `net` script either at system start in `/etc/rc.d/rc.sys` or via the command line.
+
+#### Starting networking with net start
+
+Ethernet, SLIP and CSLIP link layers and the networking stack can be started quickly using the /bin/net shell script, which allows for specifying the link layer, and serial port and baud rate for SLIP/CSLIP. The default addresses of IP 10.0.2.15, gateway 10.0.2.2 and net mask 255.255.255.0 are used, but can be modified in the /bin/net script, as well as the default serial device and baud rate. Following is the usage for `net` as well as several examples:
+
+```
+net [start|stop] [eth|slip|cslip] [baud] [device]
+
+$ net start eth                           [starts ethernet networking]
+$ net start slip                          [starts slip networking on /dev/ttyS0 at 57600 baud]
+$ net start slip /dev/ttyS1 19200         [starts slip networking on /dev/ttyS1 at 19200 baud]
+$ net start cslip
+```
+
+The net start command also starts two daemons, `telnetd` and `httpd`, for TELNET port 23 and HTTP port 80 remote access.
+
+#### Ktcp options
+
+The `net` script runs `ktcp` which is the actual user mode TCP/IP networking stack. For more direct control, ktcp can be run directly from the command line, as follows:
+
+```
+ktcp [-b] [-d] [-p eth|slip|cslip] [-m mtu] [-s baud] [-l device] [localip] [gateway] [netmask]
+   -b  run in background
+   -d  debug mode
+   -p  link layer eth, slip or cslip
+   -m  specify MTU (default 1024)
+   -s  baud rate
+   -l  device for SLIP or CSLIP
+
+$ ktcp -b -p eth 10.0.2.15 10.0.2.2 255.255.255.0     [start ethernet networking as IP 10.0.2.15]
+$ ktcp -b -p slip 10.0.2.15 10.0.2.2 255.255.255.0    [start slip networking]
+$ telnetd                                             [start telnetd]
+```
 
 ### Processes-and-Memory
 
