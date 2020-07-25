@@ -41,19 +41,42 @@
 
 ### Binaries
 
+The ELKS system must be booted up on PC-compatible hardware, or a PC emulator. There are a variety of binary images available, which are copied onto physical floppy disks or USB thumb drives for booting. The recommended image to use for first time users is a 1.44M floppy image intended for 3.5" disks, but can also be used with a PC emulator, such as qemu. This image is named `fd1440.bin`. Following is the full list of binary images produced by the ELKS build, and will also be available for direct download shortly:
+
+```
+Size   Format Filename          Description
+-----  ------ ----------------  --------------------------------------------------------
+1440k  Minix  fd1440.bin        Build-configuration specific (usually Minix 3.5" floppy)
+
+360k   Minix  fd360-minix.bin   5.25" floppy, 9 sectors, 2 heads
+720k   Minix  fd720-minix.bin   3.5" floppy, 9 sectors, 2 heads
+1440k  Minix  fd1440-minix.bin  3.5" floppy, 18 sectors, 2 heads
+2880k  Minix  fd2880-minix.bin  3.5" floppy, 36 sectors, 2 heads
+32MB   Minix  hd32-minix.bin    32MB flat hard disk, CHS=63,16,63
+32MB   Minix  hd32mbr-minix.bin 32MB partitioned hd, CHS=63,16,63
+
+360k   FAT    fd360-fat.bin     5.25" floppy, 9 sectors, 2 heads
+720k   FAT    fd720-fat.bin     3.5" floppy, 9 sectors, 2 heads
+1440k  FAT    fd1440-fat.bin    3.5" floppy, 18 sectors, 2 heads
+2880k  FAT    fd2880-fat.bin    3.5" floppy, 36 sectors, 2 heads
+32MB   FAT    hd32-fat.bin      32MB flat hard disk, CHS=63,16,63
+32MB   FAT    hd32mbr-fat.bin   32MB partitioned hd, CHS=63,16,63
+```
+
+
 ### Building
 
 ### Booting
 
-ELKS is booted by copying one of the floppy or hard disk images produced during the build directly to the media (usually using 'dd'), and can also be booted virtually using a PC emulator such as `qemu`. Both the native filesystem format Minix (v1) as well as FAT (MSDOS) are supported, for both floppy disk, USB FAT and hard disks. The ELKS build process automatically adds the appropriate boot sector into the created image.oot 
+ELKS is booted by copying one of the floppy or hard disk images produced during the build directly to the media (usually using 'dd'), and can also be booted virtually using a PC emulator such as `qemu`. Both the native filesystem formats Minix (v1) as well as MSDOS FAT are supported, for both floppy disk, USB FAT and hard disks. The ELKS build process automatically adds the appropriate boot sector onto the created image.
 
 #### Boot options
 
-When ELKS boots, the boot sector searches for /Linux on the root filesystem and loads it. It also searches for the file /bootopts, which contains boot options. Currently, the only boot option is Serial Console, which will displays all kernel messages to the serial port, which is very useful for debugging. This options is set by setting the contents of the file /bootopts to the string "serial".
+When ELKS boots, the boot sector searches for /Linux on the root filesystem and loads it. It also searches for the file /bootopts, which contains boot options. Currently, the only boot option is Serial Console, which will send all kernel boot and informational messages to the serial port, which is very useful for debugging. This option is set by setting the contents of the file /bootopts to the string "serial". To edit /bootopts from the build tree, for a later make, edit the file elkscmd/rootfs_template/bootopts.
 
 #### QEMU boot
 
-The provided shells script qemu.sh can be used to boot ELKS with any of the ELKS-produced disk images. This script is also used to redirect the serial port to the shell as well as provide additional images to mount after boot. See qemu.sh for more details.
+The provided shell script qemu.sh can be used to boot ELKS with any of the ELKS-produced disk images. This script is also used to redirect the serial port to the shell as well as provide additional images to mount after boot. See qemu.sh for more details.
 
 ### Logins
 
