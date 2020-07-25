@@ -41,7 +41,7 @@
 
 ### Binaries
 
-The ELKS system must be booted up on PC-compatible hardware, or a PC emulator. There are a variety of binary images available, which are copied onto physical floppy disks or USB thumb drives for booting. The recommended image to use for first time users is a 1.44M floppy image intended for 3.5" disks, but can also be used with a PC emulator, such as qemu. This image is named `fd1440.bin`. Following is the full list of binary images produced by the ELKS build, and will also be available for direct download shortly:
+The ELKS system must be booted up on PC-compatible hardware, or a PC emulator. There are a variety of binary images available, which are copied onto physical floppy disks or USB thumb drives for booting. The recommended image to use for first time users is a 1.44M floppy image intended for 3.5" disks, but can also be used with a PC emulator, such as qemu. This image is named `fd1440.bin`. Following is the full list of binary images produced by the ELKS build (in the images/ directory), and will also be available for direct download:
 
 ```
 Size   Format Filename          Description
@@ -63,8 +63,15 @@ Size   Format Filename          Description
 32MB   FAT    hd32mbr-fat.bin   32MB partitioned hd, CHS=63,16,63
 ```
 
+To copy a 1440k image onto a floppy from Linux, one could use `dd if=fd1440.bin of=/dev/fd0 bs=1024 count=1440`.
 
 ### Building
+
+Building ELKS from source code requires downloading and building a gcc cross-compiler for 8086, and then cloning the source repository from GitHub. Full instructions are [here]().
+
+#### Configuration options
+
+The ELKS system compilation is configured using `make menuconfig`, which allows a variety of technical options to be specified.
 
 ### Booting
 
@@ -76,7 +83,7 @@ When ELKS boots, the boot sector searches for /Linux on the root filesystem and 
 
 #### QEMU boot
 
-The provided shell script qemu.sh can be used to boot ELKS with any of the ELKS-produced disk images. This script is also used to redirect the serial port to the shell as well as provide additional images to mount after boot. See qemu.sh for more details.
+The provided shell script qemu.sh can be used to boot ELKS with any of the ELKS-produced disk images. This script is also used to redirect the serial port to the shell as well as provide additional images to mount after boot. See qemu.sh for more details. Running `./qemu.sh` will run QEMU with the default options and boot the file 'images/fd1440.bin'.
 
 ### Logins
 
