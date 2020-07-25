@@ -38,7 +38,7 @@
    - [Minix native filesystem]()
    - [FAT MSDOS compatible filesystem]()
    - [Hard disk partitions]()
-9. [Useful Commands](#Useful-Commands)
+9. [Useful Commands](#Useful-Commands-and-Directories)
 
 ### Binaries
 
@@ -308,5 +308,41 @@ To mount a filesystem after booting ELKS, use the `mount` command and specify th
 ```
 Be sure to `sync` the data on drives before rebooting, and use `umount /dev/fd1` to unmount (eject) the floppy after use.
 
-### Useful-Commands
+### Useful-Commands-and-Directories
 
+The following programs are useful for getting the most out of ELKS:
+
+```
+arp                             [display ARP cache]
+ls /bin                         [list all commands]
+grep                            [search a file for a string]
+hd                              [hex dumper]
+init 1                          [turn off serial logins, use mouse]
+init 3                          [turn on serial logins]
+kilo                            [visual editor]
+meminfo                         [show memory usage]
+miniterm -s 19200               [login via serial to remote system at 19200 baud]
+more                            [screen paginate through a file]
+mount                           [attach a floppy or HD filesystem]
+mouse                           [test mouse]
+net start                       [start networking]
+netstat                         [show networking statistics and connections]
+printenv                        [show environment variables]
+ps                              [display running processes]
+reboot                          [reboot system in 3 seconds]
+sync                            [write unwritten data to disk]
+telnet                          [login via network to remote system]
+vi                              [UNIX vi editor]
+```
+
+The following files and directories are used for ELKS configuration:
+```
+/etc/inittab                    [initial run level and login devices]
+/etc/rc.d/rc.sys                [startup shell script, sets date and starts networking]
+/etc/passwd                     [sets login users, user IDs and shells]
+/etc/motd                       [message displayed at boot]
+/etc/issue                      [message displayed at login]
+/etc/profile                    [global shell settings]
+/root/.profile                  [root shell settings]
+/bootopts                       [boot options]
+```
