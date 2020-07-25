@@ -1,6 +1,6 @@
-(This page under construction).
-
 ## How to use ELKS
+
+Following is a quick-start guide for learning how to setup and use ELKS quickly, with a table of contents.
 
 1. [Binaries](#Binaries)
     - [Images]()
@@ -11,14 +11,13 @@
     - [Boot options]()
     - [Serial console]()
     - [QEMU boot]()
-    - [Hard Drives]()
 4. [Logins](#Logins)
     - [Switching run levels]()
     - [Initial startup run level]()
     - [Single user run levels 1-2]()
     - [Multi user, multi console run levels 3-6]()
     - [Login device management]()
-    - [sh vs sash]()
+    - [sh vs sash shells]()
 5. [Serial Connectivity](#Serial-Connectivity)
     - [Serial Logins]()
     - [Serial Mouse]()
