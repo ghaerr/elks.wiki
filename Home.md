@@ -20,9 +20,9 @@
     - [Login device management]()
     - [sh vs sash]()
 5. [Serial Connectivity](#Serial-Connectivity)
-    - [Logins]()
-    - [Mouse]()
-    - [QEMU]()
+    - [Serial Logins]()
+    - [Serial Mouse]()
+    - [Serial with QEMU]()
 6. [Networking](#Networking)
     - [Starting networking with net start]()
     - [Ethernet]()
@@ -84,6 +84,31 @@ Two shells are available on ELKS. The standard shell `sh` is used when logging i
 
 
 ### Serial-Connectivity
+
+ELKS supports two serial ports, /dev/ttyS0 and /dev/ttyS1 (COM1 and COM2) for use as logins, outbound terminal emulation to other systems, and mouse connections for the Nano-X graphical window system.
+
+#### Serial Logins
+As discussed above in [Logins](#Logins), the serial ports can be turned on for logins by setting run level 3 by running `init 3` at shell prompt. 
+
+#### Serial Mouse
+
+The serial ports are exclusive use, so they cannot be used simultaneously for login or terminal emulation and a mouse. If a mouse is connected, running `init 1` will turn off serial logins so the mouse can be used.
+
+#### Serial with QEMU
+
+The first serial port, /dev/ttyS0, can be used for logins with QEMU by uncommenting one of the following lines in qemu.sh:
+
+```
+# Uncomment this to route ELKS /dev/ttyS0 to host terminal
+CONSOLE="-serial stdio"
+# Hides qemu window also
+#CONSOLE="-serial stdio -nographic"
+```
+If the second line is also uncommented, QEMU won't display the graphical console.
+
+Serial logins must be enabled by setting run level 3, either by editing the first line of /etc/inittab as follows, or running `init 3` after boot:
+
+    id:3:initdefault:
 
 ### Networking
 
