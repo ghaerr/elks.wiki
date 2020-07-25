@@ -27,7 +27,7 @@
     - [Starting networking with net start]()
     - [Ethernet]()
     - [Serial SLIP/CSLIP]()
-    - [ktcp Options]()
+    - [ktcp options]()
     - [Netstat / Arp]()
 7. [Processes and Memory](#Processes-and-Memory)
    - [ps]()
@@ -98,8 +98,8 @@ net [start|stop] [eth|slip|cslip] [baud] [device]
 
 $ net start eth                           [starts ethernet networking]
 $ net start slip                          [starts slip networking on /dev/ttyS0 at 57600 baud]
-$ net start slip /dev/ttyS1 19200         [starts slip networking on /dev/ttyS1 at 19200 baud]
-$ net start cslip
+$ net start slip 19200 /dev/ttyS1         [starts slip networking on /dev/ttyS1 at 19200 baud]
+$ net start cslip 4800                    [starts cslip networking on /dev/ttyS0 at 4800 baud]
 ```
 
 The net start command also starts two daemons, `telnetd` and `httpd`, for TELNET port 23 and HTTP port 80 remote access.
@@ -121,6 +121,11 @@ $ ktcp -b -p eth 10.0.2.15 10.0.2.2 255.255.255.0     [start ethernet networking
 $ ktcp -b -p slip 10.0.2.15 10.0.2.2 255.255.255.0    [start slip networking]
 $ telnetd                                             [start telnetd]
 ```
+
+#### Netstat and Arp
+
+After starting networking, the `netstat` and `arp` commands will display networking connections/statistics, and the ARP cache, respectively.
+
 
 ### Processes-and-Memory
 
