@@ -29,6 +29,7 @@
     - [Serial SLIP/CSLIP]()
     - [ktcp options]()
     - [Netstat / Arp]()
+    - [Networking with QEMU]()
 7. [Processes and Memory](#Processes-and-Memory)
    - [ps]()
    - [meminfo]()
@@ -150,6 +151,12 @@ Serial logins must be enabled by setting run level 3, either by editing the firs
 
     id:3:initdefault:
 
+To use the mouse with QEMU for ELKS, uncomment the following line in qemu.sh:
+
+    SERIAL="-chardev msmouse,id=chardev1 -device isa-serial,chardev=chardev1,id=serial1"
+
+The host mouse will be setup as a serial mouse connected to /dev/ttyS0, which is the default for running the Nano-X graphical demos, such as `nxlandmine`, `nxdemo` or `nxclock`.
+
 ### Networking
 
 ELKS supports TCP/IP networking via a sockets library in the kernel and a user mode networking stack `ktcp`. NE2K-compatible network cards are supported for ethernet networking, and serial connectivity via SLIP and CSLIP. Networking is started via the `net` script either at system start in `/etc/rc.d/rc.sys` or via the command line.
@@ -182,9 +189,9 @@ ktcp [-b] [-d] [-p eth|slip|cslip] [-m mtu] [-s baud] [-l device] [localip] [gat
    -s  baud rate
    -l  device for SLIP or CSLIP
 
-$ ktcp -b -p eth 10.0.2.15 10.0.2.2 255.255.255.0     [start ethernet networking as IP 10.0.2.15]
-$ ktcp -b -p slip 10.0.2.15 10.0.2.2 255.255.255.0    [start slip networking]
-$ telnetd                                             [start telnetd]
+# ktcp -b -p eth 10.0.2.15 10.0.2.2 255.255.255.0     [start ethernet networking as IP 10.0.2.15]
+# ktcp -b -p slip 10.0.2.15 10.0.2.2 255.255.255.0    [start slip networking]
+# telnetd                                             [start telnetd]
 ```
 
 A shell script 'slattach.sh' is provided to help configure a remote Linux system for SLIP or CSLIP connectivity with ELKS.
@@ -193,6 +200,25 @@ A shell script 'slattach.sh' is provided to help configure a remote Linux system
 #### Netstat and Arp
 
 After starting networking, the `netstat` and `arp` commands will display networking connections/statistics, and the ARP cache, respectively.
+
+#### Networking with QEMU
+
+By default, the `qemu.sh` script sets up forwarding for telnet on port 2323 and http on port 8080. This is configured using the following lines in qemu.sh, which also sets up the NE2K emulation network interface card to IRQ 9:
+
+```
+# Simultaneous telnet and http forwarding
+FWD="hostfwd=tcp:127.0.0.1:8080-10.0.2.15:80,hostfwd=tcp:127.0.0.1:2323-10.0.2.15:23"
+NET="-netdev user,id=mynet,$FWD -device ne2k_isa,irq=9,netdev=mynet"
+```
+To access ELKS from Linux, use the following after starting networking using `net start` as described above:
+```
+$ telnet 10.0.2.15 2323                   [telnet to ELKS]
+or input "10.0.2.15:8080" in your browser [http to ELKS]
+```
+
+To telnet from ELKS outside, use telnet as normal, specifying your local IP address and port, e.g.:
+
+    # telnet 192.168.179.176 23               [telnet from ELKS to host]
 
 
 ### Processes-and-Memory
