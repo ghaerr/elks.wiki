@@ -1,6 +1,8 @@
 ## How to use ELKS
 
-Following is a quick-start guide for learning how to setup and use ELKS quickly, with a table of contents.
+Following is a quick-start guide for learning how to set up and use ELKS quickly, with a table of contents. 
+
+If something is missing you'd like to know about, please let us know.
 
 1. [Binaries](#Binaries)
     - [Images]()
@@ -36,7 +38,7 @@ Following is a quick-start guide for learning how to setup and use ELKS quickly,
 8. [Filesystems](#Filesystems)
    - [Minix native filesystem]()
    - [FAT MSDOS compatible filesystem]()
-   - [Hard disk partitions]()
+   - [Mounting, hard disk partitions and device names]()
 9. [Useful Commands](#Useful-Commands-and-Directories)
 
 ### Binaries
@@ -349,6 +351,8 @@ The following shows telnetd using a smaller heap and stack of 1k bytes:
 
 The native filesystem for ELKS is Minix v1, which support 14 character filenames. In addition, MSDOS FAT12, FAT16 and FAT32 filesystems are supported, with VFAT long filename support. The block device for mounting filesystems is /dev/bda for the first hard drive, and /dev/bdb for the second. Partitioned filesystems 1-4 are accessed by appending the digit to the block device, e.g. partition 2 on the first drive would be /dev/bda2. Floppy drives are /dev/fd0 for first floppy, and /dev/fd1 the second.
 
+#### Mounting file systems
+
 To mount a filesystem after booting ELKS, use the `mount` command and specify the filesystem type, e.g.:
 
 ```
@@ -357,6 +361,21 @@ To mount a filesystem after booting ELKS, use the `mount` command and specify th
 # mount -t msdos /dev/fd1 /mnt [mount FAT floppy B on /mnt]
 ```
 Be sure to `sync` the data on drives before rebooting, and use `umount /dev/fd1` to unmount (eject) the floppy after use.
+
+#### Device Names
+Here's a useful list of block device names, useful for mounting, or using the root= option in /bootopts:
+```
+/dev/bda       first hard drive, no partitions
+/dev/bda1      first hard drive, partition 1
+/dev/bda2      first hard drive, partition 2
+/dev/bda3      first hard drive, partition 3
+/dev/bda4      first hard drive, partition 4
+/dev/bdb       second hard drive, no partitions
+/deb/bdb1      second hard drive, partition 1
+/dev/bdc       usually USB drive
+/dev/fd0       floppy A
+/dev/fd1       floppy B
+```
 
 ### Useful-Commands-and-Directories
 
