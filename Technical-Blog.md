@@ -4,7 +4,4 @@
 
 Following are some useful articles on how ELKS works internally, with a table of contents.
 
-- [System Calls and Kernel Reentrancy]()
-
-### System Calls and Kernel Rentrancy
-(coming shortly)
+- [System Calls and Interrupts](https://github.com/jbruchon/elks/wiki/System-calls-and-interrupts)
