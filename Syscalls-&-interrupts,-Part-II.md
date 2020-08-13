@@ -53,3 +53,75 @@ struct _registers {
 ```
 Notice that the offsets are 0-12 (14 total) to save the DI through SS registers, which was discussed in Part I.
 
+### Interrupts interrupting interrupts
+
+If _gint_count is 2 or more, this means that the current hardware interrupt is interrupting another interrupt. Although that sounds complicated, it's not really a big deal, since interrupts are prioritized by the 8259 interrupt controller and only allowed when interrupts are re-enabled after saving all the registers in this same routine.
+
+In this case, the conditional jumps to utask and itask are not taken, and code execution falls through to ktask, where the comment says "Already using interrupt stack, keep using it". In this case, since we know the first three instructions of this routine, the push DS, SI and DI registers are already on the interrupt stack, we only need to move SP to SI, and subtract 8, since the first three pushes used the other 6 bytes.
+
+This is somewhat tricky, but the important point is that in the case of interrupting kernel code, or interrupting an interrupt, the system doesn't switch to a normal kernel process stack saved in the task structure, but instead saves all the registers on a 512-byte fixed interrupt stack with the following declaration:
+```
+       .skip 512,0             // 512 byte interrupt stack
+_intstack:
+```
+
+The reason a normal kernel process stack can't be used is because that stack is already in use by the first interrupt, the one that occurred when _gint_count == 0. The saved registers would not be in the places the kernel expects, and ultimately this would mean that task couldn't be scheduled in or out. But we'll return to that in another discussion.
+
+### Saving the registers
+```
+save_regs:
+        incw    _gint_count
+        pop     (%si)           // DI
+        pop     2(%si)          // SI
+        pop     8(%si)          // DS
+        ...
+```
+Here we are, in the exact same routine as handling a system call, incrementing _gint_count as always, but this time SI points to a special interrupt stack to save the registers.
+
+```
+        ...
+        movb    %cs:(%di),%al
+        cmpb    $0x80,%al
+        jne     updct
+```
+Now we get to the part where the interrupt number is checked. The timer is interrupt 0, so the test for interrupt 80h will fail and we will "jne updct" (jump not equal). This takes us away from the syscall processing and instead into an update count routine.
+
+### Calling the interrupt routine
+```
+/*
+!
+!       ----------PROCESS INTERRUPT----------
+!
+!       Update intr_count
+!
+*/
+updct:
+        incw    intr_count      // only needed for schedule during interrupt warning
+//
+//      Call the C code
+//
+        sti                     // Reenable interrupts
+        mov     %sp,%bx         // Get pointer to pt_regs
+        cbw
+        push    %ax             // IRQ for later
+
+        push    %bx             // Register base
+        push    %ax             // IRQ number
+        call    do_IRQ          // Do the work
+        pop     %ax             // Clean parameters
+        pop     %bx
+        pop     %ax             // Saved IRQ
+```
+We updated a new global variable _intr_count, whose purpose is to tell the kernel to error if a reschedule (sleep/wait) is attempted, and then enable interrupts.
+
+The current SP, which points to a _registers struct on the interrupt stack, is copied to BX, and the interrupt number, which happens to be in AL, is sign-extended and saved. The _register array address and IRQ number are then pushed and `do_IRQ` is called, which uses the interrupt number to find the previously-registered driver routine to call. The kernel routine `request_irq` is used by device drivers for this purpose.
+
+Notice that the kernel-registered interrupt routine is called with interrupt enabled.
+
+### The kernel can be interrupted at almost any time
+
+So we've seen that any code, including the kernel, can be interrupted at any time, except for portions of routines like this that disable interrupts. But in general, any application or kernel code must be aware that a registered interrupt handler could be called.
+
+HOWEVER, as we will see shortly, all interrupts processed on the interrupt stack (not kernel stack) are guaranteed to return to the previously interrupted code. This means that an interrupt driver routine, which is always called through `do_IRQ` using this method, cannot call any kernel sleep routine. In general, it shouldn't do much, since it is interrupting application or kernel code, although it is definitely allowed to "wake up" tasks that are not running (called sleeping).
+
+### After the interrupt routine, reset the IRQ controller
