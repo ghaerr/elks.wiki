@@ -197,5 +197,119 @@ A stack switch has just been performed. We're now "running on the kernel stack",
 ### The ELKS Task Structure
 
 Here's the declaration of the portion of the ELKS task structure we've just seen used:
+```
+struct task {
+...
 
+    __u16                       t_kstackm;      /* To detect stack corruption */
+    __u8                        t_kstack[KSTACK_BYTES];
+    __registers                 t_regs;
+};
+```
+We're looking at the very last section of the task structure. The `t_regs` struct is holding the saved registers (shown above), and notice the kernel stack is just below that. That's the area used for the kernel stack during each application's system call. Notice that the registers are saved above the stack, and the code we've just analyzed has used the SI register to index that area and "lay the registers down" through indexed addressing.
 
+### Save Remaining Registers
+```
+//
+//      Save remaining registers
+//
+        push    %dx             // DX
+        push    %cx             // CX
+        push    %bx             // BX
+        push    %ax             // AX
+```
+Since SS:SP is pointing into the _registers area of the current task struct, these four instruction now save the final four registers into the first four locations of that structure. Here's a recap of _registers to remind you:
+```
+struct _registers {
+    /* SI offset                 0   2        4   6   8  10  12*/
+    __u16       ax, bx, cx, dx, di, si, orig_ax, es, ds, sp, ss;
+};
+```
+See how the AX-DX registers are saved in a negative offset from SI? That's because SS:SP points to the location of DI, so the push instructions do that.
+
+All the registers have now been saved onto the current kernel stack. It's time to process the interrupt!
+
+### Process the interrupt
+```
+//
+//      cs:[di] has interrupt number
+//      
+        movb    %cs:(%di),%al
+        cmpb    $0x80,%al
+        jne     updct
+//
+//      ----------PROCESS SYSCALL----------
+//
+```
+Remember how DI was pointing to the interrupt number above? Its now used and compared to 80h, which is the interrupt number used for ELKS system calls (as opposed to a hardware interrupt). The last instruction jumps to updct if its a hardware interrupt, but we're following the path of a system call in this overview.
+
+### Process the system call
+
+```
+
+        sti
+        call    stack_check     // Check USER stack
+        pop     %ax             // Get syscall function code
+//
+//      syscall(params...)
+//
+        call    syscall
+        push    %ax             // syscall returns a value in ax
+```
+Now, just before we're ready to process the system call, interrupts are (finally) re-enabled. This could immediately allow a hardware interrupt to occur, which will come through the same code, but this time, with _gintr_count = 1. More on that later.
+
+A call to stack_check is made, which checks to see if the application's stack has overwritten its allocated area.
+
+Then, the originally passed AX value is popped from the kernel stack (notice how convenient it is that it is stored on the top of stack) and `syscall` is called, where AX is used to index an array of function pointers to the correct routine, since the system call number was loaded into AX by the application libC library routine.
+
+When the system call returns, the returned value is pushed onto the kernel stack, which will end up being popped back into AX when the registers are restored.
+
+### After the system call
+
+```
+//
+//      Restore registers
+//
+        call    do_signal
+        cli
+        jmp     restore_regs
+//
+//      Done.
+//
+```
+
+After the system call, `do_signal` is called, which handles calling an application signal handler if present. Interrupts are disabled and we jump to the restore registers routine.
+
+### Restoring the registers
+
+```
+//
+//      Restore registers and return
+//
+restore_regs:
+        decw    _gint_count
+        pop     %ax
+        pop     %bx
+        pop     %cx
+        pop     %dx
+        pop     %di
+        pop     %si
+        pop     %bp             // discard orig_AX
+        pop     %es
+        pop     %ds
+        pop     %bp             // SP
+        pop     %ss
+        mov     %bp,%sp
+        pop     %bp             // user BP
+//
+//      Iret restores CS:IP and F (thus including the interrupt bit)
+//
+        iret
+```
+We're almost done! With interrupts off, the global general interrupt counter is decremented, and the registers are popped off the kernel stack (not in the order they were pushed, but in the order of the _registers array we looked at previously).
+
+The tricky parts comes with the `pop %bp; pop %ss; mov %bp,%sp" instruction sequence. This reloads SS:SP with the interrupted stack and segment values, performing a kernel-to-user stack switch. 
+
+Then, the saved BP which was pushed mid-way through the _irqit routine is restored, and finally an iret (interrupt return) is performed, which restores IP, CS and F, allowing the interrupted code to be resume execution, after the system call.
+
+A magnificent piece of code at the heart of ELKS!
