@@ -98,6 +98,8 @@ So, there are now eight words pushed onto the interrupted stack (growing downwar
 
 Hopefully this all makes sense! If not, grab an 8086 processor handbook and read up on interrupts, CPU registers and segments, it will help a lot.
 
+### Load DS with the kernel data segment
+
 ```
 //
 //      Recover data segment
@@ -106,6 +108,8 @@ Hopefully this all makes sense! If not, grab an 8086 processor handbook and read
 ```
 
 Since CS has been set to the kernel code segment from it having been set in the low memory interrupt table, which pointed to the `_irqXX` entries discussed above, it is used to load the now-available DS register with the kernel data segment value, which is a global kernel variable placed in the kernel code, rather than data segment. It has to be or we couldn't address it, since DS isn't valid until this point.
+
+### Determine whether interrupt occurred during application execution
 
 ```
 //
@@ -118,6 +122,8 @@ ktask:                          // Already using interrupt stack
 ```
 Things get a little trickier now - a global variable `_gint_count` (general interrupt count) is compared to 1. This variable (as will soon be seen) counts the number of times this code we are in has been "reentered". If the interrupt occurred when the system was executing a user application (including an application that is making a system call or a clock tick during an application program, this value will be 0. The "jc utask" (jump carry) will exertion if _gint_count is less than 1. Lets follow that path, since that's the normal case.
 
+### Load SI to point to the current task structure
+
 ```
 utask:
         mov     current,%si
@@ -128,5 +134,68 @@ utask:
 Here, the value of a global kernel variable `current` is loaded into SI. This global value points to the kernel's per-task data structure (struct task *), which is a table in the kernel data segment, one for each process.
 
 Since the kernel "knows" that an application is running, and that the interrupt occurred either as a software system call interrupt or hardware interrupt, either had to occur from when the application was running, since `_gint_count` less than 1 (=0). Read the comments above this entry point, they are starting to make a little more sense now.
+
+### Switch to the kernel stack for the current process
+
+Now that SI points to the current task structure, we have a place to save more registers so we can do more work. A portion of the task structure is used to save all the CPU registers, which is a requirement, since ultimately the system could desire to perform a task-switch after the system call or hardware interrupt has fully completed.
+
+```
+        add     $TASK_USER_DI,%si
+```
+This adds an offset to SI so that it points to exactly where the register should be saved in the task structure. Here's the declaration of  that structure in include/arch/types.h:
+```
+/* ordering of saved registers on kernel stack after syscall/interrupt entry*/
+struct _registers {
+    /* SI offset                 0   2        4   6   8  10  12*/
+    __u16       ax, bx, cx, dx, di, si, orig_ax, es, ds, sp, ss;
+};
+```
+Note in the comment above the 'di' struct member, showing a "0" offset, which is now where SI points.
+
+### Save all registers into the current task structure
+
+```
+//
+//      Save segment, index, BP and SP registers
+//
+save_regs:
+        incw    _gint_count
+        pop     (%si)           // DI
+        pop     2(%si)          // SI
+        pop     8(%si)          // DS
+        pop     %di             // Pointer to interrupt number
+        push    %bp             // BP
+        mov     %sp,10(%si)     // SP
+        mov     %ss,12(%si)     // SS
+        mov     %es,6(%si)      // ES
+        mov     %ax,4(%si)      // orig_ax
+```
+
+The global _gint_count variable is incremented (to 1 in this case). That will be used later, when interrupts are re-enabled, to cause the system to operate differently, since that case would not be interrupting an application, but interrupting an interrupt. 
+
+The next three instructions save the just-pushed DI, SI and DS registers to the task structure, using offsets from SI that match the comments (see the _registers declaration above).
+
+After those three registers have been saved, the top of stack is popped into DI. From above, we know that is the saved IP from the "call _irqit", which "points" at the byte following it, which is the hard-coded interrupt number. This is pretty tricky, so verify it.
+
+Then, the current BP register is pushed onto the original stack.
+
+The last four instructions save the interrupted SS, SP, ES and AX registers into the task struct. Note that we're still executing on that original interrupted stack, no stack switch has yet been done.
+
+```
+//
+//      Load new segment and SP registers
+//
+        mov     %si,%sp
+        mov     %ds,%si
+        mov     %si,%ss
+        mov     %si,%es
+```
+Here's where some magic happens. The value of SI, which is now pointing to the current task structure DI member in the kernel, is used to set the SP register. The next instruction loads the kernel data segment DS into SI, which is then used to load SS and ES.
+
+A stack switch has just been performed. We're now "running on the kernel stack", since SS is now the kernel data segment and SP is pointing at the newly saved DI in the current task struct.
+
+### The ELKS Task Structure
+
+Here's the declaration of the portion of the ELKS task structure we've just seen used:
 
 
