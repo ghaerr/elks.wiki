@@ -4,4 +4,6 @@
 
 Following are some useful articles on how ELKS works internally, with a table of contents.
 
-- [System Calls and Interrupts](https://github.com/jbruchon/elks/wiki/System-calls-and-interrupts)
+- [System Calls and Interrupts, Part I](https://github.com/jbruchon/elks/wiki/System-calls-and-interrupts)
+- [System Calls and Interrupts, Part II](https://github.com/jbruchon/elks/wiki/Syscalls-&-interrupts,-Part-II)
+
