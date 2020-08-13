@@ -75,7 +75,7 @@ The explanation at the top might take a while to understand, but lets start by c
 
 What exactly does the stack look like at this point? The system could be in absolutely any state, that is, it could be that an application is making a system call, in which case SS=DS and both are set to the application data segment. It could be a hardware interrupt during application execution, in which case SS=DS and set to the application data segment. Or a hardware interrupt could have occurred during kernel execution, (that is, after having already entered this code, and running kernel code), in which case the SS=DS and set to the kernel data segment. Or it could be an interrupt that is interrupting an interrupt... we'll get to these cases later. The point is at the time that the system executes this code, there is a stack segment and stack register which was just used to push DS, SI, and DI.
 
-So, there are now eight words pushed onto the interrupted stack (growing downwards):
+So, there are now seven words pushed onto the interrupted stack (growing downwards):
 ```
 ------
 |  F | Flags word at time of interrupt
@@ -83,8 +83,6 @@ So, there are now eight words pushed onto the interrupted stack (growing downwar
 | CS | Code segment at time of interrupt
 ------
 | IP | Instruction pointer at time of interrupt
-------
-| CS | Kernel code segment from "call _irqit"
 ------
 | IP | Address of next (return) instruction after "call _irqit"
 ------
