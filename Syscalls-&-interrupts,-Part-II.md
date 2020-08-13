@@ -110,6 +110,7 @@ updct:
         call    do_IRQ          // Do the work
         pop     %ax             // Clean parameters
         pop     %bx
+
         pop     %ax             // Saved IRQ
 ```
 We updated a new global variable _intr_count, whose purpose is to tell the kernel to error if a reschedule (sleep/wait) is attempted, and then enable interrupts.
@@ -118,6 +119,8 @@ The current SP, which points to a _registers struct on the interrupt stack, is c
 
 Notice that the kernel-registered interrupt routine is called with interrupt enabled.
 
+After the interrupt routine returns, the stack parameters are removed, and the saved IRQ popped into AX.
+
 ### The kernel can be interrupted at almost any time
 
 So we've seen that any code, including the kernel, can be interrupted at any time, except for portions of routines like this that disable interrupts. But in general, any application or kernel code must be aware that a registered interrupt handler could be called.
@@ -125,3 +128,96 @@ So we've seen that any code, including the kernel, can be interrupted at any tim
 HOWEVER, as we will see shortly, all interrupts processed on the interrupt stack (not kernel stack) are guaranteed to return to the previously interrupted code. This means that an interrupt driver routine, which is always called through `do_IRQ` using this method, cannot call any kernel sleep routine. In general, it shouldn't do much, since it is interrupting application or kernel code, although it is definitely allowed to "wake up" tasks that are not running (called sleeping).
 
 ### After the interrupt routine, reset the IRQ controller
+```
+//
+//      Send EOI to interrupt controller
+//
+        cli                     // Disable interrupts to avoid reentering ISR
+        cmp     $16,%ax
+        jge     was_trap        // Traps need no reset
+        or      %ax,%ax         // Is int #0?
+        jnz     a4
+//  
+//      IRQ 0 (timer) has to go on to the bios for some systems
+//
+        decw    _bios_call_cnt_l // Will call bios int?
+        jne     a4
+        movw    $5,_bios_call_cnt_l
+        pushf
+        lcall   *_stashed_irq0_l 
+        jmp     was_trap        // EOI already sent by bios int
+a4:
+        cmp     $8,%ax
+        mov     $0x20,%al       // EOI
+        jb      a6              // IRQ on low chip
+/*
+!
+!       Reset secondary 8259 if we have taken an AT rather
+!       than XT irq. We also have to prod the primay
+!       controller EOI..
+!   
+*/  
+        out     %al,$0xA0
+        jmp     a5
+a5:     jmp     a6
+a6:     out     %al,$0x20               // Ack on primary controller
+```
+After the interrupt service routine returns, interrupts are disabled again and a test for interrupts 0-15 is checked.
+
+If 16 or greater, this section of code is skipped by jumping to was_trap.
+
+If the interrupt was number 0, then every five calls of (the timer interrupt 0) the BIOS timer interrupt entry point is called, to handle BIOS's that need a timer interrupt (since all interrupt vectors point to ELKS now).
+
+Then, at label a4, the interrupt number is compared to 8 to determine whether to send an EOI (end of interrupt) to the slave as well as well as the master 8259 interrupt controller. Note, that even though interrupts were re-enabled before calling do_IRQ, the 8259 interrupt controller won't allow any equal-or-lower priority interrupts to occur until it has had an EOI sent to it. Since interrupts are now disabled, reseting the 8259 won't cause an immediate interrupt (yet).
+
+### The end of interrupt processing - the interesting part
+```
+was_trap:
+//
+//      Restore intr_count
+//  
+        decw    intr_count
+//  
+//      Now look at rescheduling
+//
+        cmpw    $1,_gint_count
+        jne     restore_regs    // No
+//  
+// This path will return directly to user space
+//
+        sti                     // Enable interrupts to help fast devices
+        call    schedule        // Task switch
+        call    do_signal       // Check signals
+        cli
+//
+//      Restore registers and return
+//
+restore_regs:
+```
+We now get to the interesting part of handling hardware interrupts. Now that the interrupt handling routine has finished, and the interrupt controller reset with an EOI, the global _intr_count is decremented, possibly allowing task-switching in the scheduler.
+
+The global _gint_count is compared to 1. If not equal to 1, then the registers are restored as always from exit from _irqit, and the interrupted routine, whatever it was, is resumed. Remember, that the only time that _gint_count can be 1 in this routine is when the routine is handling an interrupt from user code. For us now, that means that now that this timer interrupt has completed, it turns out the timer interrupted user code (NOT kernel code), if _gint_count is 1.
+
+Thus, in this special case only, where a hardware interrupt interrupted user code, interrupts are re-enabled and schedule is called.
+
+If there is another task ready to run (possibly woken up by the interrupt handler just executed), the scheduler will pick the first one an d switch stacks.
+
+### Switching kernel stacks
+
+We won't go into exactly how this works now, but since _gintr_count is 1 at this time (just before decrementing it and restoring registers), this means that the current kernel stack is sitting with all registers saved in the _register array in the task struct. All that is needed is to switch the kernel SP to a different task struct entry, and then the return from schedule will be to this very same routine, but with a different kernel stack. In effect, could be the current, or any other, ready-to-run task struct.
+
+After the return from schedule, the current (newly-woken, or round robin scheduled) task now continues executing, which then calls do_signal for signal processing, then falls into restore_registers, which decrements _gint_count, restores the registers, and return from interrupt:
+```
+//
+//      Restore registers and return
+//
+restore_regs:
+        decw    _gint_count
+        pop     %ax
+        pop     %bx
+        pop     %cx
+        pop     %dx
+        ...
+```
+
+This concludes this writeup on system calls and interrupt processing. The heart of ELKS is contained within the _irqit routine, the scheduler, and the task structure. Hopefully this illuminates the very controlled execution path ELKS takes to keep the system in a known state at all times.
