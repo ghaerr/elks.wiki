@@ -96,6 +96,37 @@ So, there are now eight words pushed onto the interrupted stack (growing downwar
 ------
 ```
 
+Hopefully this all makes sense! If not, grab an 8086 processor handbook and read up on interrupts, CPU registers and segments, it will help a lot.
 
+```
+//
+//      Recover data segment
+//
+        mov     %cs:ds_kernel,%ds
+```
+
+Since CS has been set to the kernel code segment from it having been set in the low memory interrupt table, which pointed to the `_irqXX` entries discussed above, it is used to load the now-available DS register with the kernel data segment value, which is a global kernel variable placed in the kernel code, rather than data segment. It has to be or we couldn't address it, since DS isn't valid until this point.
+
+```
+//
+//      Determine which stack to use
+//
+        cmpw    $1,_gint_count
+        jc      utask           // We were in user mode
+        jz      itask           // Using a process's kernel stack
+ktask:                          // Already using interrupt stack
+```
+Things get a little trickier now - a global variable `_gint_count` (general interrupt count) is compared to 1. This variable (as will soon be seen) counts the number of times this code we are in has been "reentered". If the interrupt occurred when the system was executing a user application (including an application that is making a system call or a clock tick during an application program, this value will be 0. The "jc utask" (jump carry) will exertion if _gint_count is less than 1. Lets follow that path, since that's the normal case.
+
+```
+utask:
+        mov     current,%si
+//
+//      Switch to kernel stack
+//
+```
+Here, the value of a global kernel variable `current` is loaded into SI. This global value points to the kernel's per-task data structure (struct task *), which is a table in the kernel data segment, one for each process.
+
+Since the kernel "knows" that an application is running, and that the interrupt occurred either as a software system call interrupt or hardware interrupt, either had to occur from when the application was running, since `_gint_count` less than 1 (=0). Read the comments above this entry point, they are starting to make a little more sense now.
 
 
