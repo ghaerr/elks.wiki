@@ -1,9 +1,9 @@
 ### Intro
 
-ELKS is rapidly getting closer to being self-sufficient. Being able to transfer files into and out of the system is an important milestone towards that goal. Recent improvements in networking support and serial port reliability & speed have made that possible.
+ELKS is rapidly getting closer to being 'self-sufficient'. Being able to transfer files into and out of the system is an important milestone towards that goal. Recent improvements in networking support and serial port reliability & speed have made that possible.
 
 **Serial**
-Transferring limited size ascii files can be done with reasonable reliability via serial lines and terminal emulation. `cat > filename`and then paste text into the terminal is reasonably efficient. If this fails marginally, turn off echo in order to reduce the interrupt load on the system:
+Transferring limited size ascii files can be done with reasonable reliability via serial lines and terminal emulation. Using `cat > filename` on ELKS and then pasting text into the terminal is reasonably efficient. If this fails marginally (losing a few bytes here and there), turn off echo in order to reduce the interrupt load on the system:
 ```
 stty raw; cat > filename; stty -raw
 ```
@@ -19,23 +19,24 @@ Even binary files may be transferred this way by first converting them to ascii.
 ```
 hexdump -e '"%06.6_ax:" 8/1 " %02x" " " 8/1 " %02x" "  " ' -e '16/1 "%_p" "\n"' "$@"
 ```
-to create the ascii file, then `hd -r` on ELKS to convert it back.
-A far more efficient (and traditional!) way is using `uuencode` and `uudecode`. Instead of turning 16 bytes into 69 which `hd`does, `uuencode`converts 2 bytes into 3 ascii characters. The commands are part of the uucp package. The (simplified) syntax is
+to create the ascii file, then transfer it and use `hd -r` on ELKS to convert it back.
+
+A far more efficient (and traditional!) way is using `uuencode` and `uudecode`. Instead of turning 16 bytes into 69 which `hd` does, `uuencode` converts 2 bytes into 3 ascii characters. The commands are part of the uucp package. The (simplified) syntax is
 ```
 uuencode newname < inputfile > outputfile
 ```
-where `newname` is the filename to be used when the file is decoded and recreated. Even the mode (protection codes) of the file is stored in the encoded file and will be recreated during decoding if possible. To decode, simply give the command
+where `newname` is the filename to be used when the file is decoded and recreated. Even the filemode (protection codes) are stored in the encoded file and will be recreated during decoding if possible. To decode, simply give the command
 ```
 uudecode < inputfile
 ```
 and the old file (and filename + modes) will be recreated. There are many options to override the defaults, check the man-pages for details.
 
-Taking ascii files from ELKS via serial is usually easy (and fully reliable) since most systems will have no problems keeping up with the speed of the ELKS system.
+Transferring text or uuencoded binary files from ELKS via serial is usually easy (and reliable) since most systems will have no problems keeping up with the speed of the ELKS system.
 
 Mechanisms to make serial transfers binary and fully reliable - Kermit, X/Y/Z-modem etc. - are forthcoming. 
 
 ### ELKS networking
-ELKS has 'reasonably stable' TCP/IP and Ethernet (ne2k interface), and reliable (albeit slow) file transfer is available both ways. The quality and diversity of this support is changing constantly. Currently, the `urlget` program is the key to move files into ELKS. For outgoing files, the `httpd` server does the job - for now. 
+ELKS has 'reasonably stable' TCP/IP and Ethernet (ne2k interface) support, and reliable (albeit slow) file transfer works both ways. The quality and diversity of this support is changing constantly. Currently, the `urlget` program is the key to move files into ELKS. For outgoing files, the `httpd` server does the job - for now. 
 Check that the ethernet interface gets configured correctly during boot:
 ```
 eth: NE2K at 0x300, irq 12, MAC 00:40:C7:21:D7:9F
