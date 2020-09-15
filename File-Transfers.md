@@ -29,7 +29,7 @@ where `newname` is the filename to be used when the file is decoded and recreate
 ```
 uudecode < inputfile
 ```
-and the old file (and filename + modes) will be recreated. There are many options to override the defaults, check the man-pages for details.
+and the original file (and filename + modes) will be recreated. There are many options to override the defaults, check the man-pages for details.
 
 Transferring text or uuencoded binary files from ELKS via serial is usually easy (and reliable) since most systems will have no problems keeping up with the speed of the ELKS system.
 
@@ -37,11 +37,12 @@ Mechanisms to make serial transfers binary and fully reliable - Kermit, X/Y/Z-mo
 
 ### ELKS networking
 ELKS has 'reasonably stable' TCP/IP and Ethernet (ne2k interface) support, and reliable (albeit slow) file transfer works both ways. The quality and diversity of this support is changing constantly. Currently, the `urlget` program is the key to move files into ELKS. For outgoing files, the `httpd` server does the job - for now. 
-Check that the ethernet interface gets configured correctly during boot:
+
+Verify that the ethernet interface was actually configured correctly during boot by looking at the console boot messages:
 ```
 eth: NE2K at 0x300, irq 12, MAC 00:40:C7:21:D7:9F
 ```
-... and use the `ps` command to check that the network is up and running (look for the `ktcp`-process):
+Use the `ps` command to check that the network is up and running (look for the `ktcp`-process and the telnet and http daemons):
 ```
 # ps
   PID   GRP  TTY USER STAT CSEG DSEG  HEAP   FREE   SIZE COMMAND
@@ -57,7 +58,7 @@ eth: NE2K at 0x300, irq 12, MAC 00:40:C7:21:D7:9F
    41    22   S0 root    R 562c 345a  1024   6428  18640 ps 
 # 
 ```
-If it's not, run the `net start eth`command, and check that the messages don't indicate an error:
+If it's not, run the `net start eth` command, and check for errors in the output:
 ```
 # net start eth
 Starting networking on eth
@@ -69,7 +70,7 @@ Starting daemons telnetd httpd
 ```
 
 **urlget**
-`urlget` is a very flexible tool for transferring files into the ELKS system. Three programs in one – `urlget`, `httpget` and `ftpget`, supporting 3 different URLs and 3 protocols: HTTP, FTP and pure TCP (useful with `netcat`) - all requiring a server to talk to at the other end. Not a problem - if such a server is not already running, a python one-liner is normally all it takes to start your own. Which turns out to be preferable even such server is already running. More about that below.
+`urlget` is a very flexible tool for transferring files into the ELKS system. Three programs in one – `urlget`, `httpget` and `ftpget`, supporting 3 different URLs and 3 protocols: HTTP, FTP and pure TCP (useful with `netcat`) - all requiring a server to talk to at the other end. Not a problem - if such a server is not already running, a python one-liner is normally all it takes to start your own. Which frequently turns out to be preferable even when such server is already running – because you get access to you own home directory. More about that below.
 
 A summary of the command syntax:
 ```
@@ -82,13 +83,12 @@ urlget tcp://host:port/filepath
 httpget [-h] [-d] [-p] host filepath
 ftpget [-v] host[:port] filepath [username [passwd]]
 ```
-In all variants, the authentication can be omitted if acceptable to the server. If included, the username and passord are sent in plaintext over the network. Also, `port` may be omitted in most cases, which means use the default port - 80 for http, 21 for ftp. Fot `tcp`, the port must be included as there is no standard.
+In all variants, the authentication can be omitted if acceptable to the server. If included, note that the username and passord are sent in plaintext over the network. Also, `port` may be omitted in most cases, in which case the default port is used - 80 for http, 21 for ftp. For `tcp`, the port must be included as there is no standard.
 For `ftp`, if the filepath ends with a slash, a directory listing is delivered. The `-v` option to `ftp` enables long (`ls -l`) directory listings. Fot `http`, the `-h` option will include HTTP-headers in the output, `-d` will discard the contents, which is meaningful only with the `-h` option (display headers only), and the `-p` option will `post` data instead of fetching it. The data in this case is whatever follows a '?' in the filepath. This option is currently not very meaningful.
 
 The tcp-url sends the file name, but there is not standard way of handling such request at the other end, see below for a suggestion on how to use this variant.
 
 ### INBOUND HOWTO 
-Make sure the network is up and running on ELKS: Run `ps` - if `ktcp` is listed, you're ok, of not, run `net start eth`.
 
 If running QEMU, use the default qemu.sh script and make sure this line is 'uncommented': `NET="-netdev user,id=mynet,$FWD -device ne2k_isa,irq=12,netdev=mynet"`
 
@@ -97,7 +97,7 @@ If running QEMU, use the default qemu.sh script and make sure this line is 'unco
   - If you have python V3, run `python3 -m http.server 8000 --bind 127.0.0.1`. If your version is 2 (check by running `python -V` or resort to v3 explicitly if it exists, like `python3`): `python -m SimpleHTTPServer`. If running Windows, the commands may be a little different, Google it to find out.
   - This will make the current directory available for file transfers. 
 
-I you want something more stable, install and run `lighttpd` (see below). If using the default install- and config-files, the files to transfer would be places in a subdirectory of `/var/www/html`. Such as `/var/www/html/elks`. In this case you don't need to specify the port number (8000 above), or just add '80' for the record. Make sure to create the subdirectory and set the access bits. This installation requires root access.
+I you want something more 'durable', install and run `lighttpd` (see below). If using the default install- and config-files, the files to transfer would be placed in a subdirectory of `/var/www/html` - such as `/var/www/html/elks`. In this case you don't need to specify the port number (8000 above), or just add '80' (default) for the record. Make sure to create the `elks`subdirectory and set the access bits. This installation requires root access.
 - Put the file(s) you need to transfer into that directory (or a subdirectory).
 - Run 
   - [python3/python] `urlget http://10.0.2.2:8000/filename > local_filename` or `urlget http://10.0.2.2:8000/dir1/dir2/filename > local_filename`
@@ -132,14 +132,17 @@ The -v (verbose) option is meaningful only when listing directories (filepath ha
 TCP:
 In many ways the simplest of all variants is 'raw tcp': All you need is `netcat` (nc) on the server, which exists on most Unix and Linux systems.
 On the host, start `nc` so that it waits for connections and then transfers a file:
-`nc -l 2323 < elksout.txt`
+```
+nc -l 2323 < elksout.txt
+```
 2323 is a randomly selected port number (> 1024), which you need when making the connection from elks:
-`urlget tcp://host:port > localfile`
-The port number is mandatory since there is no default.
-`nc` doesn't know when to terminate the connection so you have to abort it with ^c.
+```
+urlget tcp://host:2323 > localfile
+```
+The port number is mandatory since there is no default. Notice that `nc` doesn't know when to terminate the connection, so you have to abort it with ^c.
 
 **ftpget and httpget**
-`urlget`may be linked to different names which will affect its behaviour. If you use `ftpget` it will use the ftp-protocol and the syntax is like this:
+`urlget` may be linked to different names which will affect its behaviour. If you use `ftpget` it will use the ftp-protocol and the syntax is like this:
 ```
 ftpget host[:port]  filepath [user [passwd]] > localfile
 ```
