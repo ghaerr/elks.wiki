@@ -357,7 +357,7 @@ To mount a filesystem after booting ELKS, use the `mount` command and specify th
 
 ```
 # mount /dev/fd1 /mnt          [mount MINIX floppy B on /mnt]
-# mount /dev/bda1 /mnt         [mount MINIX partition 1 on /mnt]
+# mount /dev/hda1 /mnt         [mount MINIX hard drive partition 1 on /mnt]
 # mount -t msdos /dev/fd1 /mnt [mount FAT floppy B on /mnt]
 ```
 Be sure to `sync` the data on drives before rebooting, and use `umount /dev/fd1` to unmount (eject) the floppy after use.
@@ -365,14 +365,14 @@ Be sure to `sync` the data on drives before rebooting, and use `umount /dev/fd1`
 #### Device Names
 Here's a useful list of block device names, useful for mounting, or using the root= option in /bootopts:
 ```
-/dev/bda       first hard drive, no partitions
-/dev/bda1      first hard drive, partition 1
-/dev/bda2      first hard drive, partition 2
-/dev/bda3      first hard drive, partition 3
-/dev/bda4      first hard drive, partition 4
-/dev/bdb       second hard drive, no partitions
-/deb/bdb1      second hard drive, partition 1
-/dev/bdc       usually USB drive
+/dev/hda       first hard drive, no partitions
+/dev/hda1      first hard drive, partition 1
+/dev/hda2      first hard drive, partition 2
+/dev/hda3      first hard drive, partition 3
+/dev/hda4      first hard drive, partition 4
+/dev/hdb       second hard drive, no partitions
+/deb/hdb1      second hard drive, partition 1
+/dev/hdc       usually USB drive
 /dev/fd0       floppy A
 /dev/fd1       floppy B
 ```
