@@ -81,19 +81,19 @@ ELKS can be installed on a hdd or floppy. The installation process supports the 
 
 Example:
 
-Start fdisk from a floppy binary image:
+- Start fdisk from a floppy binary image:
 `fdisk /dev/hda`
 Use the `n` command to create a partition /dev/hda1 of size 200MB. Make it bootable with `b`. Save everything with `w`. Exit with `q`.
 
-Format the partition as fat32 of size 180MB:
+- Format the partition as fat32 of size 180MB:
 `mkfat -fat32 /dev/hda1 180000`
 To create a MINIX partition use mkfs instead.
 
-Copy the kernel and all basic files required to boot ELKS:
+- Copy the kernel and all basic files required to boot ELKS:
 `sys /dev/hda1`
 Use the -M option to put ELKS boot loader in the MBR. This is required if you are using an empty hard drive and you do not have another boot loader.
 
-`reboot`
+- `reboot`
 
 For partitions less than 32MB FAT16 will be selected automatically by mkfat.
 
