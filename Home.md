@@ -95,7 +95,7 @@ Use the -M option to put ELKS boot loader in the MBR. This is required if you ar
 
 - `reboot`
 
-For partitions less than 32MB FAT16 will be selected automatically by mkfat.
+For partitions less than 32MB FAT16 will be selected automatically by mkfat. Once you booted you will need to copy yourself some additional commands and utils to the hdd image. If the ELKS boot manager does not know where is your new installation you can instruct it to boot from /dev/hda1 by pressing 1. 
 
 ### Building
 
