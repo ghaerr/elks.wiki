@@ -6,40 +6,42 @@ If something is missing you'd like to know about, please let us know.
 
 1. [Binaries](#Binaries)
     - [Images]()
-2. [Building](#Building)
+2. [Installation](#Installation)
+
+3. [Building](#Building)
     - [Toolchain]()
     - [Configuration Options]()
-3. [Booting](#Booting)
+4. [Booting](#Booting)
     - [Boot options]()
     - [Serial console]()
     - [QEMU boot]()
-4. [Logins](#Logins)
+5. [Logins](#Logins)
     - [Switching run levels]()
     - [Initial startup run level]()
     - [Single user run levels 1-2]()
     - [Multi user, multi console run levels 3-6]()
     - [Login device management]()
     - [sh vs sash shells]()
-5. [Serial Connectivity](#Serial-Connectivity)
+6. [Serial Connectivity](#Serial-Connectivity)
     - [Serial Logins]()
     - [Serial Mouse]()
     - [Serial with QEMU]()
-6. [Networking](#Networking)
+7. [Networking](#Networking)
     - [Starting networking with net start]()
     - [Ethernet]()
     - [Serial SLIP/CSLIP]()
     - [ktcp options]()
     - [Netstat / Arp]()
     - [Networking with QEMU]()
-7. [Processes and Memory](#Processes-and-Memory)
+8. [Processes and Memory](#Processes-and-Memory)
    - [ps]()
    - [meminfo]()
    - [chmem]()
-8. [Filesystems](#Filesystems)
+9. [Filesystems](#Filesystems)
    - [Minix native filesystem]()
    - [FAT MSDOS compatible filesystem]()
    - [Mounting, hard disk partitions and device names]()
-9. [Useful Commands](#Useful-Commands-and-Directories)
+10. [Useful Commands](#Useful-Commands-and-Directories)
 
 ### Binaries
 
@@ -66,6 +68,16 @@ Size   Format Filename          Description
 ```
 
 To copy a 1440k image onto a floppy from Linux, one could use `dd if=fd1440.bin of=/dev/fd0 bs=1024 count=1440`.
+
+### Installation
+
+ELKS can be installed on a hdd or floppy. The installation process supports the following filesystems: minix, FAT16 and FAT32. 
+
+- Boot a binary image of ELKS 
+- Create a partition using fdisk
+- Format the partition
+- Execute the **sys** command to transfer ELKS' kernel and commands
+- Reboot into your new installation
 
 ### Building
 
