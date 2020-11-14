@@ -71,12 +71,12 @@ To copy a 1440k image onto a floppy from Linux, one could use `dd if=fd1440.bin 
 
 ### Installation
 
-ELKS can be installed on a hdd or floppy. The installation process supports the following filesystems: MINIX, FAT16 and FAT32. 
+ELKS can be installed on a hdd or floppy. The installation process supports the following filesystems: MINIX, FAT16 and FAT32. The basic stages are:
 
 - Boot a binary image of ELKS 
-- Create a partition using fdisk
+- Create a partition using fdisk command
 - Format the partition
-- Execute the **sys** command to transfer ELKS' kernel and commands
+- Execute the **sys** command to transfer ELKS kernel and commands
 - Reboot into your new installation
 
 Example:
