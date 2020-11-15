@@ -246,7 +246,7 @@ Recompile and use the new kernel.
 
 Ethernet, SLIP and CSLIP link layers and the networking stack can be started quickly using the /bin/net shell script, which allows for specifying the link layer, and serial port and baud rate for SLIP/CSLIP. The default addresses of IP 10.0.2.15, gateway 10.0.2.2 and net mask 255.255.255.0 are used, but can be modified in the /bin/net script, as well as the default serial device and baud rate. Following is the usage for `net` as well as several examples:
 
-
+```
 net [start|stop] [eth|slip|cslip] [baud] [device]
 
 $ net start eth                           [starts ethernet networking]
