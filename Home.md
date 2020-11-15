@@ -238,7 +238,7 @@ Only one active network driver can be selected (NE2K or SMC). There is no automa
 #define WD_PORT         0x240
 ```
 A third parameter is the ROM address that is configured in:
-`#define WD_SHMEMSEG	0xce00U`
+`#define WD_SHMEMSEG	0xce00U` in `/elks/arch/i86/drivers/net/wd.c`
 
 Recompile and use the new kernel.
 
