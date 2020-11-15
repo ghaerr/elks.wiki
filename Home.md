@@ -230,14 +230,13 @@ ELKS supports TCP/IP networking via a sockets library in the kernel and a user m
 
 #### Kernel config
 
-Only one active network driver can be selected (NE2K or SMC). There is no automatic `IO base address` and `IRQ` detection. Default values are used and they might differ from you network card configuration. Check the pins on your card. To change these for a SMC card go to: `/elks/elks/include/arch/ports.h` and replace the values in: 
+Only one active network driver can be selected (NE2K or SMC). There are three parameters to configure: `IO base address`, `IRQ` detection and  `RAM base address`. Default values are used and they might differ from you network card configuration. Check the pins on your card. To change the `IRQ` and `IO base address` for a SMC card go to: `/elks/elks/include/arch/ports.h` and replace the values in: 
 ```
 /* wd, wd.c*/
 #define WD_IRQ          2
 #define WD_PORT         0x240
 ```
-A third parameter is the `RAM base address` and it is configured in:
-`#define WD_SHMEMSEG	0xce00U` in `/elks/arch/i86/drivers/net/wd.c`
+The `RAM base address` is configured in: `#define WD_SHMEMSEG	0xce00U` in `/elks/arch/i86/drivers/net/wd.c`
 
 Recompile and use the new kernel.
 
