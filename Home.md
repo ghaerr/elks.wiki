@@ -27,6 +27,7 @@ If something is missing you'd like to know about, please let us know.
     - [Serial Mouse]()
     - [Serial with QEMU]()
 7. [Networking](#Networking)
+    - [Kernel config]()
     - [Starting networking with net start]()
     - [Ethernet]()
     - [Serial SLIP/CSLIP]()
