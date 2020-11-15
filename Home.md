@@ -67,7 +67,7 @@ Size   Format Filename          Description
 32MB   FAT    hd32mbr-fat.bin   32MB partitioned hd, CHS=63,16,63
 ```
 
-To copy a 1440k image onto a floppy from Linux, one could use `dd if=fd1440.bin of=/dev/fd0 bs=1024 count=1440`.
+To copy a 1440k image onto a floppy from Linux, one could use `dd if=fd1440.bin of=/dev/fd0 bs=1024 count=1440`. Please note that ELKS is built with certain parameters compiled in the kernel. An example is the network card's parameters. If you need to change these you will need to recompile the kernel.
 
 ### Installation
 
