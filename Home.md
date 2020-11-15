@@ -227,7 +227,14 @@ The host mouse will be setup as a serial mouse connected to /dev/ttyS0, which is
 
 ### Networking
 
-ELKS supports TCP/IP networking via a sockets library in the kernel and a user mode networking stack `ktcp`. NE2K-compatible network cards are supported for ethernet networking, and serial connectivity via SLIP and CSLIP. Networking is started via the `net` script either at system start in `/etc/rc.d/rc.sys` or via the command line.
+ELKS supports TCP/IP networking via a sockets library in the kernel and a user mode networking stack `ktcp`. NE2K-compatible network cards, and SMC are supported for ethernet networking, and serial connectivity via SLIP and CSLIP. Networking is started via the `net` script either at system start in `/etc/rc.d/rc.sys` or via the command line.
+
+#### Kernel config
+
+Only one active network driver can be selected. There is no automatic IO base address and IRQ detection. Default values are used and they might differ from you network card configuration. Check the pins on your card. To change these for a SMC card go to: `/elks/elks/include/arch/ports.h` and replace the values in: 
+`/* wd, wd.c*/`
+`#define WD_IRQ          2`
+`#define WD_PORT         0x240`
 
 #### Starting networking with net start
 
