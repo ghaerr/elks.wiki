@@ -237,6 +237,8 @@ Only one active network driver can be selected (NE2K or SMC). There is no automa
 #define WD_IRQ          2
 #define WD_PORT         0x240
 ```
+Recompile and use the new kernel.
+
 #### Starting networking with net start
 
 Ethernet, SLIP and CSLIP link layers and the networking stack can be started quickly using the /bin/net shell script, which allows for specifying the link layer, and serial port and baud rate for SLIP/CSLIP. The default addresses of IP 10.0.2.15, gateway 10.0.2.2 and net mask 255.255.255.0 are used, but can be modified in the /bin/net script, as well as the default serial device and baud rate. Following is the usage for `net` as well as several examples:
