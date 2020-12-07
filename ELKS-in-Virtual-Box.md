@@ -1,4 +1,4 @@
-You need to convert the raw .bin images to the virtual box format .vdi:
+You need to convert the raw hdd .bin images to the virtual box format .vdi:
 
 `VBoxManage.exe convertfromraw --format VDI "d:\temp\hdd.bin" "d:\temp\hdd_vb.vdi"`
 
