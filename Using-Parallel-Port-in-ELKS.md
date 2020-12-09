@@ -25,6 +25,5 @@ int main(void) {
 }
 ```
 
-Start it with: `./pp`
-
+Then you need to copy the executable to ELKS.
 Expected result: all pins are set to 1 and after 5 seconds all pins are set to 0. 
