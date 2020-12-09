@@ -1,7 +1,7 @@
 Writing to the parallel port is as simple as writing to a memory address.
 
 Command line to compile your code:
-```$ ./cross/bin/ia16-elf-gcc hello.c -o hello -melks -mcmodel=small```
+```$ ./cross/bin/ia16-elf-gcc pp.c -o pp -melks -mcmodel=small```
 
 Code:
 ```
@@ -24,6 +24,8 @@ int main(void) {
   return 0;
 }
 ```
+
+Start it with: `./pp`
 
 Expected result:
 All pins are set to 1 and after 5 seconds all pins are set to 0. 
