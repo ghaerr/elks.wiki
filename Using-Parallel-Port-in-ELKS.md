@@ -27,5 +27,4 @@ int main(void) {
 
 Start it with: `./pp`
 
-Expected result:
-All pins are set to 1 and after 5 seconds all pins are set to 0. 
+Expected result: all pins are set to 1 and after 5 seconds all pins are set to 0. 
