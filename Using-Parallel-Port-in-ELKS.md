@@ -12,9 +12,6 @@ Code:
 
 #define base 0x378   //LPT0
 
-//to compile:  gcc -O parport.c -o parport
-//after compiling, set suid:  chmod +s parport   then, copy to /usr/sbin/
-
 int main(void) {
 
   outb(255,base);  //set all pins hi
