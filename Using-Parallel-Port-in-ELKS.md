@@ -3,7 +3,7 @@ Writing to the parallel port is as simple as writing to a memory address.
 Command line to compile your code:
 ```$ ./cross/bin/ia16-elf-gcc pp.c -o pp -melks -mcmodel=small```
 
-Code:
+Code of pp.c in ELKS base folder:
 ```
 #include <stdio.h>
 #include <stdlib.h>
