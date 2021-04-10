@@ -123,7 +123,7 @@ Here's an example of the distribution /bootopts file, with everything commented 
 #console=ttyS0 root=fd0 net=eth 3 # condensed
 #init=/bin/init 3   # multiuser serial
 #init=/bin/sh       # singleuser shell
-#console=ttyS0      # serial console
+#console=ttyS0,19200 # serial console
 #console=tty2       # alt2 console
 #root=bda1          # hd partition 1
 #ro                 # read-only root
@@ -139,6 +139,7 @@ Here's some more examples, hopefully self-explanatory:
 init=/bin/init 3 or just 3
 init=/bin/sh HOME=/ TERM=ansi
 console=ttyS0, console=/dev/tty2, etc
+console=ttyS0,38400
 console=tty1
 root=fd1, root=/dev/fd1, root=bda[1-4], bdb[1-4], bdc[1-4]
 net=eth, net=slip, net=cslip  starts predefined network configurations
