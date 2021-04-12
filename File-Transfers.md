@@ -84,9 +84,9 @@ httpget [-h] [-d] [-p] host filepath
 ftpget [-v] host[:port] filepath [username [passwd]]
 ```
 In all variants, the authentication can be omitted if acceptable to the server. If included, note that the username and passord are sent in plaintext over the network. Also, `port` may be omitted in most cases, in which case the default port is used - 80 for http, 21 for ftp. For `tcp`, the port must be included as there is no standard.
-For `ftp`, if the filepath ends with a slash, a directory listing is delivered. The `-v` option to `ftp` enables long (`ls -l`) directory listings. Fot `http`, the `-h` option will include HTTP-headers in the output, `-d` will discard the contents, which is meaningful only with the `-h` option (display headers only), and the `-p` option will `post` data instead of fetching it. The data in this case is whatever follows a '?' in the filepath. This option is currently not very meaningful.
+For `ftp`, if the filepath ends with a slash, a directory listing is delivered. The `-v` option to `ftp` enables long (`ls -l`) directory listings. For `http`, the `-h` option will include HTTP-headers in the output, `-d` will discard the contents, which is meaningful only with the `-h` option (display headers only), and the `-p` option will `post` data instead of fetching it. The data in this case is whatever follows a '?' in the filepath. This option is currently not very meaningful.
 
-The tcp-url sends the file name, but there is not standard way of handling such request at the other end, see below for a suggestion on how to use this variant.
+The tcp-url sends the file name, but there is no standard way of handling such request at the other end, see below for a suggestion on how to use this variant.
 
 ### INBOUND HOWTO 
 
@@ -117,7 +117,7 @@ for example
 ```
 urlget ftp://testuser:passwd@10.0.2.2:21/testfile > localfile
 ```
-The port number (in this case :21) is optional. 21 is the default and may be omitted. If the ftp server supports (allows) anonymous ftp, the username and password may be omitted. In that case the public (anonymous) ftp directory is where the file (`testfile`) will be looked for. Otherwise, if you provide you username and password (the are being sent over the network in clear text!), your home directory is the root directory for ftp. If `test file`ends with a slash `/`, then test file is assumed to be a directory, and the slash means 'list this directory. Example:
+The port number (in this case `:21`) is optional. 21 is the default and may be omitted. If the ftp server supports (allows) anonymous ftp, the username and password may be omitted. In that case the public (anonymous) ftp directory is where the file (`testfile`) will be looked for. Otherwise, if you provide your username and password (they are being sent over the network in clear text!), your home directory is the root directory for `ftp`. If `test file` ends with a slash `/`, then it is assumed to be a directory, and the slash means 'list this directory'. Example:
 ```
 urlget ftp://user:pass@10.0.2.2/
 ```
@@ -135,7 +135,7 @@ On the host, start `nc` so that it waits for connections and then transfers a fi
 ```
 nc -l 2323 < elksout.txt
 ```
-2323 is a randomly selected port number (> 1024), which you need when making the connection from elks:
+2323 is a randomly selected port number (> 1024), which you need when making the connection from ELKS:
 ```
 urlget tcp://host:2323 > localfile
 ```
@@ -163,6 +163,6 @@ As mentioned above, files may be transferred out of an ELKS system using the loc
 - [QEMU]Use curl or wget to fetch the files: [qemu] `curl http://localhost:8080/filename > filename`.
 - [Physical machine] `curl http://10.0.2.15/filename > somename`
 
-In order to access files not in the httpd-directory, symbolic links are useful. For example, if you want to transfer the entire hard disk: `cd /var/www; ln -s /dev/bda myfile`, then use curl from the other end to fetch `myfile`. Be warned, this is going to take some time. As of this writing the transfer speed is about 27k bytes per second on a physical system (386).
+In order to access files not in the httpd-directory, symbolic links are useful. For example, if you want to transfer the entire hard disk: `cd /var/www; ln -s /dev/hda myfile`, then use curl from the other end to fetch `myfile`. Be warned, this is going to take some time. As of this writing the transfer speed is about 27k bytes per second on a physical system (386/20, NE2K interface).
 
 As of ultimo august 2020 these mechanisms provide dependable file transfer both ways.
