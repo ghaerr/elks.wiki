@@ -189,7 +189,7 @@ Additional lines in /etc/inittab specify which commands to run for a series of r
 
 #### sh vs sash shells
 
-Two shells are available on ELKS. The standard shell `sh` is used when logging in as 'root', and provides a BASH-compatible scripting shell with modern capabilities including line editing using the arrow keys and TAB command completion. An alternative shell, `sash` (Stand Alone Shell), is provided for smaller-footprint use and is available when logging in as 'toor'. The file /etc/passwd specifies which shell to run based on login name.
+Two shells are available on ELKS. The standard shell `sh` is used when logging in as 'root', and provides a BASH-compatible scripting shell with modern capabilities including line editing using the arrow keys and TAB command completion. An alternative shell, `sash` (Stand Alone Shell), is provided for smaller-footprint use and is available when logging in as 'toor'. `sash` supports csh-like command-line history and editing, and has a number of builtin commands (such as `ls, rm, mkdir, ...`) for fast execution. The file /etc/passwd specifies which shell to run based on login name.
 
 
 ### Serial-Connectivity
