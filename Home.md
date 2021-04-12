@@ -125,7 +125,7 @@ Here's an example of the distribution /bootopts file, with everything commented 
 #init=/bin/sh       # singleuser shell
 #console=ttyS0,19200 # serial console
 #console=tty2       # alt2 console
-#root=bda1          # hd partition 1
+#root=hda1          # hd partition 1
 #ro                 # read-only root
 #net=slip
 ```
@@ -141,7 +141,7 @@ init=/bin/sh HOME=/ TERM=ansi
 console=ttyS0, console=/dev/tty2, etc
 console=ttyS0,38400
 console=tty1
-root=fd1, root=/dev/fd1, root=bda[1-4], bdb[1-4], bdc[1-4]
+root=fd1, root=/dev/fd1, root=hda[1-4], hdb[1-4], hdc[1-4]
 net=eth, net=slip, net=cslip  starts predefined network configurations
 ro, rw
 ```
@@ -392,7 +392,7 @@ The following shows telnetd using a smaller heap and stack of 1k bytes:
 
 ### Filesystems
 
-The native filesystem for ELKS is Minix v1, which support 14 character filenames. In addition, MSDOS FAT12, FAT16 and FAT32 filesystems are supported, with VFAT long filename support. The block device for mounting filesystems is /dev/bda for the first hard drive, and /dev/bdb for the second. Partitioned filesystems 1-4 are accessed by appending the digit to the block device, e.g. partition 2 on the first drive would be /dev/bda2. Floppy drives are /dev/fd0 for first floppy, and /dev/fd1 the second.
+The native filesystem for ELKS is Minix v1, which support 14 character filenames. In addition, MSDOS FAT12, FAT16 and FAT32 filesystems are supported, with VFAT long filename support. The block device for mounting filesystems is /dev/hda for the first hard drive, and /dev/hdb for the second. Partitioned filesystems 1-4 are accessed by appending the digit to the block device, e.g. partition 2 on the first drive would be /dev/hda2. Floppy drives are /dev/fd0 for first floppy, and /dev/fd1 the second.
 
 #### Mounting file systems
 
