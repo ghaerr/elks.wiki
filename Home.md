@@ -144,9 +144,10 @@ console=tty1
 root=fd1, root=/dev/fd1, root=hda[1-4], hdb[1-4], hdc[1-4]
 net=eth, net=slip, net=cslip  starts predefined network configurations
 ro, rw
+netirq=9
 ```
 
-To use, edit the file elkscmd/rootfs_template/bootopts and run "make" to create another image, or edit /bootopts when running ELKS and reboot.
+To use, edit the file elkscmd/rootfs_template/bootopts and run "make" to create another image, or edit /bootopts when running ELKS and reboot. More about runtime configuration options for network interface cards below.
 
 The entire process can be configured in or out by selecting "Boot Options in /bootopts" in the Kernel section of `make menuconfig`, and is by default ON.
 
@@ -231,7 +232,8 @@ ELKS supports TCP/IP networking via a sockets library in the kernel and a user m
 
 #### Kernel config
 
-Only one active network driver can be selected (NE2K or SMC) in the kernel. There are three parameters to configure: `IO base address`, `IRQ` and  `RAM base address`. Default values are used and they might differ from you network card configuration. Check the pins on your card. To change the `IRQ` and `IO base address`(PORT) for a SMC card go to: `/elks/elks/include/arch/ports.h` and replace the following values: 
+Only one active network driver can be selected (NE2K or SMC) in the kernel. There are three parameters to configure: `IO base address`, `IRQ` and  `RAM base address`. Default values are used and they might differ from your network card configuration. Check the dip-switches on your card (for soft-configured (PnP) cards, it may be necessary to run a DOS-based configuration utility in order to find the current settings). For the NE2K card, `IRQ` and `IO Base address` may be configured at runtime via the `/bootopts` file, see below. 
+To change the `IRQ` and `IO base address`(PORT) for a SMC card go to: `/elks/elks/include/arch/ports.h` and replace the following values: 
 ```
 /* wd, wd.c*/
 #define WD_IRQ          2
@@ -240,6 +242,8 @@ Only one active network driver can be selected (NE2K or SMC) in the kernel. Ther
 The `RAM base address` is configured in: `#define WD_SHMEMSEG	0xce00U` in `/elks/arch/i86/drivers/net/wd.c`
 
 Recompile and use the new kernel.
+
+Runtime configuration of the NE2K-driver is available via the `/bootopts` file. Use `netirq=` and `netport=` to enter the correct values. The IRQ is a decimal number, the port address is hexadecimal and may be preceded by '0x'. Make sure the changes don't cause the size of the `bootopts` file to exceed 255 bytes. Also keep an eye on the boot messages while booting the system, to verify that the card is found and configured correctly.
 
 #### Starting networking with net start
 
