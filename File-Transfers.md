@@ -70,21 +70,24 @@ Starting daemons telnetd httpd
 ```
 
 **urlget**
-`urlget` is a very flexible tool for transferring files into the ELKS system. Three programs in one – `urlget`, `httpget` and `ftpget`, supporting 3 different URLs and 3 protocols: HTTP, FTP and pure TCP (useful with `netcat`) - all requiring a server to talk to at the other end. Not a problem - if such a server is not already running, a python one-liner is normally all it takes to start your own. Which frequently turns out to be preferable even when such server is already running – because you get access to you own home directory. More about that below.
+`urlget` is a very flexible tool for transferring files to or from ELKS. Four programs in one – `urlget`, `httpget`, `ftpget` and `fit-put`, supporting 3 different URLs and 3 protocols: HTTP, FTP and pure TCP (useful with `netcat`) - all requiring a server to talk to at the other end. Not a problem - if such a server is not already running, a python one-liner is normally all it takes to start your own. Which frequently turns out to be preferable even when such server is already running – because you get access to you own home directory. More about that below.
 
 A summary of the command syntax:
 ```
 urlget http://host:port/filepath
 urlget http://username:passwd@host:port/filepath
 urlget ftp://host/filepath
-urlget ftp://username:passwd@host:port/filepath
+urlget ftp://username:passwd@host[:port]/filepath           (inbound)
+urlput ftp://username:passwd@host[:port]/filepath           (outbound)
 urlget tcp://host:port/filepath
 
 httpget [-h] [-d] [-p] host filepath
 ftpget [-v] host[:port] filepath [username [passwd]]
+ftpput [-v] host[:port] filepath [username [passwd]]
 ```
-In all variants, the authentication can be omitted if acceptable to the server. If included, note that the username and passord are sent in plaintext over the network. Also, `port` may be omitted in most cases, in which case the default port is used - 80 for http, 21 for ftp. For `tcp`, the port must be included as there is no standard.
-For `ftp`, if the filepath ends with a slash, a directory listing is delivered. The `-v` option to `ftp` enables long (`ls -l`) directory listings. For `http`, the `-h` option will include HTTP-headers in the output, `-d` will discard the contents, which is meaningful only with the `-h` option (display headers only), and the `-p` option will `post` data instead of fetching it. The data in this case is whatever follows a '?' in the filepath. This option is currently not very meaningful.
+For all variants, the authentication can be omitted if acceptable to the server. If included, note that the username and password are sent in plaintext over the network. Also, `port` may be omitted in most cases, in which case the default port is used - 80 for http, 21 for ftp. For `tcp`, the port must be included as there is no standard.
+For `ftpget`, if the filepath ends with a slash, a directory listing is delivered. The `-v` option extends the file listing to long format (`ls -l`). For `http`, the `-h` option will include HTTP-headers in the output, `-d` will discard the contents, which is meaningful only with the `-h` option (display headers only), and the `-p` option will `post` (send) data instead of fetching it. The data in this case is whatever follows a '?' in the filepath. This option is currently not very meaningful.
+`ftpput` will create new directories as needed and if permitted. `ftpput 10.0.2.2 /tmp/bin/sh name passed` will create the `tmp` and `bin` directories (relative to the current directory) if they don't exist
 
 The tcp-url sends the file name, but there is no standard way of handling such request at the other end, see below for a suggestion on how to use this variant.
 
