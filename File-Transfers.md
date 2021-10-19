@@ -77,8 +77,7 @@ A summary of the command syntax:
 urlget http://host:port/filepath
 urlget http://username:passwd@host:port/filepath
 urlget ftp://host/filepath
-urlget ftp://username:passwd@host[:port]/filepath           (inbound)
-urlput ftp://username:passwd@host[:port]/filepath           (outbound)
+urlget ftp://username:passwd@host[:port]/filepath
 urlget tcp://host:port/filepath
 
 httpget [-h] [-d] [-p] host filepath
