@@ -160,11 +160,11 @@ httpget [-h] [-d] [-p] host[:port] filepath > localfile
 ```
 
 ### OUTBOUND HOWTO
-As mentioned above, files may be transferred out of an ELKS system using the local http-server. As is the case with inbound files, the procedure is untrivial, but not difficult. 
-- Place the file/files to transfer in the `/var/www` directory.
+As mentioned above, files may be transferred out of an ELKS system either using ftp (`ftpput`) or the local http-server. The latter is non-trivial at first, easy when all is set up.
+- Place the file/files to transfer in the `/var/www` directory on ELKS.
 - [QEMU]Use curl or wget to fetch the files: [qemu] `curl http://localhost:8080/filename > filename`.
 - [Physical machine] `curl http://10.0.2.15/filename > somename`
 
 In order to access files not in the httpd-directory, symbolic links are useful. For example, if you want to transfer the entire hard disk: `cd /var/www; ln -s /dev/hda myfile`, then use curl from the other end to fetch `myfile`. Be warned, this is going to take some time. As of this writing the transfer speed is about 27k bytes per second on a physical system (386/20, NE2K interface).
 
-As of ultimo august 2020 these mechanisms provide dependable file transfer both ways.
+Using `ftpget` is simpler, in particular if a ftp-server is already running on the destination machine. The syntax is documented above and is identical to the `ftpget` variant.
