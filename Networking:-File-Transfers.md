@@ -1,6 +1,6 @@
 ### Intro
 
-ELKS is rapidly getting closer to being 'self-sufficient'. Being able to transfer files into and out of the system is an important milestone towards that goal. Recent improvements in networking support and serial port reliability & speed have made that possible.
+An important goal for ELKS has for a long time been to become self-sufficient: Able to operate without a host to build floppies. As of December 2021 that has been achieved - on PC-based hardware with the NE1K or NE2K ethernet interfaces. And via SLIP and serial port connections. ELKS supports the `telnet`-protocol (inbound and outbound) for interactive access, the `ftp`-protocol (inbound and outbound) for file transfers and `http` via the `ELKS` `httpd` server. Recent improvements in networking support, serial port reliability & speed and not the least a `ftp`/`ftpd` pair rewritten specifically for `ELKS`.
 
 **Serial**
 Transferring limited size ascii files can be done with reasonable reliability via serial lines and terminal emulation. Using `cat > filename` on ELKS and then pasting text into the terminal is reasonably efficient. If this fails marginally (losing a few bytes here and there), turn off echo in order to reduce the interrupt load on the system:
