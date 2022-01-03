@@ -109,7 +109,7 @@ I you want something more 'durable', install and run `lighttpd` (see below). If 
 If an `ftp` server is already running, you're OK. Check the server config-files to determine if anonymous access is available, and what directory such access is limited to. If you will be using authentication (username and password), ensure your user is allowed incoming ftp access.
 
 FTP:
-If no `ftp`-server is running, a`python`-based server is the easy way out, just like the http-example above. `pyftpdlib` must be installed, google it if directions are needed. Run `python3 -m pyftpdlib -p port -u someusername -P somepasswd` (see [the online docs](https://pypi.org/project/pyftpdlib/) for details). Any name and password will do, not limited to your local username/passwd, but they must match when making a connection. Anonymous authentication is supposed to work, but does not. The default port number is **2121**.
+If no `ftp`-server is running, a`python`-based server is the easy way out, just like the http-example above. `pyftpdlib` must be installed, google it if directions are needed. Run `python3 -m pyftpdlib -p port -u someusername -P somepasswd` (see [the online docs](https://pypi.org/project/pyftpdlib/) for details). Any name and password will do, not limited to your local username/passwd, but they must match when making a connection. Anonymous authentication is supposed to work, but does not. The default port number is **2121**. Also, be aware that this ftp-server does not support wildcards.
 
 Assuming an FTP server running and your user is an allowed ftp-user, you can ftp files into ELKS like this:
 ```
