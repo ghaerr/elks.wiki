@@ -1,6 +1,6 @@
 ### Intro
 
-An important goal for ELKS has for a long time been to become self-sufficient: Able to operate without a host to build floppies. As of December 2021 that has been achieved - on PC-based hardware with the NE1K or NE2K ethernet interfaces. And via SLIP and serial port connections. ELKS supports the `telnet`-protocol (inbound and outbound) for interactive access, the `ftp`-protocol (inbound and outbound) for file transfers and `http` via the `ELKS` `httpd` server. Recent improvements in networking support, serial port reliability & speed and not the least a `ftp`/`ftpd` pair rewritten specifically for `ELKS`.
+An important goal for ELKS has been to become self-sufficient: Able to operate without a host to build floppies. As of December 2021 that has been achieved - on PC-based hardware with the NE1K or NE2K ethernet interfaces. And via SLIP and serial port connections. ELKS supports the `telnet`-protocol (inbound and outbound) for interactive access, the `ftp`-protocol (inbound and outbound) for file transfers and `http` via the `ELKS` `httpd` server. Recent improvements in networking support, serial port reliability & speed and not the least a `ftp`/`ftpd` pair rewritten specifically for `ELKS`.
 
 **Serial**
 Transferring limited size ascii files can be done with reasonable reliability via serial lines and terminal emulation. Using `cat > filename` on ELKS and then pasting text into the terminal is reasonably efficient. If this fails marginally (losing a few bytes here and there), turn off echo in order to reduce the interrupt load on the system:
@@ -21,11 +21,11 @@ hexdump -e '"%06.6_ax:" 8/1 " %02x" " " 8/1 " %02x" "  " ' -e '16/1 "%_p" "\n"' 
 ```
 to create the ascii file, then transfer it and use `hd -r` on ELKS to convert it back.
 
-A far more efficient (and traditional!) way is using `uuencode` and `uudecode`. Instead of turning 16 bytes into 69 which `hd` does, `uuencode` converts 2 bytes into 3 ascii characters. The commands are part of the uucp package. The (simplified) syntax is
+A far more efficient (and traditional!) way is using `uuencode` and `uudecode`. Instead of turning 16 bytes into 69 which `hd` does, `uuencode` converts 2 bytes into 3 ascii characters. The commands are part of the `uucp` package. The (simplified) syntax is
 ```
 uuencode newname < inputfile > outputfile
 ```
-where `newname` is the filename to be used when the file is decoded and recreated. Even the filemode (protection codes) are stored in the encoded file and will be recreated during decoding if possible. To decode, simply give the command
+where `newname` is the filename to be used when the file is decoded and recreated. Even the filemode (protection codes) is stored in the encoded file and will be restored during decoding – if possible. To decode, simply give the command
 ```
 uudecode < inputfile
 ```
@@ -36,13 +36,13 @@ Transferring text or uuencoded binary files from ELKS via serial is usually easy
 Mechanisms to make serial transfers binary and fully reliable - Kermit, X/Y/Z-modem etc. - are forthcoming. 
 
 ### ELKS networking
-ELKS has 'reasonably stable' TCP/IP and Ethernet (ne2k interface) support, and reliable (albeit slow) file transfer works both ways. The quality and diversity of this support is changing constantly. Currently, the `urlget` program is the key to move files into ELKS. For outgoing files, the `httpd` server does the job - for now. 
+As of early 2022, Ethernet (ne2k) and TCP/IP support in ELKS is reliable and stable. Application level `telnet`, `ftp` and `http` protocols are supported. The quality and diversity of this support is improving constantly. Until recently, the `urlget` program was the key to move files into ELKS. Now, the availability of `ftp` (client and server) opens `ELKS` to the world so to speak. The `ftp` user application and the `ftpd` server deamon implement most basic `ftp` commands, enabling the use of visual file managers like FileZilla with ELKS.
 
 Verify that the ethernet interface was actually configured correctly during boot by looking at the console boot messages:
 ```
 eth: NE2K at 0x300, irq 12, MAC 00:40:C7:21:D7:9F
 ```
-Use the `ps` command to check that the network is up and running (look for the `ktcp`-process and the telnet and http daemons):
+Use the `ps` command to check that the network is up and running (look for the `ktcp`-process and the telnetd and ftpd daemons):
 ```
 # ps
   PID   GRP  TTY USER STAT CSEG DSEG  HEAP   FREE   SIZE COMMAND
@@ -58,9 +58,9 @@ Use the `ps` command to check that the network is up and running (look for the `
    41    22   S0 root    R 562c 345a  1024   6428  18640 ps 
 # 
 ```
-If it's not, run the `net start eth` command, and check for errors in the output:
+If it's not, run the `net start` command, and check for errors in the output:
 ```
-# net start eth
+# net start
 Starting networking on eth
 ktcp -b 10.0.2.15 10.0.2.2 255.255.255.0
 ktcp: ip 10.0.2.15, gateway 10.0.2.2, netmask 255.255.255.0
@@ -69,8 +69,30 @@ Starting daemons telnetd httpd
 #
 ```
 
+`net start` and the corresponding `net stop` commands are automatically run at startup if `net=eth` is included in the ELKS config-file `/bootopts`. The same configfile includes other options that define the network configuration. For more information, check out the chapter on Boot options in the main wiki. Here is a sample working `/bootopts` file:
+```
+## boot options max size 511 bytes                                              
+console=ttyS0,38400 debug net=eth 4 # serial console, multiuser, networking     
+#TZ=MDT7                # timezone                                              
+#QEMU=1 net=eth         # ftpd on QEMU                                          
+HOSTNAME=elks1          # set network IP from /etc/hosts                        
+GATEWAY=10.0.2.2                                                                
+NETMASK=255.255.255.0                                                           
+NETSTART="telnetd ftpd"                                                         
+netirq=12 netport=0x300 # NIC                                                   
+#init=/bin/init 3 n     # multiuser serial no /etc/rc.d/rc.sys                  
+#init=/bin/sh           # singleuser shell                                      
+#console=ttyS0,19200    # serial console                                        
+#root=hda1 ro           # root hd partition 1, read-only    
+```
+Notably, the NETSTART option specifies which daemons to start automatically, alternatives as of primo 2022 being `httpd`, `telnetd` and `ftpd`.
+
+## FTP - client and server
+
+TBD
+
 **urlget**
-`urlget` is a very flexible tool for transferring files to or from ELKS. Four programs in one – `urlget`, `httpget`, `ftpget` and `fit-put`, supporting 3 different URLs and 3 protocols: HTTP, FTP and pure TCP (useful with `netcat`) - all requiring a server to talk to at the other end. Not a problem - if such a server is not already running, a python one-liner is normally all it takes to start your own. Which frequently turns out to be preferable even when such server is already running – because you get access to you own home directory. More about that below.
+`urlget` is a very flexible tool for transferring files to or from ELKS, and particularly well suited for inclusion into scripts. Four programs in one – `urlget`, `httpget`, `ftpget` and `ftpput`, supporting 3 different URLs and 3 protocols: HTTP, FTP and pure TCP (useful with `netcat`) - all requiring a server to talk to at the other end. Not a problem - if such a server is not already running, a python one-liner is normally all it takes to start your own. Which frequently turns out to be preferable even when such server is already running – because you get access to you own home directory. More about that below.
 
 A summary of the command syntax:
 ```
