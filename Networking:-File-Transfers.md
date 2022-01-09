@@ -3,7 +3,9 @@
 An important goal for ELKS has been to become self-sufficient: Able to operate without a host to build floppies. As of December 2021 that has been achieved - on PC-based hardware with the NE1K or NE2K ethernet interfaces. And via SLIP and serial port connections. ELKS supports the `telnet`-protocol (inbound and outbound) for interactive access, the `ftp`-protocol (inbound and outbound) for file transfers and `http` via the `ELKS` `httpd` server. Recent improvements in networking support, serial port reliability & speed and not the least a `ftp`/`ftpd` pair rewritten specifically for `ELKS`.
 
 **Serial**
+
 Transferring limited size ascii files can be done with reasonable reliability via serial lines and terminal emulation. Using `cat > filename` on ELKS and then pasting text into the terminal is reasonably efficient. If this fails marginally (losing a few bytes here and there), turn off echo in order to reduce the interrupt load on the system:
+
 ```
 stty raw; cat > filename; stty -raw
 ```
@@ -44,19 +46,17 @@ eth: NE2K at 0x300, irq 12, MAC 00:40:C7:21:D7:9F
 ```
 Use the `ps` command to check that the network is up and running (look for the `ktcp`-process and the telnetd and ftpd daemons):
 ```
-# ps
-  PID   GRP  TTY USER STAT CSEG DSEG  HEAP   FREE   SIZE COMMAND
-    1     0      root    S 2f03 30b2  3072   2004  15696 /bin/init 6 
-   20    20    1 root    S 5d30 4c04     0   1972  13072 /bin/getty /dev/tty1 
-   21    21    2 root    S 5d30 5498     0   1972  13072 /bin/getty /dev/tty2 
-   22    22   S0 root    S 3769 42b4  1340   6644  64928 -/bin/sh 
-   10    10      root    S 4df6 5edb 13552  22218  69200 ktcp -b 10.0.2.15 10.0.2.2 255.255.255.0 
-   13    13      root    S 32d8 4967     0   2012  12320 telnetd 
-   16    16      root    S 4ae7 5295     0   2018  12800 httpd 
-   23    23   S1 root    S 5d30 57c1     0   1980  13088 /bin/getty /dev/ttyS1 9600 
-   24    24   S2 root    S 5d30 5956     0   1980  13088 /bin/getty /dev/ttyS2 9600 
-   41    22   S0 root    R 562c 345a  1024   6428  18640 ps 
-# 
+# ps                                                                            
+  PID   GRP  TTY USER STAT CSEG DSEG  HEAP   FREE   SIZE COMMAND                
+    1     0      root    S 3240 33ef  3072   2012  12864 /bin/init 4            
+   22    22    1 root    S 3564 36ff     0   1966  13136 /bin/getty /dev/tty1   
+   23    23   S0 root    S 3cca 71d3  1164   8860  66688 -/bin/sh               
+   24    24   S1 root    S 3cca 76e0  1164   8788  66688 -/bin/sh               
+   11    11      root    S 513b 63b2  1024  34752  75632 ktcp -b elks1 10.0.2.2 255.255.255.0                                                                   
+   15    15      root    S 5591 4c2e     0   1996  15376 telnetd                
+   18    18      root    S 5c26 5719     0  11406  32992 ftpd                   
+   27    23   S0 root    R 4e67 5f9f  1024   1188  13568 ps
+#
 ```
 If it's not, run the `net start` command, and check for errors in the output:
 ```
