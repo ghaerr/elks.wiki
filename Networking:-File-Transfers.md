@@ -89,9 +89,126 @@ Notably, the NETSTART option specifies which daemons to start automatically, alt
 
 ## FTP - client and server
 
-TBD
+### ftp client
+The interactive `ftp` client works like most ftp-clients for Linux, Unix and other OSes. Please refer to Linux `ftp`-man pages for general info. The following paragraphs discuss the exceptions to the 'standard'.
 
-**urlget**
+**Command line options**
+The `ftp`-client recognises the following command line options:
+```
+-u - username
+-p - password
+-P - Start in PASV (passive) mode. This is the default.
+-A - Start in PORT (active) mode
+-i - Disable multifile prompting.
+-q - Qemu mode, normally set automatically via the environment-variable QEMU, see below.
+-v - Verbose mode, equivalent to debug = 1, which is now the default.
+-d - Debug on. The default debug level is 1, repeat -d to increase the level top max 4.
+```
+
+Thus a typical command line for `ftp` may be
+```
+# ftp -u user 10.0.2.2 5050
+```
+or simply
+```
+# ftp
+```
+The former will connect to the given host or address and prompt for username and password, like this:
+```
+# ftp -u myusername 10.0.2.2 21                                                 
+Connected to 10.0.2.2.                                                          
+220 raspi2b FTP server (Version 6.4/OpenBSD/Linux-ftpd-0.17) ready.             
+Name (10.0.2.2:myusername):                                                     
+Password:                                                                       
+530 Login incorrect.                                                            
+Login failed: 530 Login incorrect.                                              
+ftp>
+```
+The port number is optional, default is 21.
+
+If `ftp` is invoked without arguments, the `open` command establishes the connection:
+```
+ftp> open 10.0.2.2                                                              
+Connected to 10.0.2.2.                                                          
+220 raspi2b FTP server (Version 6.4/OpenBSD/Linux-ftpd-0.17) ready.             
+Name (10.0.2.2:ftp): username                                                      
+Password:                                                                       
+230-                                                                            
+230- The programs included with the Debian GNU/Linux system are free software;  
+230- the exact distribution terms for each program are described in the         
+230- individual files in /usr/share/doc/*/copyright.                            
+230-                                                                            
+230- Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent          
+230- permitted by applicable law.                                               
+230 User helge logged in.                                                       
+Remote system is Unix/Linux, using binary mode                                  
+ftp> 
+```
+The commands currently supported by `ELKS ftp` are:
+```
+ftp> help                                                                       
+directory:      List remote directory                                           
+ls:     List remote directory                                                   
+get:    Fetch remote file                                                       
+mget:   Fetch multiple remote files                                             
+put:    Send file to remote                                                     
+mput:   Send multiple files to remote                                           
+cd:     Change (remote) working directory                                       
+pwd:    Show (remote) working directory                                         
+bin:    Set file transfer type to BINARY                                        
+ascii:  Set file transer type to ASCII                                          
+quit:   Quit program                                                            
+type:   Show file transfer type.                                                
+prompt: Toggle interactive multifile transfers                                  
+debug:  Set debug level 0-4 or 'off'.                                             
+bye:    Leave program                                                           
+!:      Invoke shell to execute local command.                                  
+?:      Alias for help.                                                         
+help:   Print this.                                                             
+close:  Close connection.                                                       
+open:   Open new connection, log in.                                            
+mkdir:  Create remote directory.                                                
+delete: Delete remote file.                                                     
+verbose:        Toggle debug off or 1, default 1.                               
+status: Show status, modes etc.                                                 
+lcd:    Change local working directory                                          
+glob:   Toggle globbing                                                         
+passive:        Toggle passive/active mode                                      
+ftp> 
+```
+Commands may be abbreviated to 3 characters. 
+
+Note the difference between `bye` and `close`: The former exits the program, the latter just closes the connection, and `ftp` is ready for a new `open` command. ^C will terminate the program.
+
+**ftp in QEMU**
+
+`ftp` (and the ELKS ftp server) take special measures to work seamlessly within QEMU. The `qemu.sh` script that comes with ELKS includes mapping necessary for the `ftpd` server to support passive connections:
+```
+# Simultaneous telnet, http and ftp forwarding
+FWD="\
+hostfwd=tcp:127.0.0.1:8080-10.0.2.15:80,\
+hostfwd=tcp:127.0.0.1:2323-10.0.2.15:23,\
+hostfwd=tcp::8020-:20,\
+hostfwd=tcp::8021-:21,\
+hostfwd=tcp::8041-:49821,\
+hostfwd=tcp::8042-:49822,\
+hostfwd=tcp::8043-:49823,\
+hostfwd=tcp::8044-:49824,\
+hostfwd=tcp::8045-:49825,\
+hostfwd=tcp::8046-:49826,\
+hostfwd=tcp::8047-:49827,\
+hostfwd=tcp::8048-:49828,\
+hostfwd=tcp::8049-:49829"
+```
+Make sure `QEMU=1` is enabled in either `/bootopts` or `/etc/profile`. The only limitation is that outbound `ftp` (from ELKS) requires passive mode (the default). Currently, when in QEMU-mode, the `ftp`-server will turn debug on, which means extra output to the console. This will eventually go away.
+
+---> WORK IN PROGRESS <----
+
+
+## Other file transfer commands
+
+### urlget
+
 `urlget` is a very flexible tool for transferring files to or from ELKS, and particularly well suited for inclusion into scripts. Four programs in one – `urlget`, `httpget`, `ftpget` and `ftpput`, supporting 3 different URLs and 3 protocols: HTTP, FTP and pure TCP (useful with `netcat`) - all requiring a server to talk to at the other end. Not a problem - if such a server is not already running, a python one-liner is normally all it takes to start your own. Which frequently turns out to be preferable even when such server is already running – because you get access to you own home directory. More about that below.
 
 A summary of the command syntax:
