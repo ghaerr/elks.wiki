@@ -129,7 +129,7 @@ Here's an example of the distribution /bootopts file, with everything commented 
 #ro                 # read-only root
 #net=slip
 ```
-For validation, the /bootopts file must start with ## and file size less be than 256 bytes.
+For validation, the /bootopts file must start with ## and file size less be than 512 bytes.
 \# = comment, options are space separated, multiple lines ok.
 Devices can be specified by /dev/ prefix or without.
 Non-reserved options without '=' inside them are treated as arguments to /bin/init or init=, and options with '=' are passed as environment variables to the init (or other init=) process.
@@ -195,7 +195,9 @@ Two shells are available on ELKS. The standard shell `sh` is used when logging i
 
 ### Serial-Connectivity
 
-ELKS supports two serial ports, /dev/ttyS0 and /dev/ttyS1 (COM1 and COM2) for use as logins, outbound terminal emulation to other systems, and mouse connections for the Nano-X graphical window system.
+ELKS supports two serial ports, /dev/ttyS0 and /dev/ttyS1 (COM1 and COM2) for use as logins, outbound terminal emulation to other systems, network connections (`slip/cslip`, see the [Networking](#Networking) section below) and mouse connections for the Nano-X graphical window system. It is possible to increase the number of serial ports to 4 - if the required interrupt lines are available - by manually editing the kernel config-file.
+
+Hardware flow Control is not supported. Serial speed up to 115200 is possible if the hardware can handle it. Speeds 38400 and 57600 have been found to work on vintage 286 and 386 based systems.
 
 #### Serial Logins
 As discussed above in [Logins](#Logins), the serial ports can be turned on for logins by setting run level 3 by running `init 3` at shell prompt. 
@@ -243,7 +245,7 @@ The `RAM base address` is configured in: `#define WD_SHMEMSEG	0xce00U` in `/elks
 
 Recompile and use the new kernel.
 
-Runtime configuration of the NE2K-driver is available via the `/bootopts` file. Use `netirq=` and `netport=` to enter the correct values. The IRQ is a decimal number, the port address is hexadecimal and may be preceded by '0x'. Make sure the changes don't cause the size of the `bootopts` file to exceed 255 bytes. Also keep an eye on the boot messages while booting the system, to verify that the card is found and configured correctly.
+Runtime configuration of the NE2K-driver is available via the `/bootopts` file. Use `netirq=` and `netport=` to enter the correct values. The IRQ is a decimal number, the port address is hexadecimal and may be preceded by '0x'. Make sure the changes don't cause the size of the `bootopts` file to exceed 511 bytes. Also keep an eye on the boot messages while booting the system, to verify that the card is found and configured correctly.
 
 #### Starting networking with net start
 
