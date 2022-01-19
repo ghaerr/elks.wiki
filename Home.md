@@ -46,29 +46,29 @@ If something is missing you'd like to know about, please let us know.
 
 ### Binaries
 
-The ELKS system must be booted up on PC-compatible hardware, or a PC emulator. There are a variety of binary images available, which are copied onto physical floppy disks or USB thumb drives for booting. The recommended image to use for first time users is a 1.44M floppy image intended for 3.5" disks, but can also be used with a PC emulator, such as qemu. This image is named `fd1440.bin`. Following is the full list of binary images produced by the ELKS build (in the images/ directory), and will also be available for direct download:
+The ELKS system must be booted up on PC-compatible hardware, or a PC emulator. There are a variety of binary images available, which are copied onto physical floppy disks or USB thumb drives for booting. The recommended image to use for first time users is a 1.44M floppy image intended for 3.5" disks, but can also be used with a PC emulator, such as qemu. This image is named `fd1440.img`. Following is the full list of binary images produced by the ELKS build (in the images/ directory), and will also be available for direct download:
 
 ```
 Size   Format Filename          Description
 -----  ------ ----------------  --------------------------------------------------------
-1440k  Minix  fd1440.bin        Build-configuration specific (usually Minix 3.5" floppy)
+1440k  Minix  fd1440.img        Build-configuration specific (usually Minix 3.5" floppy)
 
-360k   Minix  fd360-minix.bin   5.25" floppy, 9 sectors, 2 heads
-720k   Minix  fd720-minix.bin   3.5" floppy, 9 sectors, 2 heads
-1440k  Minix  fd1440-minix.bin  3.5" floppy, 18 sectors, 2 heads
-2880k  Minix  fd2880-minix.bin  3.5" floppy, 36 sectors, 2 heads
-32MB   Minix  hd32-minix.bin    32MB flat hard disk, CHS=63,16,63
-32MB   Minix  hd32mbr-minix.bin 32MB partitioned hd, CHS=63,16,63
+360k   Minix  fd360-minix.img   5.25" floppy, 9 sectors, 2 heads
+720k   Minix  fd720-minix.img   3.5" floppy, 9 sectors, 2 heads
+1440k  Minix  fd1440-minix.img  3.5" floppy, 18 sectors, 2 heads
+2880k  Minix  fd2880-minix.img  3.5" floppy, 36 sectors, 2 heads
+32MB   Minix  hd32-minix.img    32MB flat hard disk, CHS=63,16,63
+32MB   Minix  hd32mbr-minix.img 32MB partitioned hd, CHS=63,16,63
 
-360k   FAT    fd360-fat.bin     5.25" floppy, 9 sectors, 2 heads
-720k   FAT    fd720-fat.bin     3.5" floppy, 9 sectors, 2 heads
-1440k  FAT    fd1440-fat.bin    3.5" floppy, 18 sectors, 2 heads
-2880k  FAT    fd2880-fat.bin    3.5" floppy, 36 sectors, 2 heads
-32MB   FAT    hd32-fat.bin      32MB flat hard disk, CHS=63,16,63
-32MB   FAT    hd32mbr-fat.bin   32MB partitioned hd, CHS=63,16,63
+360k   FAT    fd360-fat.img    5.25" floppy, 9 sectors, 2 heads
+720k   FAT    fd720-fat.img     3.5" floppy, 9 sectors, 2 heads
+1440k  FAT    fd1440-fat.img    3.5" floppy, 18 sectors, 2 heads
+2880k  FAT    fd2880-fat.img    3.5" floppy, 36 sectors, 2 heads
+32MB   FAT    hd32-fat.img      32MB flat hard disk, CHS=63,16,63
+32MB   FAT    hd32mbr-fat.img   32MB partitioned hd, CHS=63,16,63
 ```
 
-To copy a 1440k image onto a floppy from Linux, one could use `dd if=fd1440.bin of=/dev/fd0 bs=1024 count=1440`. Please note that ELKS is built with certain parameters compiled in the kernel. An example is the network card's parameters. If you need to change these you will need to recompile the kernel.
+To copy a 1440k image onto a floppy from Linux, one could use `dd if=fd1440.img of=/dev/fd0 bs=1024 count=1440`. Please note that ELKS is built with certain parameters compiled in the kernel. An example is the network card's parameters. If you need to change these you will need to recompile the kernel.
 
 ### Installation
 
@@ -121,8 +121,11 @@ Here's an example of the distribution /bootopts file, with everything commented 
 ```
 ##      
 #console=ttyS0 root=fd0 net=eth 3 # condensed
+#TZ=MDT7            # timezone
+#QEMU=1             # to use ftp/ftpd in qemu
 #init=/bin/init 3   # multiuser serial
 #init=/bin/sh       # singleuser shell
+#netirq=9 netport=0x300 # NIC
 #console=ttyS0,19200 # serial console
 #console=tty2       # alt2 console
 #root=hda1          # hd partition 1
@@ -153,7 +156,7 @@ The entire process can be configured in or out by selecting "Boot Options in /bo
 
 ### QEMU boot
 
-The provided shell script qemu.sh can be used to boot ELKS with any of the ELKS-produced disk images. This script is also used to redirect the serial port to the shell as well as provide additional images to mount after boot. See qemu.sh for more details, and uncomment the desired IMAGE= for the desired disk image. Running `./qemu.sh` will run QEMU with the default options and boot the file 'images/fd1440.bin'.
+The provided shell script qemu.sh can be used to boot ELKS with any of the ELKS-produced disk images. This script is also used to redirect the serial port to the shell as well as provide additional images to mount after boot. See qemu.sh for more details, and uncomment the desired IMAGE= for the desired disk image. Running `./qemu.sh` will run QEMU with the default options and boot the file 'images/fd1440.img'.
 
 ### Logins
 
@@ -230,7 +233,7 @@ The host mouse will be setup as a serial mouse connected to /dev/ttyS0, which is
 
 ### Networking
 
-ELKS supports TCP/IP networking via a sockets library in the kernel and a user mode networking stack `ktcp`. NE2K-compatible network cards, and SMC are supported for ethernet networking, and serial connectivity via SLIP and CSLIP. Networking is started via the `net` script either at system start in `/etc/rc.d/rc.sys` or via the command line.
+ELKS supports TCP/IP networking via a sockets library in the kernel and a user mode networking stack `ktcp`. NE2K-compatible network cards, and SMC are supported for ethernet networking, and serial connectivity via SLIP and CSLIP. Networking is started via the `net` script either at system start in `/etc/rc.d/rc.sys` or via the command line. If 'net=eth' is present in /bootopts (MINIX FS only), networking will be started at boot time. Networking IP address and daemon configuration is specified in the /etc/net.cfg file.
 
 #### Kernel config
 
@@ -424,6 +427,9 @@ Here's a useful list of block device names, useful for mounting, or using the ro
 /dev/hdc       usually USB drive
 /dev/fd0       floppy A
 /dev/fd1       floppy B
+/dev/rd0       ramdisk A
+/dev/rd1       ramdisk B
+/dev/ssd       SSD (ram or flash) disk
 ```
 
 ### Useful-Commands-and-Directories
@@ -457,9 +463,10 @@ The following files and directories are used for ELKS configuration:
 ```
 /etc/inittab                    [initial run level and login devices]
 /etc/rc.d/rc.sys                [startup shell script, sets date and starts networking]
+/etc/net.cfg                    [network configuration]
 /etc/passwd                     [sets login users, user IDs and shells]
-/etc/motd                       [message displayed at boot]
-/etc/issue                      [message displayed at login]
+/etc/motd                       [build version message displayed at boot]
+/etc/issue                      [ELKS version message displayed at login]
 /etc/profile                    [global shell settings]
 /root/.profile                  [root shell settings]
 /bootopts                       [boot options]
