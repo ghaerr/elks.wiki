@@ -126,6 +126,7 @@ Here's an example of the distribution /bootopts file, with everything commented 
 #init=/bin/init 3   # multiuser serial
 #init=/bin/sh       # singleuser shell
 #netirq=9 netport=0x300 # NIC
+#bufs=128           # number of kernel buffers (XMS or External/main memory)
 #console=ttyS0,19200 # serial console
 #console=tty2       # alt2 console
 #root=hda1          # hd partition 1
@@ -198,7 +199,7 @@ Two shells are available on ELKS. The standard shell `sh` is used when logging i
 
 ### Serial-Connectivity
 
-ELKS supports two serial ports, /dev/ttyS0 and /dev/ttyS1 (COM1 and COM2) for use as logins, outbound terminal emulation to other systems, network connections (`slip/cslip`, see the [Networking](#Networking) section below) and mouse connections for the Nano-X graphical window system. It is possible to increase the number of serial ports to 4 - if the required interrupt lines are available - by manually editing the kernel config-file.
+ELKS supports two serial ports, /dev/ttyS0 and /dev/ttyS1 (COM1 and COM2) for use as logins, outbound terminal emulation to other systems, network connections (`slip/cslip`, see the [Networking](#Networking) section below) and mouse connections for the Nano-X graphical window system. It is possible to increase the number of serial ports to 4 - if the required interrupt lines are available - by manually editing the kernel configuration file elks/include/arch/ports.h.
 
 Hardware flow Control is not supported. Serial speed up to 115200 is possible if the hardware can handle it. Speeds 38400 and 57600 have been found to work on vintage 286 and 386 based systems.
 
@@ -238,13 +239,13 @@ ELKS supports TCP/IP networking via a sockets library in the kernel and a user m
 #### Kernel config
 
 Only one active network driver can be selected (NE2K or SMC) in the kernel. There are three parameters to configure: `IO base address`, `IRQ` and  `RAM base address`. Default values are used and they might differ from your network card configuration. Check the dip-switches on your card (for soft-configured (PnP) cards, it may be necessary to run a DOS-based configuration utility in order to find the current settings). For the NE2K card, `IRQ` and `IO Base address` may be configured at runtime via the `/bootopts` file, see below. 
-To change the `IRQ` and `IO base address`(PORT) for a SMC card go to: `/elks/elks/include/arch/ports.h` and replace the following values: 
+To change the `IRQ` and `IO base address`(PORT) for a SMC card go to: `elks/include/arch/ports.h` and replace the following values: 
 ```
 /* wd, wd.c*/
 #define WD_IRQ          2
 #define WD_PORT         0x240
 ```
-The `RAM base address` is configured in: `#define WD_SHMEMSEG	0xce00U` in `/elks/arch/i86/drivers/net/wd.c`
+The `RAM base address` is configured in: `#define WD_SHMEMSEG	0xce00U` in `elks/arch/i86/drivers/net/wd.c`
 
 Recompile and use the new kernel.
 
@@ -464,6 +465,7 @@ The following files and directories are used for ELKS configuration:
 /etc/inittab                    [initial run level and login devices]
 /etc/rc.d/rc.sys                [startup shell script, sets date and starts networking]
 /etc/net.cfg                    [network configuration]
+/etc/mount.cfg                  [auto-mounted or checked filesystems]
 /etc/passwd                     [sets login users, user IDs and shells]
 /etc/motd                       [build version message displayed at boot]
 /etc/issue                      [ELKS version message displayed at login]
