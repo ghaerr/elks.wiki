@@ -234,7 +234,7 @@ The host mouse will be setup as a serial mouse connected to /dev/ttyS0, which is
 
 ### Networking
 
-ELKS supports TCP/IP networking via a sockets library in the kernel and a user mode networking stack `ktcp`. NE2K-compatible network cards, and SMC are supported for ethernet networking, and serial connectivity via SLIP and CSLIP. Networking is started via the `net` script either at system start in `/etc/rc.d/rc.sys` or via the command line. If 'net=eth' is present in /bootopts (MINIX FS only), networking will be started at boot time. Networking IP address and daemon configuration is specified in the /etc/net.cfg file.
+ELKS supports TCP/IP networking via a sockets library in the kernel and a user mode networking stack `ktcp`. NE2K-compatible network cards, and SMC are supported for ethernet networking, and serial connectivity via SLIP and CSLIP. Networking is started via the `net` script either at system start in `/etc/rc.sys` or via the command line. If 'net=eth' is present in /bootopts (MINIX FS only), networking will be started at boot time. Networking IP address and daemon configuration is specified in the /etc/net.cfg file.
 
 #### Kernel config
 
@@ -442,8 +442,10 @@ arp                             [display ARP cache]
 ls /bin                         [list all commands]
 grep                            [search a file for a string]
 hd                              [hex dumper]
-init 1                          [turn off serial logins, use mouse]
+init 1                          [turn off serial logins, or use mouse]
 init 3                          [turn on serial logins]
+init 5                          [turn on multiuser virtual console logins]
+init 6                          [turn on multiuser consoles and serial logins]
 kilo                            [visual editor]
 meminfo                         [show memory usage]
 miniterm -s 19200               [login via serial to remote system at 19200 baud]
@@ -463,7 +465,7 @@ vi                              [UNIX vi editor]
 The following files and directories are used for ELKS configuration:
 ```
 /etc/inittab                    [initial run level and login devices]
-/etc/rc.d/rc.sys                [startup shell script, sets date and starts networking]
+/etc/rc.sys                     [startup shell script, sets date and starts networking]
 /etc/net.cfg                    [network configuration]
 /etc/mount.cfg                  [auto-mounted or checked filesystems]
 /etc/passwd                     [sets login users, user IDs and shells]
