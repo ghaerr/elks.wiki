@@ -95,6 +95,8 @@ To create a MINIX partition use mkfs instead.
 - `reboot`
 
 #### Remarks
+Please note that this is minimalistic install. For example when installing from a 360kb image you will miss most of the commands from `/bin`, many config files from `/etc` (such as `net.cfg`, `mount.cfg`) and the entire `/var` folder. You need to complement your installation by manually adding these files from another ELKS build image (e.g. hd32-fat.img).
+
 For partitions less than 32MB FAT16 will be selected automatically by mkfat. Once you booted into your new installation you will need to copy yourself some additional commands to the hdd. If the ELKS boot manager does not know where is your new installation you can instruct it to boot from /dev/hda1 by pressing 1. You can also format a partition as FAT16 or FAT32 using Windows 10. Windows puts extra hidden files on the formatted drive such as the folder "System Volume Information". Normally ELKS sys tool is capable of installing ELKS on a drive with "System Volume Information", but in case of failed install, you can try formatting the partition under Linux to remove this folder. [Dual boot of ELKS and DOS](Dual-boot-ELKS-and-DOS) might also be possible.
 
 ### Building
