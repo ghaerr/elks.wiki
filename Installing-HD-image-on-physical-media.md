@@ -3,7 +3,7 @@ Let's take hd32mbr-fat.img. This is a fat image with MBR.
 
 The procedure is:
 - write the image to physical media
-- boot from floppy and adjust CHS
+- boot from floppy and adjust CHS (Cylinders/Heads/Sectors)
 
 Example writing to micro SD card from Windows:
 - You can use the [dd command](http://www.chrysocome.net/dd) for Windows. First list your drives with `dd --list`. Find the ID of your drive. It should be something like `\\?\Device\HarddiskVolume66` and marked as "removeable media". Then use the command: `dd if=.\hd32mbr-fat.img of=\\?\Device\HarddiskVolume59 bs=1024 --size --progress`. If you see an error then first format the drive as fat32 and remove the assign drive letter and try again. Next connect your physical media to your computer
