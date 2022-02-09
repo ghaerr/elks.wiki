@@ -11,3 +11,5 @@ Example writing to micro SD card from Windows:
 - `reboot`
 
 You should have a bootable ELKS installation from your hard drive.
+
+Alternative solution is to boot from floppy and see the CHS of your hard drive. Then you can configure the CHS in ELKS menu build and generate new HD images of ELKS. Finally write such a new image and boot from it. 
