@@ -1,5 +1,5 @@
 One way to install ELKS on physical media is to use the HD images.
-Let's take hd32mbr-fat.img. This is a fat image with MBR. 
+Let's take the hd32mbr-fat.img. This is a fat image with MBR. 
 
 The procedure is:
 - write the image to a physical media
