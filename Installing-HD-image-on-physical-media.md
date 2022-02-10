@@ -3,7 +3,7 @@ One way to install ELKS on physical media is to use the HD images. Let's take th
 ### Method 1
 
 The procedure is:
-- write the image to a physical media
+- write the image to a physical media (the one you are going to use as a hard drive for your computer)
 - boot from floppy and adjust the CHS (Cylinders/Heads/Sectors)
 
 Example writing to micro SD card from Windows:
