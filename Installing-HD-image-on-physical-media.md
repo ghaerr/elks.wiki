@@ -16,7 +16,7 @@ You should have a bootable ELKS installation from your hard drive.
 ### Method 2
 
 The procedure is:
-- boot from floppy and check the CHS of your hard drive 
+- boot from floppy and check the CHS of your hard drive using the text output of the kernel
 - configure the CHS in ELKS kernel menu config and generate new HD images of ELKS (this way you should have a compatible image for your hdd)
 - finally write such a new image to your physical media and boot from it
 
