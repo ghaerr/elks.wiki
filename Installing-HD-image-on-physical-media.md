@@ -15,10 +15,13 @@ You should have a bootable ELKS installation from your hard drive.
 
 ### Method 2
 
-Alternative solution is to boot from floppy and check the CHS of your hard drive. Then you can configure the CHS in ELKS kernel menu config and generate new HD images of ELKS. Finally write such a new image to your physical media and boot from it. 
+The procedure is:
+- boot from floppy and check the CHS of your hard drive 
+- configure the CHS in ELKS kernel menu config and generate new HD images of ELKS (this way you should have a compatible image for your hdd)
+- finally write such a new image to your physical media and boot from it
 
 Please note that reporting of CHS might not be reliable on old systems. That is why there are two reports "BIOS" and "IDE".
 - `bioshd: hda BIOS CHS 610,16,63`
 - `bioshd: hda  IDE CHS 993,16,63`
 
-The "IDE" one is enabled in the kernel config menu in: `Kernel & hardware -> Drivers -> Block Device Drivers -> IDE hard drive CHS probe`. It might be more reliable than the "BIOS" one on old systems. If they are different you can try both if you need manually enter the CHS.
+The "IDE" one is enabled in the kernel config menu in: `Kernel & hardware -> Drivers -> Block Device Drivers -> IDE hard drive CHS probe`. It might be more reliable than the "BIOS" one on old systems. If they are different, try both.
