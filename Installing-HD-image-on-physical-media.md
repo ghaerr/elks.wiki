@@ -16,4 +16,5 @@ Alternative solution is to boot from floppy and check the CHS of your hard drive
 Please note that reporting of CHS might not be reliable on old systems. That is why there are two reports "BIOS" and "IDE".
 - `bioshd: hda BIOS CHS 610,16,63`
 - `bioshd: hda  IDE CHS 993,16,63`
+
 The "IDE" one is enabled in the kernel config menu in: `Kernel & hardware -> Drivers -> Block Device Drivers -> IDE hard drive CHS probe`. It might be more reliable than the "BIOS" one on old systems. If they are different you can try both if you need manually enter the CHS.
