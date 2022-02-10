@@ -1,5 +1,7 @@
 One way to install ELKS on physical media is to use the HD images. Let's take the hd32mbr-fat.img. This is a fat image with MBR. A physical media could be a USB card reader with micro SD card or IDE/SATA attached USB drive that you are going to use as ELKS boot device.
 
+### Method 1
+
 The procedure is:
 - write the image to a physical media
 - boot from floppy and adjust the CHS (Cylinders/Heads/Sectors)
@@ -10,6 +12,8 @@ Example writing to micro SD card from Windows:
 - `reboot`
 
 You should have a bootable ELKS installation from your hard drive.
+
+### Method 2
 
 Alternative solution is to boot from floppy and check the CHS of your hard drive. Then you can configure the CHS in ELKS menu build and generate new HD images of ELKS. Finally write such a new image to your physical media and boot from it. 
 
