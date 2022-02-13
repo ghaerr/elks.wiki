@@ -128,7 +128,8 @@ Here's an example of the distribution /bootopts file, with everything commented 
 #init=/bin/init 3   # multiuser serial
 #init=/bin/sh       # singleuser shell
 #netirq=9 netport=0x300 # NIC
-#bufs=128           # number of kernel buffers (XMS or External/main memory)
+#bufs=2500          # number of kernel buffers (XMS max 2500, EXT max 256)
+#sync=30            # seconds per auto-sync
 #console=ttyS0,19200 # serial console
 #console=tty2       # alt2 console
 #root=hda1          # hd partition 1
@@ -414,6 +415,7 @@ To mount a filesystem after booting ELKS, use the `mount` command and specify th
 # mount /dev/fd1 /mnt          [mount MINIX floppy B on /mnt]
 # mount /dev/hda1 /mnt         [mount MINIX hard drive partition 1 on /mnt]
 # mount -t msdos /dev/fd1 /mnt [mount FAT floppy B on /mnt]
+# mount -a /dev/fd1 /mnt       [mount (MINIX or FAT) floppy B on /mnt]
 ```
 Be sure to `sync` the data on drives before rebooting, and use `umount /dev/fd1` to unmount (eject) the floppy after use.
 
