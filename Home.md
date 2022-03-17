@@ -101,7 +101,7 @@ For partitions less than 32MB FAT16 will be selected automatically by mkfat. Onc
 
 ### Building
 
-Building ELKS from source code requires downloading and building a gcc cross-compiler for 8086, and then cloning the source repository from GitHub. Full instructions are [here]().
+Building ELKS from source code requires downloading and building a gcc cross-compiler for 8086, and then cloning the source repository from GitHub. Full instructions are [here](https://github.com/jbruchon/elks/blob/master/BUILD.md).
 
 #### Configuration options
 
