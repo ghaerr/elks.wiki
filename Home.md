@@ -127,7 +127,7 @@ Here's an example of the distribution /bootopts file, with everything commented 
 #QEMU=1             # to use ftp/ftpd in qemu
 #init=/bin/init 3   # multiuser serial
 #init=/bin/sh       # singleuser shell
-#netirq=9 netport=0x300 # NIC
+#netirq=9 netport=0x300 netram=0xD000 # NIC
 #bufs=2500          # number of kernel buffers (XMS max 2500, EXT max 256)
 #sync=30            # seconds per auto-sync
 #console=ttyS0,19200 # serial console
@@ -237,22 +237,26 @@ The host mouse will be setup as a serial mouse connected to /dev/ttyS0, which is
 
 ### Networking
 
-ELKS supports TCP/IP networking via a sockets library in the kernel and a user mode networking stack `ktcp`. NE2K-compatible network cards, and SMC are supported for ethernet networking, and serial connectivity via SLIP and CSLIP. Networking is started via the `net` script either at system start in `/etc/rc.sys` or via the command line. If 'net=eth' is present in /bootopts (MINIX FS only), networking will be started at boot time. Networking IP address and daemon configuration is specified in the /etc/net.cfg file.
+ELKS supports TCP/IP networking via a socket library in the kernel and a user mode networking stack `ktcp`. Several Ethernet card architectures are supported (check `menuconfig` for an updated list), plus serial connectivity via SLIP and CSLIP. Networking is started via the `net` script either at system start in `/etc/rc.sys` or via the command line. If 'net=eth' is present in /bootopts (MINIX FS only), networking will be started at boot time. Networking IP address and daemon configuration is specified in the /etc/net.cfg file or - optimally - in the `/bootopts` file.
 
-#### Kernel config
+#### Kernel config for networking
 
-Only one active network driver can be selected (NE2K or SMC) in the kernel. There are three parameters to configure: `IO base address`, `IRQ` and  `RAM base address`. Default values are used and they might differ from your network card configuration. Check the dip-switches on your card (for soft-configured (PnP) cards, it may be necessary to run a DOS-based configuration utility in order to find the current settings). For the NE2K card, `IRQ` and `IO Base address` may be configured at runtime via the `/bootopts` file, see below. 
-To change the `IRQ` and `IO base address`(PORT) for a SMC card go to: `elks/include/arch/ports.h` and replace the following values: 
+Only one active network driver can be selected in the kernel. There are two, possibly three parameters to configure: `IO base address`, `IRQ` and - for some interfaces - `RAM base address`. Default values are used and they might differ from your network card configuration. Check the dip-switches or jumpers on your card (for soft-configured (PnP) cards, it may be necessary to run a DOS-based configuration utility in order to find and/or change the current settings). For all card types, `IRQ` and `IO Base address` (and `RAM base address` for shared memory cards) may be configured at runtime via the `/bootopts` file, see below. 
+The defaults are set in the header file `elks/include/arch/ports.h`, for example: 
 ```
 /* wd, wd.c*/
 #define WD_IRQ          2
 #define WD_PORT         0x240
 ```
-The `RAM base address` is configured in: `#define WD_SHMEMSEG	0xce00U` in `elks/arch/i86/drivers/net/wd.c`
+The `RAM base address` is configured in: `#define WD_SHMEMSEG	0xce00U` in `elks/arch/i86/drivers/net/wd.c`. This option currently applies only to this the WD card.
 
-Recompile and use the new kernel.
+If you make changes, recompile and use the new kernel. However, configuring the network interfaces via `/bootopts` is strongly recommended and much simpler. Use `netirq=`, `netport=` and `netram=` to set the correct values. The IRQ is a decimal number, the port address and shared memory address are hexadecimal and may be preceded by '0x'. Make sure the changes don't cause the size of the `bootopts` file to exceed 511 bytes. Also keep an eye on the boot messages while booting the system, to verify that the card is found and configured correctly.
 
-Runtime configuration of the NE2K-driver is available via the `/bootopts` file. Use `netirq=` and `netport=` to enter the correct values. The IRQ is a decimal number, the port address is hexadecimal and may be preceded by '0x'. Make sure the changes don't cause the size of the `bootopts` file to exceed 511 bytes. Also keep an eye on the boot messages while booting the system, to verify that the card is found and configured correctly.
+For the `ne2k` and `wd80xx` cards, the configuration values you use must match those set in the card, either via soft-configuration (set via a software configuration tool) or via jumpers. The 3Com EL3/3C509 card uses the values you provide regardless of the setting on/in the card.
+
+The `ne2k` driver will recognize an 8bit vs a 16bit card and act correspondingly. If you use a 16bit card in an 8bit bus, you need to tell the driver about it. Do that by setting the low bit of the card's IO-address in `/bootopts`. E.g. if the IOport address  is 0x300, set it to 0x301.
+
+All network cards will report overruns and/or lost packets under heavy load. This is unavoidable and rarely a problem except for performance.
 
 #### Starting networking with net start
 
@@ -327,6 +331,10 @@ To telnet to ELKS telnetd from within ELKS, which now works great and supports m
 ```
 $ telnet 10.0.2.15              (telnet to ELKS from ELKS)
 ```
+
+#### More networking
+
+Check out the **Networking: File transfers** wiki for more information about ELKS and networking, file transfers in particular.
 
 
 ### Processes-and-Memory
