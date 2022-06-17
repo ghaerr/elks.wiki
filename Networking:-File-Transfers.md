@@ -38,7 +38,7 @@ Transferring text or uuencoded binary files from ELKS via serial is usually easy
 Mechanisms to make serial transfers binary and fully reliable - Kermit, X/Y/Z-modem etc. - are forthcoming. 
 
 ### ELKS networking
-As of early 2022, Ethernet (ne2k) and TCP/IP support in ELKS is reliable and stable. Application level `telnet`, `ftp` and `http` protocols are supported. The quality and diversity of this support is improving constantly. Until recently, the `urlget` program was the key to move files into ELKS. Now, the availability of `ftp` (client and server) opens `ELKS` to the world so to speak. The `ftp` user application and the `ftpd` server deamon implement most basic `ftp` commands, enabling the use of visual file managers like FileZilla with ELKS.
+As of 2022, Ethernet (ne2k, 3C309, WD8003) and TCP/IP support in ELKS is reliable and stable. Application level `telnet`, `ftp` and `http` protocols are supported. The quality and diversity of this support is improving constantly. Until recently, the `urlget` program was the key to move files into ELKS. Now, the availability of `ftp` (client and server) opens `ELKS` to the world so to speak. The `ftp` user application and the `ftpd` server deamon implement most basic `ftp` commands, enabling the use of visual file managers like FileZilla with ELKS.
 
 Verify that the ethernet interface was actually configured correctly during boot by looking at the console boot messages:
 ```
@@ -202,8 +202,15 @@ hostfwd=tcp::8049-:49829"
 ```
 Make sure `QEMU=1` is enabled in either `/bootopts` or `/etc/profile`. The only limitation is that outbound `ftp` (from ELKS) requires passive mode (the default). Currently, when in QEMU-mode, the `ftp`-server will turn debug on, which means extra output to the console. This will eventually go away.
 
----> WORK IN PROGRESS <----
+### FTP server
 
+The FTP server (aka ´ftp daemon´) is normally started automatically with the `net start` command. It will accept connections on the standard ftp port and supports both passive and port (active) modes. It requires the external user to log in, but neither checks the username or the password at this time, so you can use whatever default comes up or just empty lines.
+
+The server implements most of the regular `ftp` commands  and will tell you if a command is not implemented. In most cases it will detect if the remote client is Linux or Unix, and set binary (image) mode automatically. The SITE command is supported and enables (among other things) a file transfer delay to be specified, which enables file transfers between ELKS systems to run reasonably smooth. In most cases, such delays (on client and server sides) are set automatically because the programs recognize the ELKS platform as a special case.
+
+Likewise, the server will automatically detect QEMU and make adjustments accordingly (see above).
+
+>>>> MORE ABOUT SPECIAL SERVER COMMANDS <<<<
 
 ## Other file transfer commands
 
