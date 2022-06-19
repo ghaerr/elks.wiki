@@ -50,22 +50,27 @@ The ELKS system must be booted up on PC-compatible hardware, or a PC emulator. T
 
 ```
 Size   Format Filename          Description
------  ------ ----------------  --------------------------------------------------------
-1440k  Minix  fd1440.img        Build-configuration specific (usually Minix 3.5" floppy)
+-----  ------ ----------------  -----------------------------------------------------
+1440k  Minix  fd1440.img        Build-configuration specific (uses ibmpc-1440.config)
 
 360k   Minix  fd360-minix.img   5.25" floppy, 9 sectors, 2 heads
 720k   Minix  fd720-minix.img   3.5" floppy, 9 sectors, 2 heads
+1200k  Minix  fd1200-minix.img  3.5" floppy, 15 sectors, 2 heads
 1440k  Minix  fd1440-minix.img  3.5" floppy, 18 sectors, 2 heads
 2880k  Minix  fd2880-minix.img  3.5" floppy, 36 sectors, 2 heads
 32MB   Minix  hd32-minix.img    32MB flat hard disk, CHS=63,16,63
 32MB   Minix  hd32mbr-minix.img 32MB partitioned hd, CHS=63,16,63
 
-360k   FAT    fd360-fat.img    5.25" floppy, 9 sectors, 2 heads
+360k   FAT    fd360-fat.img     5.25" floppy, 9 sectors, 2 heads
 720k   FAT    fd720-fat.img     3.5" floppy, 9 sectors, 2 heads
+1200k  FAT    fd1200-fat.img    3.5" floppy, 15 sectors, 2 heads
 1440k  FAT    fd1440-fat.img    3.5" floppy, 18 sectors, 2 heads
 2880k  FAT    fd2880-fat.img    3.5" floppy, 36 sectors, 2 heads
 32MB   FAT    hd32-fat.img      32MB flat hard disk, CHS=63,16,63
 32MB   FAT    hd32mbr-fat.img   32MB partitioned hd, CHS=63,16,63
+
+1232k  FAT    fd1232-pc98.img    3.5" floppy, 1K sectors for PC-98
+1440k  FAT    fd1440-pc98.img    3.5" floppy, 512 byte sectors for PC-98
 ```
 
 To copy a 1440k image onto a floppy from Linux, one could use `dd if=fd1440.img of=/dev/fd0 bs=1024 count=1440`. Please note that ELKS is built with certain parameters compiled in the kernel. An example is the network card's parameters. If you need to change these you will need to recompile the kernel.
