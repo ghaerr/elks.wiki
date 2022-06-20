@@ -73,6 +73,8 @@ Size   Format Filename          Description
 1440k  FAT    fd1440-pc98.img    3.5" floppy, 512 byte sectors for PC-98
 ```
 
+Detailed information about the image content can be found in the configuration file: [elkscmd/Applications](https://github.com/jbruchon/elks/blob/master/elkscmd/Applications)
+
 To copy a 1440k image onto a floppy from Linux, one could use `dd if=fd1440.img of=/dev/fd0 bs=1024 count=1440`. Please note that ELKS is built with certain parameters compiled in the kernel. An example is the network card's parameters. If you need to change these you will need to recompile the kernel.
 
 ### Installation
