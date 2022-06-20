@@ -5,7 +5,6 @@ Following is a quick-start guide for learning how to set up and use ELKS quickly
 If something is missing you'd like to know about, please let us know.
 
 1. [Binaries](#Binaries)
-    - [Images]()
 2. [Installation](#Installation)
 
 3. [Building](#Building)
