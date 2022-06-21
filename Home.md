@@ -128,12 +128,16 @@ Allows setting the console to be serial (or any other device, such as virtual Al
 Here's an example of the distribution /bootopts file, with everything commented out:
 ```
 ##      
-#console=ttyS0 root=fd0 net=eth 3 # condensed
+#console=ttyS0 root=fd0 net=ne2k 3 # condensed
 #TZ=MDT7            # timezone
 #QEMU=1             # to use ftp/ftpd in qemu
 #init=/bin/init 3   # multiuser serial
 #init=/bin/sh       # singleuser shell
-#netirq=9 netport=0x300 netram=0xD000 # NIC
+#LOCALIP=10.0.2.16
+#HOSTNAME=elks16
+#ne2k=9,0x300
+#wd8003=3,0x280,0xD000
+#3c509=9,0x330
 #bufs=2500          # number of kernel buffers (XMS max 2500, EXT max 256)
 #sync=30            # seconds per auto-sync
 #console=ttyS0,19200 # serial console
@@ -247,16 +251,16 @@ ELKS supports TCP/IP networking via a socket library in the kernel and a user mo
 
 #### Kernel config for networking
 
-Only one active network driver can be selected in the kernel. There are two, possibly three parameters to configure: `IO base address`, `IRQ` and - for some interfaces - `RAM base address`. Default values are used and they might differ from your network card configuration. Check the dip-switches or jumpers on your card (for soft-configured (PnP) cards, it may be necessary to run a DOS-based configuration utility in order to find and/or change the current settings). For all card types, `IRQ` and `IO Base address` (and `RAM base address` for shared memory cards) may be configured at runtime via the `/bootopts` file, see below. 
+Multiple network drivers can be compiled into the kernel. There are two, possibly three parameters to configure: `IO base address`, `IRQ` and - for some interfaces - `RAM base address`. Default values are used and they might differ from your network card configuration. Check the dip-switches or jumpers on your card (for soft-configured (PnP) cards, it may be necessary to run a DOS-based configuration utility in order to find and/or change the current settings). For all card types, `IRQ` and `IO Base address` (and `RAM base address` for shared memory cards) may be configured at runtime via the `/bootopts` file, see below. 
 The defaults are set in the header file `elks/include/arch/ports.h`, for example: 
 ```
 /* wd, wd.c*/
 #define WD_IRQ          2
 #define WD_PORT         0x240
+#define WD_RAM          0xCE00   /* RAM base address */
 ```
-The `RAM base address` is configured in: `#define WD_SHMEMSEG	0xce00U` in `elks/arch/i86/drivers/net/wd.c`. This option currently applies only to this the WD card.
 
-If you make changes, recompile and use the new kernel. However, configuring the network interfaces via `/bootopts` is strongly recommended and much simpler. Use `netirq=`, `netport=` and `netram=` to set the correct values. The IRQ is a decimal number, the port address and shared memory address are hexadecimal and may be preceded by '0x'. Make sure the changes don't cause the size of the `bootopts` file to exceed 511 bytes. Also keep an eye on the boot messages while booting the system, to verify that the card is found and configured correctly.
+If you make changes, recompile and use the new kernel. However, configuring the network interfaces via `/bootopts` is strongly recommended and much simpler. Use `ne2k=irq,base`, `wd8003=irq,base,ram` or `3c509=irq,base` to set the correct values. The IRQ is a decimal number, the port address and shared memory address are hexadecimal and must be preceded by '0x'. Make sure the changes don't cause the size of the `bootopts` file to exceed 511 bytes. Also keep an eye on the boot messages while booting the system, to verify that the card is found and configured correctly.
 
 For the `ne2k` and `wd80xx` cards, the configuration values you use must match those set in the card, either via soft-configuration (set via a software configuration tool) or via jumpers. The 3Com EL3/3C509 card uses the values you provide regardless of the setting on/in the card.
 
@@ -266,12 +270,14 @@ All network cards will report overruns and/or lost packets under heavy load. Thi
 
 #### Starting networking with net start
 
-Ethernet, SLIP and CSLIP link layers and the networking stack can be started quickly using the /bin/net shell script, which allows for specifying the link layer, and serial port and baud rate for SLIP/CSLIP. The default addresses of IP 10.0.2.15, gateway 10.0.2.2 and net mask 255.255.255.0 are used, but can be modified in the /bin/net script, as well as the default serial device and baud rate. Following is the usage for `net` as well as several examples:
+Ethernet, SLIP and CSLIP link layers and the networking stack can be started quickly using the /bin/net shell script, which allows for specifying the link layer, and serial port and baud rate for SLIP/CSLIP. The default addresses of IP 10.0.2.15, gateway 10.0.2.2 and net mask 255.255.255.0 are used, but can be modified in the /etc/net.cfg script, as well as the default serial device and baud rate. Following is the usage for `net` as well as several examples:
 
 ```
-net [start|stop] [eth|slip|cslip] [baud] [device]
+net [start|stop|show] [ne2k|wd8003|3c509|slip|cslip] [baud] [device]
 
-$ net start eth                           [starts ethernet networking]
+$ net start                               [starts ethernet networking on default NIC]
+$ net show                                [show networking defaults]
+$ net start wd8003                        [starts ethernet networking on WD8003 NIC]
 $ net start slip                          [starts slip networking on /dev/ttyS0 at 57600 baud]
 $ net start slip 19200 /dev/ttyS1         [starts slip networking on /dev/ttyS1 at 19200 baud]
 $ net start cslip 4800                    [starts cslip networking on /dev/ttyS0 at 4800 baud]
@@ -284,15 +290,15 @@ The net start command also starts two daemons, `telnetd` and `httpd`, for TELNET
 The `net` script runs `ktcp` which is the actual user mode TCP/IP networking stack. For more direct control, ktcp can be run directly from the command line, as follows:
 
 ```
-ktcp [-b] [-d] [-p eth|slip|cslip] [-m mtu] [-s baud] [-l device] [localip] [gateway] [netmask]
+ktcp [-b] [-d] [-p ne2k|wd8003|3c509|slip|cslip] [-m mtu] [-s baud] [-l device] [localip] [gateway] [netmask]
    -b  run in background
    -d  debug mode
-   -p  link layer eth, slip or cslip
+   -p  link layer NIC name, slip or cslip
    -m  specify MTU (default 1024)
    -s  baud rate
    -l  device for SLIP or CSLIP
 
-# ktcp -b -p eth 10.0.2.15 10.0.2.2 255.255.255.0     [start ethernet networking as IP 10.0.2.15]
+# ktcp -b -p 3c509 10.0.2.15 10.0.2.2 255.255.255.0   [start ethernet networking on 3C509 NIC as IP 10.0.2.15]
 # ktcp -b -p slip 10.0.2.15 10.0.2.2 255.255.255.0    [start slip networking]
 # telnetd                                             [start telnetd]
 ```
