@@ -312,9 +312,9 @@ After starting networking, the `netstat` and `arp` commands will display network
 
 #### Networking with QEMU
 
-QEMU needs specific options to forward incoming packets to the emulated system, but will forward outgoing packets by default.
+QEMU emulates the NE2K interface and needs specific options to forward incoming packets to the emulated system. Outgoing packets are forwarded by default.
 
-The `qemu.sh` script sets up incoming IP packet forwarding for telnet on port 2323 and http on port 8080. This is configured using the following lines in qemu.sh, which also sets up the NE2K emulation network interface card to IRQ 12:
+The `qemu.sh` script sets up incoming IP packet forwarding for `telnet` on port 2323 and `http` on port 8080. This is configured using the following lines in qemu.sh, which also sets up the NE2K emulation network interface card to IRQ 12 (the default IO port address is 0x300):
 
 ```
 # Simultaneous telnet and http forwarding
@@ -331,17 +331,19 @@ To access ELKS from macOS, use "localhost" rather than the QEMU default gateway 
 $ telnet localhost 2323                   [telnet to ELKS from macOS]
 ```
 
-To telnet out from ELKS on QEMU to Linux or macOS, no host forwarding is needed as QEMU will auto-forward all outgoing packets, so use telnet as normal, and specify the IP address of your system and port, e.g.:
+To `telnet` out from ELKS on QEMU to Linux or macOS, no host forwarding is needed as QEMU will auto-forward all outgoing packets, so use telnet as normal, and specify the IP address of your system and port, e.g.:
 
     # telnet 192.168.179.176 23               [telnet from ELKS to host]
 
-In some cases, your system may not have a telnetd server running. On macOS, homebrew can be used to download a telnetd server, which is sometimes easier to setup on port 2424. Here it is being setup on port 23:
+In some cases, your system may not have a telnetd server running. On macOS, `homebrew` can be used to download a `telnetd` server, which is easier to setup on (e.g.) port 2323 (actually any port > 1024 because the lower ports are protected by the system). Here it is being setup on port 23:
 
     /usr/local/opt/telnetd/sbin/telnetd -debug 23 &     (start homebrew telnetd on port 23 on macOS)
 
-To telnet to ELKS telnetd from within ELKS, which now works great and supports multiple connections, connect to the ELKS IP (10.0.2.15) directly, since gethostbyname localhost is not yet implemented:
+To `telnet` to ELKS `telnetd` from within ELKS, which now works great and supports multiple connections, connect to the ELKS IP (10.0.2.15) directly, `localhost` (127.0.0.1) or the machine name as given in `/etc/localhost`:
 ```
 $ telnet 10.0.2.15              (telnet to ELKS from ELKS)
+$ telnet localhost
+$ telnet elks15
 ```
 
 #### More networking
