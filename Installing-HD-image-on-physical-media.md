@@ -12,6 +12,7 @@ Example writing to micro SD card from Windows:
 - `reboot`
 
 You should have a bootable ELKS installation from your hard drive.
+Method 1 has been tested and known to work at lest one time.
 
 ### Method 2
 
