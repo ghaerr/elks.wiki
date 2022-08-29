@@ -135,9 +135,10 @@ Here's an example of the distribution /bootopts file, with everything commented 
 #init=/bin/sh       # singleuser shell
 #LOCALIP=10.0.2.16
 #HOSTNAME=elks16
-#ne2k=9,0x300
-#wd8003=3,0x280,0xD000
-#3c509=9,0x330
+#comirq=,,10,7      # IRQ-settings for COM1-4
+#ne2k=9,0x300,0x80
+#wd8003=3,0x280,0xD000,0x80
+#3c509=9,0x330,0x80
 #bufs=2500          # number of kernel buffers (XMS max 2500, EXT max 256)
 #sync=30            # seconds per auto-sync
 #console=ttyS0,19200 # serial console
@@ -161,7 +162,7 @@ console=tty1
 root=fd1, root=/dev/fd1, root=hda[1-4], hdb[1-4], hdc[1-4]
 net=eth, net=slip, net=cslip  starts predefined network configurations
 ro, rw
-netirq=9
+comirq=,7            sets non-standard IRQ (7) on COM2
 ```
 
 To use, edit the file elkscmd/rootfs_template/bootopts and run "make" to create another image, or edit /bootopts when running ELKS and reboot. More about runtime configuration options for network interface cards below.
