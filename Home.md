@@ -14,6 +14,7 @@ If something is missing you'd like to know about, please let us know.
     - [Boot options]()
     - [Serial console]()
     - [QEMU boot]()
+    - [Boot error numbers]()
 5. [Logins](#Logins)
     - [Switching run levels]()
     - [Initial startup run level]()
@@ -172,6 +173,17 @@ The entire process can be configured in or out by selecting "Boot Options in /bo
 ### QEMU boot
 
 The provided shell script qemu.sh can be used to boot ELKS with any of the ELKS-produced disk images. This script is also used to redirect the serial port to the shell as well as provide additional images to mount after boot. See qemu.sh for more details, and uncomment the desired IMAGE= for the desired disk image. Running `./qemu.sh` will run QEMU with the default options and boot the file 'images/fd1440.img'.
+
+### Boot error numbers
+
+The ELKS boot process displays a '.' for each disk sector read, or a '*' for a disk sector retry. If an error occurs, a digit from 1 through 4 is displayed followed by '!'. The meaning of these error numbers is as follows:
+
+```
+1! - Disk read error, too many retries
+2! - Can't read second sector of MINIX boot (no payload)
+3! - No /linux system directory entry found (no system)
+4! - Bad system file format (incorrect header or invalid /linux image)
+```
 
 ### Logins
 
