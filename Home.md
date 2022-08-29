@@ -359,11 +359,16 @@ Check out the **Networking: File transfers** wiki for more information about ELK
 Details on ELKS internal process status can be seen by running the ps command:
 ```
 # ps
-  PID   GRP  TTY USER STAT CSEG DSEG  HEAP   FREE   SIZE COMMAND
-    1     0      root    S 2eb2 305c  3072   2016  15584 /bin/init 
-    7     7    1 root    S 36c8 3865     0   1967  13056 /bin/getty /dev/tty1 
-    8     8   S0 root    S 3d06 484f  1166   6818  64896 -/bin/sh 
-    9     8   S0 root    R 39f8 3280  1024   5952  18624 ps 
+elks17# ps
+  PID   GRP  TTY USER STAT CPU  HEAP  FREE   SIZE COMMAND
+    1     0      root    S   0  3072  2010  13072 /bin/init 3 
+   13    13    1 root    S   0     0  1980   8656 /bin/getty /dev/tty1 
+   14    14   S0 root    S   5  1188 13186  68960 -/bin/sh 
+   15    15   S2 root    S   0     0  1972   8656 /bin/getty /dev/ttyS2 57600 
+   16    14   S0 root    R  71  1024  1182  11824 ps 
+    7     7      root    S   0  1024 34748  76656 ktcp -b -p ne2k 10.0.2.17 10.0.2.2 255.255.255.0 
+    9     9      root    S   0     0  1994   9744 telnetd 
+   11    11      root    S   0     0  7320  28640 ftpd -d
 ```
 This display shows process 1 `/bin/init`, which reads the /etc/inittab file and controls ELKS run levels. A `getty` process is running on /dev/tty1 (the console), which displays a 'login:' prompt and is awaiting a login. A login shell '-/bin/sh' is running on ttyS0.
 
@@ -377,7 +382,7 @@ Z zombie (exited with saved exit status for parent)
 E exiting
 ```
 
-The HEAP and FREE columns show the process heap usage and (free) stack available, which are useful for tuning using the `chmem` command, explained below.
+The HEAP and FREE columns show the process heap usage and (free) stack available, which are useful for tuning using the `chmem` command, explained below. The CPU column shows current CPU usage in %.
 
 #### meminfo
 
@@ -432,7 +437,7 @@ The native filesystem for ELKS is Minix v1, which support 14 character filenames
 
 #### Mounting file systems
 
-To mount a filesystem after booting ELKS, use the `mount` command and specify the filesystem type, e.g.:
+To mount a filesystem after booting ELKS, use the `mount` command and optionally specify the filesystem type, e.g.:
 
 ```
 # mount /dev/fd1 /mnt          [mount MINIX floppy B on /mnt]
@@ -440,7 +445,7 @@ To mount a filesystem after booting ELKS, use the `mount` command and specify th
 # mount -t msdos /dev/fd1 /mnt [mount FAT floppy B on /mnt]
 # mount -a /dev/fd1 /mnt       [mount (MINIX or FAT) floppy B on /mnt]
 ```
-Be sure to `sync` the data on drives before rebooting, and use `umount /dev/fd1` to unmount (eject) the floppy after use.
+As ov version 0.6.0 `mount` automatically detects the file system type, making the `-a` and `-t` options less important. Be sure to `sync` the data on drives before rebooting, and use `umount /dev/fd1` to unmount the floppy after use. Entering `mount` without options lists the currently mounted file systems.
 
 #### Device Names
 Here's a useful list of block device names, useful for mounting, or using the root= option in /bootopts:
