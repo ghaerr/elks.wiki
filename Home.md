@@ -184,6 +184,7 @@ The ELKS boot process displays a '.' for each disk sector read, or a '*' for a d
 3! - No /linux system directory entry found (no system)
 4! - Bad system file format (incorrect header or invalid /linux image)
 ```
+![IMG_7913 2](https://user-images.githubusercontent.com/3629880/187378904-45751971-2845-4c37-851c-ae8e5b70b5b8.jpeg)
 
 ### Logins
 
