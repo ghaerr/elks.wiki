@@ -225,9 +225,15 @@ Two shells are available on ELKS. The standard shell `sh` is used when logging i
 
 ### Serial-Connectivity
 
-ELKS supports two serial ports, /dev/ttyS0 and /dev/ttyS1 (COM1 and COM2) for use as logins, outbound terminal emulation to other systems, network connections (`slip/cslip`, see the [Networking](#Networking) section below) and mouse connections for the Nano-X graphical window system. It is possible to increase the number of serial ports to 4 - if the required interrupt lines are available - by manually editing the kernel configuration file elks/include/arch/ports.h.
+ELKS supports up to 4 serial ports, /dev/ttyS0 thru /dev/ttyS3 (COM1 - COM4) for use as logins, outbound terminal emulation to other systems, network connections (`slip/cslip`, see the [Networking](#Networking) section below) and mouse connections for the Nano-X graphical window system. 
 
 Hardware flow Control is not supported. Serial speed up to 115200 is possible if the hardware can handle it. Speeds 38400 and 57600 have been found to work on vintage 286 and 386 based systems.
+
+The default IRQ assignments for serial lines (set in the kernel configuration file `elks/include/arch/ports.h`) are 4,3,5,7. IRQs are assigned by ELKS when a device is opened, so having multiple devices configured to use the same IRQ is not a problem. Further, ELKS will detect available devices at boot time and ignore configuration data for non-existent devices.
+
+The first two serial ports (COM1, COM2 or /dev/ttyS0 and /dev/ttyS1) may be configured (via `make menuconfig`, see the installation section above) to bypass parts of the low level driver in order to increase speed. This mode is meant for networking and file transfers and is not well suited for interactive use (logins).
+
+ELKS includes a diagnostic/test program for serial ports named `sercat`, please refer to the manual page for details. 
 
 #### Serial Logins
 As discussed above in [Logins](#Logins), the serial ports can be turned on for logins by setting run level 3 by running `init 3` at shell prompt. 
