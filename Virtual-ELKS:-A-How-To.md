@@ -17,15 +17,15 @@ Here a sample VB configuration:
 
 VB does not emulate any of the Ethernet interfaces supported by ELKS, so networking is not available unless you can figure out how to use `slip`. 
 
-If you want to use one of the auto built ELKS HD images with VB, you need to convert the raw .img image to virtual box format .vdi under WINDOWS. If you're running on a different platform, you'll have to translate  the command to the actual dialect:
+If you want to use one of the auto built ELKS HD images with VB, you need to convert the raw .img image to virtual box format `.vdi`. The command example below is for Windows. If you're running on a different platform, you'll have to translate  the command to the actual dialect:
 ```
-`VBoxManage.exe convertfromraw --format VDI "d:\temp\hdd.bin" "d:\temp\hdd_vb.vdi"`
+VBoxManage.exe convertfromraw --format VDI "d:\temp\hdd.bin" "d:\temp\hdd_vb.vdi"
 ```
 Attach the newly created drive as hdd. You will be able to boot it directly or mount it if you booted from floppy.
 
 ## 86Box
 
-86Box is a comprehensive x86 emulator covering a wide range of specific hardware components and systems. Its level of hardware specificity distinguishes it from most other platforms which makes is well suited for development. The price to pay is complexity. Getting the various components - CPUs, sockets, main boards, interfaces, peripherals and more to work together may not be possible. IOW - you have to know what you're doing unless you're using a prepackaged configuration - or are willing to spend time trying and failing.
+86Box is a comprehensive x86 emulator covering a wide range of specific hardware components and systems. Its level of hardware specificity distinguishes it from most other platforms which makes is well suited as a development environment. The price to pay is complexity. Getting the various components - CPUs, sockets, main boards, interfaces, peripherals and more to work together may be challenging. IOW - you have to know what you're doing unless you're using a prepackaged configuration - or are willing to spend time trying and failing.
 
 86Box emulates the selected systems extremely well, including realistic speed. E.g. if you choose Compaq Portable III as your system and use the built-in graphics, you'll get an amber screen that looks exactly like the real thing, including the (very slow) memory test as you power it up. Actually, at least when running on a Mac, the speed is significantly slower than the real thing, so choose a higher clock speed than you would otherwise do unless you have a really big coffee pot around. Part of the true-to-the-real-thing magic is the use of BIOS/Firmware from the original systems.
 
