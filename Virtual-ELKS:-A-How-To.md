@@ -27,17 +27,20 @@ Attach the newly created drive as hdd. You will be able to boot it directly or m
 
 86Box is a comprehensive x86 emulator covering a wide range of specific hardware components and systems. Its level of hardware specificity distinguishes it from most other platforms which makes is well suited as a development environment. The price to pay is complexity. Getting the various components - CPUs, sockets, main boards, interfaces, peripherals and more to work together may be challenging. IOW - you have to know what you're doing unless you're using a prepackaged configuration - or are willing to spend time trying and failing.
 
-86Box emulates the selected systems extremely well, including realistic speed. E.g. if you choose Compaq Portable III as your system and use the built-in graphics, you'll get an amber screen that looks exactly like the real thing, including the (very slow) memory test as you power it up. Actually, at least when running on a Mac, the speed is significantly slower than the real thing, so choose a higher clock speed than you would otherwise do unless you have a really big coffee pot around. Part of the true-to-the-real-thing magic is the use of BIOS/Firmware from the original systems.
+86Box emulates the selected systems extremely well, including realistic speed. E.g. if you choose Compaq Portable III as your system and select built-in graphics, you'll get an amber screen that looks exactly like the real thing, including the screen font and the (very slow) memory test as you power it up. Actually, at least when running on a Mac, the speed is significantly slower than the real thing, so choose a higher clock speed than you would otherwise do unless you have a really big coffee pot around. Also be aware that the speed factor is not consistent among emulated systems: An emulated IBM AT (286) is much faster than an emulated Compatible Portable III with the same processor. IOW - your milage will vary!
 
-86Box has a decent GUI which speeds up testing various configurations tremendously. What it doesn't do is warn you if you're making selected that are physically impossible or just bad choices. You have been warned.
+86Box has a decent GUI which speeds up testing various configurations tremendously. What it doesn't do is warn you if you're making selections that are physically impossible or just bad choices. You have been warned.
 
 While many different floppy types and sizes are supported, there is limited auto detection in 86Box. Make sure you configure the system to exactly match the floppy image you're using.
 
-Beware that in some configurations, there is no blinking text cursor on the screen. 86Box also get confused as to whether you're using caps lock or not some times. Using the shift button to get lower case for a while is painful but works, and suddenly the issue goes away. 
+Beware that in some configurations, there is no blinking text cursor on the screen (probably a bug). 86Box also gets easily confused as to whether you're using caps lock or not some times. Using the shift button to get lower case for a while is painful but works, and suddenly the issue goes away. 
 
-ELKS works well with many different 86Box combos. It emulates the ne2k ethernet card, so ELKS can communicate with the host and the outside world via `slirp`. It keeps a configuration file in its home (installation) directory (`86Box.cfg`), and changing configurations  may some times be faster via the config file than via the GUI - when you know what you're doing.
+ELKS works well with many different 86Box combos. It emulates the ne2k ethernet card, so ELKS can communicate with the host and the outside world via `slirp`. It keeps a configuration file in its home (installation) directory (`86Box.cfg`), and editing the  config-file directly may some times be faster than via the GUI - when you know what you're doing: Don't edit the file while 86Box is running and keep a copy of a working config around just in case.
 
-Here's a configuration that works:
+Some of the emulated systems have semi-modern BIOSes (such as AMI) that allow system configuration at startup. Use this as you would on a real system. The BIOS configuration will override the 86Box configuration. E.g. if your BIOS says two 1.44MB floppies and the `86Box.cfg` file says one 1.2M 5.25in drive, the former rules.
+
+Here are two configuration that works with ELKS, the first is a Compaq Portable III, the second a PC/AT with AMI BIOS. You will notice that the config file will keep entries for devices you no longer use - useful 'memory' in case you should go back to former configuration, but some times confusing.
+
 ```
 [General]
 vid_renderer = qt_software
@@ -132,12 +135,86 @@ irq = 5
 bios_addr = C8000
 
 ```
+This is the AMI PC/AT configuration with all extras deleted:
+```
+[General]
+vid_renderer = qt_software
+confirm_save = 0
+confirm_exit = 0
+confirm_reset = 0
 
-The ELKS boot screen looks like this:
+[Machine]
+machine = ibmatami
+cpu_family = 286
+cpu_speed = 8000000
+cpu_multi = 1
+cpu_use_dynarec = 0
+time_sync = local
+cpu = 1
+mem_size = 640
+
+[Video]
+gfxcard = ega
+
+[Input devices]
+mouse_type = none
+
+[Storage controllers]
+hdc = ide_isa
+cassette_enabled = 0
+cassette_mode = load
+
+[Novell NE2000]
+base = 0300
+irq = 11
+bios_addr = 00000
+mac = 90:e0:22
+
+[Sound]
+sound_type = int16
+
+[Network]
+net_host_device = en0
+net_type = slirp
+net_card = ne2k
+
+[Ports (COM & LPT)]
+lpt1_enabled = 0
+
+[Floppy and CD-ROM drives]
+fdd_01_turbo = 1
+fdd_02_type = 525_2hd_dualrpm
+fdd_02_turbo = 1
+fdd_01_type = 35_2hd
+
+[Hard disks]
+hdd_01_parameters = 63, 16, 993, 0, ide
+hdd_01_fn = /Users/helge/tmp/elks.bda.new.img
+hdd_01_ide_channel = 0:0
+
+[SLiRP Port Forwarding]
+0_external = 8080
+0_internal = 80
+1_protocol = udp
+1_external = 5555
+2_protocol = tcp
+2_external = 8323
+2_internal = 23
+3_protocol = tcp
+3_external = 8321
+3_internal = 21
+
+[Trident TVGA 8900B]
+memory = 256
+```
+
+The ELKS boot screen on the emulated Compaq looks like this:
 
 <img width="648" alt="Skjermbilde 2022-09-06 kl  14 09 13" src="https://user-images.githubusercontent.com/3629880/188632379-e94d254a-1e6a-438c-be17-c2819225c81a.png">
 
 In this example the HD is configured as a MFM (very old style) disk. It might as well be configured as IDE, using the XTIDE controller option.
+
+**For ELKS, the AMI AT is probably a better choice** than the Compaq, because the BIOS has the configuration feature mentioned above. And - in particular - the disk configuration allows for user specified geometry, which means the standard ELKS disk images may be used 'out of the box'. 
 
 ### Network configuration
 
