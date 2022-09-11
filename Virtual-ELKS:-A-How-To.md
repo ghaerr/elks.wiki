@@ -33,11 +33,11 @@ Attach the newly created drive as hdd. You will be able to boot it directly or m
 
 While many different floppy types and sizes are supported, there is limited auto detection in 86Box. Make sure you configure the system to exactly match the floppy image you're using.
 
-Beware that in some configurations, there is no blinking text cursor on the screen (probably a bug). 86Box also gets easily confused as to whether you're using caps lock or not some times. Using the shift button to get lower case for a while is painful but works, and suddenly the issue goes away. 
+Beware that in some configurations, there is no blinking text cursor on the screen (probably a bug). 86Box also gets confused some times about whether you're using caps-lock or not. Using the shift button to get lower case for a while is painful but works, and suddenly the issue goes away. 
 
 ELKS works well with many different 86Box combos. It emulates the ne2k ethernet card, so ELKS can communicate with the host and the outside world via `slirp`. It keeps a configuration file in its home (installation) directory (`86Box.cfg`), and editing the  config-file directly may some times be faster than via the GUI - when you know what you're doing: Don't edit the file while 86Box is running and keep a copy of a working config around just in case.
 
-Some of the emulated systems have semi-modern BIOSes (such as AMI) that allow system configuration at startup. Use this as you would on a real system. The BIOS configuration will override the 86Box configuration. E.g. if your BIOS says two 1.44MB floppies and the `86Box.cfg` file says one 1.2M 5.25in drive, the former rules.
+Some of the emulated systems have semi-modern BIOSes (such as AMI) that allow 'hardware' configuration at startup. Use this as you would on a real system. The BIOS configuration will override the 86Box configuration. E.g. if your BIOS says two 1.44MB floppies and the `86Box.cfg` file says one 1.2M 5.25in drive, the former rules.
 
 Here are two configuration that works with ELKS, the first is a Compaq Portable III, the second a PC/AT with AMI BIOS. You will notice that the config file will keep entries for devices you no longer use - useful 'memory' in case you should go back to former configuration, but some times confusing.
 
@@ -212,18 +212,21 @@ The ELKS boot screen on the emulated Compaq looks like this:
 
 <img width="648" alt="Skjermbilde 2022-09-06 kl  14 09 13" src="https://user-images.githubusercontent.com/3629880/188632379-e94d254a-1e6a-438c-be17-c2819225c81a.png">
 
-In this example the HD is configured as a MFM (very old style) disk. It might as well be configured as IDE, using the XTIDE controller option.
+In the Compaq example, the HD is configured as a MFM (very old style) disk. It might as well be configured as IDE, using the XTIDE controller option.
 
-**For ELKS, the AMI AT is probably a better choice** than the Compaq, because the BIOS has the configuration feature mentioned above. And - in particular - the disk configuration allows for user specified geometry, which means the standard ELKS disk images may be used 'out of the box'. 
+**For ELKS, the AMI AT is probably a better choice** than the Compaq, because of the ability to define any disk geometry (CHS values) explicitly in the hardware and the emulator. This means that the standard ELKS disk images may be used 'out of the box'. Also notice that the storage controller settings include a speed option: You can tell the emulator to set the disk speed to 'full' - as in RAM-disk - or a number of physical variants. Very valuable when you need 'real life' performance.
+
+<img width="828" alt="Skjermbilde 2022-09-11 kl  11 13 23" src="https://user-images.githubusercontent.com/3629880/189520163-e1fc715f-ae6d-49c8-8cf3-7944e8d674e9.png">
+
 
 ### Network configuration
 
 TBD
 
 ## PCE
-PCE is a lot simpler than most of the alternatives. It covers numerous platforms - MacPlus, AtariST and more - in addition to the IBMPC. X86 emulation is limited to the oldest variants: 8086/88, 80186/88 - which for all practical purposes means the original PC (5150) and the PC/XT (5160). 
+PCE is a lot simpler than most of the alternatives. It emulates numerous platforms - MacPlus, AtariST and more - in addition to the IBMPC. X86 emulation is limited to the oldest variants: 8086/88, 80186/88 - which for all practical purposes means the original PC (5150) and PC/XT (5160). 
 
-Within these limitations, the emulator is quite capable, not the least thanks to 'custom' BIOS enhancements that may be loaded at boot time. To add support for XMS and EMS - for example.
+Within these limitations, the emulator is quite capable, not the least thanks to 'custom' BIOS enhancements that may be loaded at boot time to add support for XMS and EMS - for example.
 
 Like 86Box, PCE uses BIOS-roms from the original systems, many variants of which are included in the 'package'. The 'package' being either the source code or a selection of ready-to-run configurations, complete with binaries, hard disks and floppy disk images. The complete systems are made for Windows, but as it turns out, they are great starting points regardless of platform.
 
