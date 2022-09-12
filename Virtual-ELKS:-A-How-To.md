@@ -29,9 +29,9 @@ Attach the newly created drive as hdd. You will be able to boot it directly or m
 
 86Box emulates the selected systems extremely well, including realistic speed. E.g. if you choose Compaq Portable III as your system and select built-in graphics, you'll get an amber screen that looks exactly like the real thing, including the screen font and the (very slow) memory test as you power it up. Actually, at least when running on a Mac, the speed is significantly slower than the real thing, so choose a higher clock speed than you would otherwise do unless you have a really big coffee pot around. Also be aware that the speed factor is not consistent among emulated systems: An emulated IBM AT (286) is much faster than an emulated Compatible Portable III with the same processor. IOW - your milage will vary!
 
-86Box has a decent GUI which speeds up testing various configurations tremendously. What it doesn't do is warn you if you're making selections that are physically impossible or just bad choices. You have been warned.
+86Box has a decent GUI which speeds up testing various configurations tremendously. What it doesn't do is warn you if you're making selections that are physically impossible or just bad choices. Also, while serial (COM) ports may be configured in the GUI, there is NO support for using this ports, except for serial mice. 
 
-While many different floppy types and sizes are supported, there is limited auto detection in 86Box. Make sure you configure the system to exactly match the floppy image you're using.
+While many different floppy types and sizes are supported, there is no auto detection in 86Box. Make sure you configure the system (and the emulated hardware) to exactly match the floppy image you're using.
 
 Beware that in some configurations, there is no blinking text cursor on the screen (probably a bug). 86Box also gets confused some times about whether you're using caps-lock or not. Using the shift button to get lower case for a while is painful but works, and suddenly the issue goes away. 
 
