@@ -219,9 +219,28 @@ In the Compaq example, the HD is configured as a MFM (very old style) disk. It m
 <img width="828" alt="Skjermbilde 2022-09-11 kl  11 13 23" src="https://user-images.githubusercontent.com/3629880/189520163-e1fc715f-ae6d-49c8-8cf3-7944e8d674e9.png">
 
 
+If you want a fast system, there are plenty of options - such as these two, still ISA-based so you can use the rest of the setup from the AMI/AT above. Add as much memory as desired, but more than 4MB is a waste, and unless you use XMS buffers, only 1MB is useful.
+
+
+<img width="514" alt="Skjermbilde 2022-09-12 kl  15 10 35" src="https://user-images.githubusercontent.com/3629880/189663765-0f4b2b0c-e998-43e8-ab33-586e99d40954.png">
+
+<img width="518" alt="Skjermbilde 2022-09-12 kl  15 10 08" src="https://user-images.githubusercontent.com/3629880/189663828-745defc9-5832-412e-a81a-fc204c942d1c.png">
+
+
 ### Network configuration
 
-TBD
+`86Box` supports networking via an emulated `ne2k` interface and the SLiRP mechanism, just like QEMU. Configure the virtual machines like this - and ensure the configuration in ELKS matches the settings.
+
+<img width="648" alt="Skjermbilde 2022-09-12 kl  14 32 59" src="https://user-images.githubusercontent.com/3629880/189654802-2253465c-13f5-4b58-b5c4-60d55c1598b3.png">
+
+The detailed port configuration is not available via the GUI, so you'll have to edit the config-file (`86Box.cfg`) with a text editor. Take a close look at the configuration files above for suggested port settings.
+
+Depending on your ELKS setup, you may have to start networking manually (like `net start`). After that, things work out of the box so to speak. You can `telnet` and `ftp` to outside addresses (literal addresses only, there is no name resolution) right away. For `ftp`, only passive (the default) mode works.
+
+Connecting from the outside and in, works similarly. Connect to `localhost` port 8323 for `telnet`, port 8321 for `ftp`. Note however that inbound `ftp` (to ELKS) will require additional configuration steps yet to be documented in order to work (akin to what has been done in the QEMU setting).
+
+At the time of this writing, ELKS networking in 86Box is barely functional. The slow speed of the emulated machine and the delays introduced by the SLiRP mechanism cause `ELKS'` `ktcp` to assume high packet loss and retransmit lots of packets, making the effective bandwidth minimal.
+
 
 ## PCE
 PCE is a lot simpler than most of the alternatives. It emulates numerous platforms - MacPlus, AtariST and more - in addition to the IBMPC. X86 emulation is limited to the oldest variants: 8086/88, 80186/88 - which for all practical purposes means the original PC (5150) and PC/XT (5160). 
