@@ -129,7 +129,7 @@ Allows setting the console to be serial (or any other device, such as virtual Al
 Here's an example of the distribution /bootopts file, with everything commented out:
 ```
 ##      
-#console=ttyS0 root=fd0 net=ne2k 3 # condensed
+#console=ttyS0 root=fd0 net=ne0 3 # condensed
 #TZ=MDT7            # timezone
 #QEMU=1             # to use ftp/ftpd in qemu
 #init=/bin/init 3   # multiuser serial
@@ -137,9 +137,9 @@ Here's an example of the distribution /bootopts file, with everything commented 
 #LOCALIP=10.0.2.16
 #HOSTNAME=elks16
 #comirq=,,10,7      # IRQ-settings for COM1-4
-#ne2k=9,0x300,0x80
-#wd8003=3,0x280,0xD000,0x80
-#3c509=9,0x330,0x80
+#ne0=9,0x300,,0x80
+#wd0=3,0x280,0xD000,0x80
+#3c0=9,0x330,,0x80
 #bufs=2500          # number of kernel buffers (XMS max 2500, EXT max 256)
 #sync=30            # seconds per auto-sync
 #console=ttyS0,19200 # serial console
@@ -267,11 +267,11 @@ The host mouse will be setup as a serial mouse connected to /dev/ttyS0, which is
 
 ### Networking
 
-ELKS supports TCP/IP networking via a socket library in the kernel and a user mode networking stack `ktcp`. Several Ethernet card architectures are supported (check `menuconfig` for an updated list), plus serial connectivity via SLIP and CSLIP. Networking is started via the `net` script either at system start in `/etc/rc.sys` or via the command line. If 'net=eth' is present in /bootopts (MINIX FS only), networking will be started at boot time. Networking IP address and daemon configuration is specified in the /etc/net.cfg file or - optimally - in the `/bootopts` file.
+ELKS supports TCP/IP networking via a socket library in the kernel and a user mode networking stack `ktcp`. Several Ethernet card architectures are supported (currently the ne1k, ne2k [ne0], wd8003, wd8013 [wd0] and 3c509 [3c0]), check `make menuconfig` for an updated list), plus serial connectivity via SLIP and CSLIP. Networking is started via the `net` script either at system start in `/etc/rc.sys` or via the command line. If 'net=xxx' is present in /bootopts (MINIX FS only), where ´xxx´ is either ne0, wd0 or 3c0, networking will be started at boot time. Networking IP address and daemon configuration is specified in the /etc/net.cfg file or - optimally - in the `/bootopts` file.
 
 #### Kernel config for networking
 
-Multiple network drivers can be compiled into the kernel. There are two, possibly three parameters to configure: `IO base address`, `IRQ` and - for some interfaces - `RAM base address`. Default values are used and they might differ from your network card configuration. Check the dip-switches or jumpers on your card (for soft-configured (PnP) cards, it may be necessary to run a DOS-based configuration utility in order to find and/or change the current settings). For all card types, `IRQ` and `IO Base address` (and `RAM base address` for shared memory cards) may be configured at runtime via the `/bootopts` file, see below. 
+Multiple network drivers can be compiled into the kernel. There are two, possibly three (optionally four) parameters to configure: `IO base address`, `IRQ` and - for some interfaces - `RAM base address`. The fourth - `flags` - is optional and is described below. Default values are used and they might differ from your network card configuration. Check the dip-switches or jumpers on your card (for soft-configured (PnP) cards, it may be necessary to run a DOS-based configuration utility in order to find and/or change the current settings). For all card types, `IRQ` and `IO Base address` (and `RAM base address` for shared memory cards) may be configured at runtime via the `/bootopts` file, see below. 
 The defaults are set in the header file `elks/include/arch/ports.h`, for example: 
 ```
 /* wd, wd.c*/
@@ -280,24 +280,26 @@ The defaults are set in the header file `elks/include/arch/ports.h`, for example
 #define WD_RAM          0xCE00   /* RAM base address */
 ```
 
-If you make changes, recompile and use the new kernel. However, configuring the network interfaces via `/bootopts` is strongly recommended and much simpler. Use `ne2k=irq,base`, `wd8003=irq,base,ram` or `3c509=irq,base` to set the correct values. The IRQ is a decimal number, the port address and shared memory address are hexadecimal and must be preceded by '0x'. Make sure the changes don't cause the size of the `bootopts` file to exceed 511 bytes. Also keep an eye on the boot messages while booting the system, to verify that the card is found and configured correctly.
+If you make changes, recompile and use the new kernel. However, configuring the network interfaces via `/bootopts` is strongly recommended and much simpler. Use `ne0=irq,base,,flags`, `wd0=irq,base,ram,flags` or `3c0=irq,base,,flags` to set the correct values. The IRQ is a decimal number, the port address and shared memory address are hexadecimal and must be preceded by '0x'. Flags are optional, their value varying between the interfaces, refer til the man-pages (as in `man ne0`) for details. 0x80 is common and means 'use verbose boot messages'. 
 
-For the `ne2k` and `wd80xx` cards, the configuration values you use must match those set in the card, either via soft-configuration (set via a software configuration tool) or via jumpers. The 3Com EL3/3C509 card uses the values you provide regardless of the setting on/in the card.
+Make sure the changes don't cause the size of the `bootopts` file to exceed 511 bytes. Also keep an eye on the boot messages while booting the system, to verify that the card is found and configured correctly.
 
-The `ne2k` driver will recognize an 8bit vs a 16bit card and act correspondingly. If you use a 16bit card in an 8bit bus, you need to tell the driver about it. Do that by setting the low bit of the card's IO-address in `/bootopts`. E.g. if the IOport address  is 0x300, set it to 0x301.
+For the `ne0` and `wd0` cards, the configuration values you use must match those set in the card, either via soft-configuration (set via a software configuration tool) or via jumpers. The 3Com `3c0` (EL3/3C509) card uses the values you provide regardless of the setting on/in the card.
 
-All network cards will report overruns and/or lost packets under heavy load. This is unavoidable and rarely a problem except for performance.
+The `ne0` and `wd0` drivers will recognize an 8bit vs a 16bit card and configure the card and internal driver settings correspondingly. If you use a 16bit card in an 8bit bus, you need to tell the driver about it. Do that by setting the low bit of the 'flags' field in `/bootopts`. E.g. `0x81` for forced 8bit and verbose messages.
+
+All network cards will report overruns and/or lost packets under heavy load. This is unavoidable and rarely a problem except for performance. The the verbose flag is set, some cards will add more details to the error messages.
 
 #### Starting networking with net start
 
 Ethernet, SLIP and CSLIP link layers and the networking stack can be started quickly using the /bin/net shell script, which allows for specifying the link layer, and serial port and baud rate for SLIP/CSLIP. The default addresses of IP 10.0.2.15, gateway 10.0.2.2 and net mask 255.255.255.0 are used, but can be modified in the /etc/net.cfg script, as well as the default serial device and baud rate. Following is the usage for `net` as well as several examples:
 
 ```
-net [start|stop|show] [ne2k|wd8003|3c509|slip|cslip] [baud] [device]
+net [start|stop|show] [ne0|wd0|3c0|slip|cslip] [baud] [device]
 
 $ net start                               [starts ethernet networking on default NIC]
 $ net show                                [show networking defaults]
-$ net start wd8003                        [starts ethernet networking on WD8003 NIC]
+$ net start wd0                           [starts ethernet networking on WD80x3 NIC]
 $ net start slip                          [starts slip networking on /dev/ttyS0 at 57600 baud]
 $ net start slip 19200 /dev/ttyS1         [starts slip networking on /dev/ttyS1 at 19200 baud]
 $ net start cslip 4800                    [starts cslip networking on /dev/ttyS0 at 4800 baud]
@@ -310,7 +312,7 @@ The net start command also starts two daemons, `telnetd` and `httpd`, for TELNET
 The `net` script runs `ktcp` which is the actual user mode TCP/IP networking stack. For more direct control, ktcp can be run directly from the command line, as follows:
 
 ```
-ktcp [-b] [-d] [-p ne2k|wd8003|3c509|slip|cslip] [-m mtu] [-s baud] [-l device] [localip] [gateway] [netmask]
+ktcp [-b] [-d] [-p ne0|wd0|3c0|slip|cslip] [-m mtu] [-s baud] [-l device] [localip] [gateway] [netmask]
    -b  run in background
    -d  debug mode
    -p  link layer NIC name, slip or cslip
@@ -318,7 +320,7 @@ ktcp [-b] [-d] [-p ne2k|wd8003|3c509|slip|cslip] [-m mtu] [-s baud] [-l device] 
    -s  baud rate
    -l  device for SLIP or CSLIP
 
-# ktcp -b -p 3c509 10.0.2.15 10.0.2.2 255.255.255.0   [start ethernet networking on 3C509 NIC as IP 10.0.2.15]
+# ktcp -b -p 3c0 10.0.2.15 10.0.2.2 255.255.255.0     [start ethernet networking on 3C509 NIC as IP 10.0.2.15]
 # ktcp -b -p slip 10.0.2.15 10.0.2.2 255.255.255.0    [start slip networking]
 # telnetd                                             [start telnetd]
 ```
@@ -385,7 +387,7 @@ elks17# ps
    14    14   S0 root    S   5  1188 13186  68960 -/bin/sh 
    15    15   S2 root    S   0     0  1972   8656 /bin/getty /dev/ttyS2 57600 
    16    14   S0 root    R  71  1024  1182  11824 ps 
-    7     7      root    S   0  1024 34748  76656 ktcp -b -p ne2k 10.0.2.17 10.0.2.2 255.255.255.0 
+    7     7      root    S   0  1024 34748  76656 ktcp -b -p ne0 10.0.2.17 10.0.2.2 255.255.255.0 
     9     9      root    S   0     0  1994   9744 telnetd 
    11    11      root    S   0     0  7320  28640 ftpd -d
 ```
