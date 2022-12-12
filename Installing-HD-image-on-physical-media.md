@@ -11,7 +11,7 @@ Example writing to micro SD card from Windows:
 - Boot ELKS from floppy with your physical hard drive attached. You need to set the geometry CHS of the image (you have had written in the previous step) to the correct one. This is done with the `makeboot `command with one single parameter. Execute the command: `makeboot /dev/hda1` where `/dev/hda1` is your HDD.
 - `reboot`
 
-You should have a bootable ELKS installation from your hard drive.
+You should have a bootable ELKS installation on your hard drive.
 Method 1 has been tested and known to work at lest one time.
 
 ### Method 2
