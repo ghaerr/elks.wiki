@@ -122,9 +122,9 @@ ELKS is booted by copying one of the floppy or hard disk images produced during 
 
 When ELKS boots, the boot sector searches for /Linux on the root filesystem and loads it. It also searches for the file /bootopts, which contains boot options. A variety of boot options can be set in the /bootopts file, without requiring kernel recompilation.
 
-ELKS boot options are parsed from a Linux 2.0-style multiple command lines stored in the root file /bootopts, and parsed at boot time to enable a variety of configurations without having to recompile anything. Very useful for debugging and quick configuration changes.
+ELKS boot options are parsed from a Linux 2.0-style multiple command lines stored in the root file `/bootopts`, and parsed at boot time to enable a variety of configurations without having to recompile anything. Very useful for debugging and quick configuration changes.
 
-Allows setting the console to be serial (or any other device, such as virtual Alt2 /dev/tty2), root mount device (FAT and Minix), read-only/read-write, alternative startup process & args, init run level, network start, and set environment variables for the initial startup process, such as a shell or shell script. Note: if the kernel is compiled with serial console ON, console= redirection will have no effect.
+Allows setting the console to be serial (or any other device, such as virtual Alt2 /dev/tty2), root mount device (FAT and Minix), read-only/read-write, alternative startup process & args, init run level, network start, and set environment variables for the initial startup process, such as a shell or shell script. Note: if the kernel is compiled with serial console ON, `console=` redirection will have no effect.
 
 Here's an example of the distribution /bootopts file, with everything commented out:
 ```
@@ -148,12 +148,12 @@ Here's an example of the distribution /bootopts file, with everything commented 
 #ro                 # read-only root
 #net=slip
 ```
-For validation, the /bootopts file must start with ## and file size less be than 512 bytes.
+For validation, the /bootopts file must start with ## and file size less than 512 bytes.
 \# = comment, options are space separated, multiple lines ok.
 Devices can be specified by /dev/ prefix or without.
 Non-reserved options without '=' inside them are treated as arguments to /bin/init or init=, and options with '=' are passed as environment variables to the init (or other init=) process.
 
-Here's some more examples, hopefully self-explanatory:
+Here are more examples, hopefully self-explanatory:
 ```
 init=/bin/init 3 or just 3
 init=/bin/sh HOME=/ TERM=ansi
@@ -166,7 +166,7 @@ ro, rw
 comirq=,7            sets non-standard IRQ (7) on COM2
 ```
 
-To use, edit the file elkscmd/rootfs_template/bootopts and run "make" to create another image, or edit /bootopts when running ELKS and reboot. More about runtime configuration options for network interface cards below.
+To use, edit the file elkscmd/rootfs_template/bootopts and run "make" to create another image, or edit /bootopts when running ELKS and reboot. More about runtime configuration options for network interface cards below. Also check out the manual pages for the interface(s) of interest: `man ne` to see the ne1k/ne2k manual page if you have manual pages installed (2.88M floppy image or disk images only). Or you can use the `eman` command from the source tree on your development hos: `eman wd` for example.
 
 The entire process can be configured in or out by selecting "Boot Options in /bootopts" in the Kernel section of `make menuconfig`, and is by default ON.
 
