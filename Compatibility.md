@@ -1,4 +1,4 @@
-Below is a list of computers where ELKS has been tested and known to work:
+In general ELKS works on all 16 bit 8086 compatible computers. Below is a list of computers where ELKS has been tested and known to work:
 | Name | ELKS version | Description
 | --- | --- | --- |
 | Pravetz 16 | 0.7 | Motherboard CPU-12 (clone of JUKO), 640 KB memory, 8 MHz |
