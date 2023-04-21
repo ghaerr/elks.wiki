@@ -141,6 +141,7 @@ Here's an example of the distribution /bootopts file, with everything commented 
 #wd0=3,0x280,0xD000,0x80
 #3c0=9,0x330,,0x80
 #bufs=2500          # number of kernel buffers (XMS max 2500, EXT max 256)
+#umb=0xC000:0x800,0xD000:0x1000
 #sync=30            # seconds per auto-sync
 #console=ttyS0,19200 # serial console
 #console=tty2       # alt2 console
