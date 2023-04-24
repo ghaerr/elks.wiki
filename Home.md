@@ -376,6 +376,9 @@ Check out the **Networking: File transfers** wiki for more information about ELK
 
 ### Processes-and-Memory
 
+#### UMB
+Please see [Access to UMB memory in ELKS](https://github.com/jbruchon/elks/wiki/Access-to-UMB-memory).
+
 #### ps
 
 Details on ELKS internal process status can be seen by running the ps command:
@@ -445,9 +448,6 @@ ELKS is designed to use small, separate heap and stack areas for minimum RAM usa
 ```
 
 The HEAP and STACK displayed as 0 indicate the system should use the default settings (2k each) for those values.
-
-# UMB
-Please see [Access to UMB memory in ELKS](https://github.com/jbruchon/elks/wiki/Access-to-UMB-memory).
 
 The following shows telnetd using a smaller heap and stack of 1k bytes:
 ```
