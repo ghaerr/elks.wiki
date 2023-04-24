@@ -376,8 +376,7 @@ Check out the **Networking: File transfers** wiki for more information about ELK
 
 ### Processes-and-Memory
 
-#### UMB
-Please see [Access to UMB memory in ELKS](https://github.com/jbruchon/elks/wiki/Access-to-UMB-memory).
+You can access the [UMB memory in ELKS](https://github.com/jbruchon/elks/wiki/Access-to-UMB-memory).
 
 #### ps
 
