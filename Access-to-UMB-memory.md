@@ -5,7 +5,7 @@ Provides access to the 384kb UMB. The usual limitations of UMB still applies : m
 Since ELKS 0.7 you can access the UMB. See [PR](https://github.com/jbruchon/elks/pull/1590).
 
 # Configuration
-The configuratio is done in a single line in /bootopts : `umb=0xC000:0x800,0xD000:0x1000` for example will allow ELKS to use memory situated from 0xC0000 to 0xC8000 and from 0xD0000 to 0xE0000. Currently by default this line is commented.
+The configuration is done in a single line in /bootopts : `umb=0xC000:0x800,0xD000:0x1000` for example will allow ELKS to use memory situated from 0xC0000 to 0xC8000 and from 0xD0000 to 0xE0000. Currently by default this line is commented.
 
 # More on conventional memory
 Below is a typical memory layout:
