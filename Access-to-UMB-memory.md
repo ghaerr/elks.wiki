@@ -12,4 +12,4 @@ Below is a typical memory layout:
 
 ![image](https://user-images.githubusercontent.com/1851997/233989078-5678cc3e-9691-40f5-963a-141b36742742.png)
 
-This is a very good article on conventional memory: [Conventional RAM aka that old foe](https://virtuallyfun.com/2021/08/03/conventional-ram-aka-that-old-foe/). It looks like the tool MSD (Microsoft Diagnostics) for DOS would let you explore your memory. MSD can give you an idea which areas you could mark as free in /bootopts.
+This is a very good article on conventional memory: [Conventional RAM aka that old foe](https://virtuallyfun.com/2021/08/03/conventional-ram-aka-that-old-foe/). It looks like the tool [MSD (Microsoft Diagnostics)](https://winworldpc.com/product/microsoft-diagnostic/5x) for DOS would let you explore your memory. MSD can give you an idea which areas you could mark as free in /bootopts.
