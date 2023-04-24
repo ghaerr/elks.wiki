@@ -446,6 +446,9 @@ ELKS is designed to use small, separate heap and stack areas for minimum RAM usa
 
 The HEAP and STACK displayed as 0 indicate the system should use the default settings (2k each) for those values.
 
+# UMB
+Please see [Access to UMB memory in ELKS](https://github.com/jbruchon/elks/wiki/Access-to-UMB-memory).
+
 The following shows telnetd using a smaller heap and stack of 1k bytes:
 ```
 # chmem /bin/telnetd
