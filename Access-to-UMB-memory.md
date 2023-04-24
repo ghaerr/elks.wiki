@@ -1,5 +1,5 @@
 # Intro
-Provides access to the 384kb UMB. The usual limitations of UMB still applies : memory needs to actually be here and must not conflict with anything else like bios or video memory. This should also work to add conventional memory that the bios can't see (if the bios is hard-coded for the specific amount of memory the computer comes with).
+ELKS is able to use some of the 384kb UMB memory. The usual limitations of UMB still applies : memory needs to actually be here and must not conflict with anything else like bios or video memory. This should also work to add conventional memory that the bios can't see (if the bios is hard-coded for the specific amount of memory the computer comes with).
 
 # In version
 Since ELKS 0.7 you can access the UMB. See [PR](https://github.com/jbruchon/elks/pull/1590).
