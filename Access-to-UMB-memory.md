@@ -1,0 +1,17 @@
+# Intro
+Provides access to the 384kb UMB. The usual limitations of UMB still applies : memory needs to actually be here and must not conflict with anything else like bios or video memory.
+This should also work to add conventional memory that the bios can't see (if the bios is hard-coded for the specific amount of memory the computer comes with) 
+
+# In version
+Since ELKS 0.7 you can access the UMB. 
+
+See [PR](https://github.com/jbruchon/elks/pull/1590)
+
+# Configuration
+The configuratio is done in a single line in /bootopts : `umb=0xC000:0x800,0xD000:0x1000` for example will allow ELKS to use memory situated from 0xC0000 to 0xC8000 and from 0xD0000 to 0xE0000. Currently by default this line is commented.
+
+# More on conventional memory
+Below is typical memory layout:
+![image](https://user-images.githubusercontent.com/1851997/233989078-5678cc3e-9691-40f5-963a-141b36742742.png)
+
+This is a very good article on conventional memory: [Conventional RAM aka that old foe](https://virtuallyfun.com/2021/08/03/conventional-ram-aka-that-old-foe/). It looks like the tool MSD (Microsoft Diagnostics) for DOS would let you explore your memory. MSD can give you an idea which areas you could mark as free in /bootopts.
