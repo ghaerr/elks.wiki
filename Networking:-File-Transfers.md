@@ -205,6 +205,7 @@ hostfwd=tcp::8047-:49827,\
 hostfwd=tcp::8048-:49828,\
 hostfwd=tcp::8049-:49829"
 ```
+With this setup, the command to connect to ELKS from the QEMU host is `ftp -P 8021 localhost`. 
 Make sure `QEMU=1` is enabled in either `/bootopts` or `/etc/profile`. The only limitation is that outbound `ftp` (from ELKS) requires passive mode (the default). Currently, when in QEMU-mode, the `ftp`-server will turn debug on, which means extra output to the console. This will eventually go away.
 
 ### FTP server
