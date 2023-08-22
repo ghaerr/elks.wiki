@@ -21,6 +21,8 @@ int main(void) {
   return 0;
 }
 ```
+If you are having problems with elf2elks missing then modify and execute the following line:
+`export PATH="/home/mysuer/elks/elks/tools/bin:$PATH"`
 
 Then you need to copy the executable to ELKS.
 Expected result: all pins are set to 1 and after 5 seconds all pins are set to 0. 
