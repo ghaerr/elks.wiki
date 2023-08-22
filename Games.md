@@ -4,9 +4,9 @@ Several text based games are available:
 
 There are 3 ways you can program graphical games on ELKS:
 
-* Using x-nano. There are several vga demos shipped with ELKS
+* Using x-nano. There are several VGA demos shipped with ELKS.
 * Using Basic. Currently graphics routines are available only on the PC-98 platform.
-* Using direct access to the VGA memory. The code below can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`
+* Using direct access to the VGA memory. The code below can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`.
 
 ```
 #include <stdio.h>
