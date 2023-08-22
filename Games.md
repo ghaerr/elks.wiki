@@ -1,0 +1,85 @@
+Several text based games are available:
+* ELKSMoria
+* ...
+
+There are 3 ways you can program graphical games on ELKS:
+
+* Using x-nano. There are several vga demos shipped with ELKS
+* Using Basic. Currently graphics routines are available only on the PC-98 platform.
+* Using direct access to the VGA memory. The code below can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`
+
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+#define VGA_256_COLOR_MODE  0x13      /* use to set 256-color mode. */
+#define TEXT_MODE           0x03      /* use to set 80x25 text mode. */
+
+#define SCREEN_WIDTH        320       /* width in pixels of mode 0x13 */
+#define SCREEN_HEIGHT       200       /* height in pixels of mode 0x13 */
+#define NUM_COLORS          256       /* number of colors in mode 0x13 */
+
+#define sgn(x) ((x<0)?-1:((x>0)?1:0)) /* macro to return the sign of a
+                                         number */
+typedef unsigned char  byte;
+typedef unsigned short word;
+
+byte __far *VGA=(byte __far *)0xA0000000L;        /* this points to video memory. */
+
+/**************************************************************************
+ *  set_mode                                                              *
+ *     Sets the video mode.                                               *
+ **************************************************************************/
+
+void set_mode(byte mode)
+{
+   // SI, DI, BP, ES and probably DS
+   __asm__(
+  "push %%si;"
+  "push %%di;"
+  "push %%bp;"
+  "push %%es;"
+  "cli;"
+  "mov %%ah,0;" 
+  "mov %%al,%0;"
+  "int $0x10;"
+  "sti;"
+  "pop %%es;"
+  "pop %%bp;"
+  "pop %%di;"
+  "pop %%si;"
+     : /* no outputs */
+     : "r" (mode)
+     : ); //modified registers
+}
+
+/**************************************************************************
+ *  plot_pixel                                                            *
+ *    Plot a pixel by directly writing to video memory, with no           *
+ *    multiplication.                                                     *
+ **************************************************************************/
+
+void plot_pixel(int x,int y,byte color)
+{
+  /*  y*320 = y*256 + y*64 = y*2^8 + y*2^6   */
+  VGA[(y<<8)+(y<<6)+x]=color;
+}
+
+int main()
+{
+  set_mode(VGA_256_COLOR_MODE);       /* set the video mode again in order to clear the screen. */
+								 
+  for (int i=0;i<60;i++)
+  	plot_pixel(100+i,100,5);
+
+  for (int i=0;i<60;i++)
+        plot_pixel(100,100+i,0xA);
+
+  sleep(3);
+  
+  set_mode(TEXT_MODE);                /* set the video mode back to text mode. */
+
+  return 0;
+}
+```
