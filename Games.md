@@ -35,7 +35,8 @@ byte __far *VGA=(byte __far *)0xA0000000L;        /* this points to video memory
 
 void set_mode(byte mode)
 {
-   // SI, DI, BP, ES and probably DS
+   // SI, DI, BP, ES and probably DS are to be saved
+   // cli and sti are used to make a proper BIOS call from ELKS
    __asm__(
   "push %%si;"
   "push %%di;"
