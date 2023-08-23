@@ -1,4 +1,4 @@
-Several text based games are available:
+Several text based games are available for ELKS:
 * [ELKSmoria](https://github.com/tyama501/ELKSmoria) port
 * [Advent](https://en.wikipedia.org/wiki/Colossal_Cave_Adventure) port
 
