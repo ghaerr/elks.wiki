@@ -1,6 +1,6 @@
 Several text based games are available:
-* ELKSMoria
-* ...
+* [ELKSmoria](https://github.com/tyama501/ELKSmoria) port
+* [Advent](https://en.wikipedia.org/wiki/Colossal_Cave_Adventure) port
 
 There are 3 ways you can program graphical games on ELKS:
 
