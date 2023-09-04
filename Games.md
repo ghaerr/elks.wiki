@@ -70,7 +70,7 @@ void plot_pixel(int x,int y,byte color)
 
 int main()
 {
-  set_mode(VGA_256_COLOR_MODE);       /* set the video mode again in order to clear the screen. */
+  set_mode(VGA_256_COLOR_MODE);       /* set the video mode to  256 colors 320 x 200 */
 								 
   for (int i=0;i<60;i++)
   	plot_pixel(100+i,100,5);
