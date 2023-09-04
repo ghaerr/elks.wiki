@@ -6,8 +6,8 @@ There are 3 ways you can program graphical games on ELKS:
 
 * Using x-nano. There are several VGA games based on x-nano shipped with ELKS:
   * nxtetris
-* Using Basic. Currently graphics routines are available only on the PC-98 platform.
-* Using direct access to the VGA memory. The code below can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. It switches to VGA mode 0x13, draws two lines and then it switches back to text mode.
+* Using Basic. Currently graphics routines are available only on the PC-98 platform
+* Using direct access to the VGA memory. The code below can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. It switches to VGA mode 0x13, draws two lines and then it switches back to text mode
 
 ```
 #include <stdio.h>
@@ -44,7 +44,7 @@ void set_mode(byte mode)
   "push %%es;"
   "cli;"
   "mov %%ah,0;" 
-  "mov %%al,%0;"
+  "mov %%al,%0;" 
   "int $0x10;"
   "sti;"
   "pop %%es;"
@@ -53,7 +53,7 @@ void set_mode(byte mode)
   "pop %%si;"
      : /* no outputs */
      : "r" (mode)
-     : ); //modified registers
+     : ); //list of modified registers
 }
 
 /**************************************************************************
