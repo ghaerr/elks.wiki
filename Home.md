@@ -8,7 +8,7 @@ If something is missing you'd like to know about, please let us know.
 2. [Installation](#Installation)
 
 3. [Building](#Building)
-    - [Toolchain]()
+    - [Toolchain](#Toolchain)
     - [Configuration Options]()
 4. [Booting](#Booting)
     - [Boot options]()
