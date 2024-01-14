@@ -354,11 +354,15 @@ To access ELKS from macOS, use "localhost" rather than the QEMU default gateway 
 ```
 $ telnet localhost 2323                   [telnet to ELKS from macOS]
 $ ftp localhost 8021                      [ftp to ELKS from macOS]
+or input "http://localhost:8080" in your browser [http to ELKS]
 ```
 
 Note that the "net start" command starts the elks ftp daemon with the -d (debug) flag.  
 If you are running qemu you must run the daemon with the -q flag.  You will need to kill the
 ftpd process and restart it with ftpd -q.
+
+Also note the default "net start" command does not start the httpd daemon.  The http commands above will 
+not work until this daemon is started.  To start this either run the httpd command from the elks command line or edit the netstart= line in /etc/net.cfg to read netstart="telnetd ftpd httpd"
 
 
 To `telnet` out from ELKS on QEMU to Linux or macOS, no host forwarding is needed as QEMU will auto-forward all outgoing packets, so use telnet as normal, and specify the IP address of your system and port, e.g.:
