@@ -347,12 +347,19 @@ NET="-netdev user,id=mynet,$FWD -device ne2k_isa,irq=12,netdev=mynet"
 To access ELKS from Linux, use the following after starting networking using `net start` as described above:
 ```
 $ telnet 10.0.2.15 2323                   [telnet to ELKS from Linux]
+$ ftp 10.0.2.15 8021                      [ftp to ELKS from Linux]
 or input "10.0.2.15:8080" in your browser [http to ELKS]
 ```
 To access ELKS from macOS, use "localhost" rather than the QEMU default gateway 10.0.2.15:
 ```
 $ telnet localhost 2323                   [telnet to ELKS from macOS]
+$ ftp localhost 8021                      [ftp to ELKS from macOS]
 ```
+
+Note that the "net start" command starts the elks ftp daemon with the -d (debug) flag.  
+If you are running qemu you must run the daemon with the -q flag.  You will need to kill the
+ftpd process and restart it with ftpd -q.
+
 
 To `telnet` out from ELKS on QEMU to Linux or macOS, no host forwarding is needed as QEMU will auto-forward all outgoing packets, so use telnet as normal, and specify the IP address of your system and port, e.g.:
 
