@@ -4,7 +4,7 @@ Several text based games are available for ELKS:
 
 There are 3 ways you can program graphical games on ELKS:
 
-* Using x-nano. There are several VGA demos based on x-nano shipped with ELKS. One of them is a game:
+* Using x-nano. There are several VGA demos based on [X-nano](https://github.com/ghaerr/microwindows) shipped with ELKS. One of them is a game:
   * nxtetris
   * landmine
 
