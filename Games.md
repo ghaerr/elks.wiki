@@ -4,7 +4,7 @@ Several text based games are available for ELKS:
 
 There are 3 ways you can program graphical games on ELKS:
 
-* Using x-nano. There are several VGA games based on x-nano shipped with ELKS:
+* Using x-nano. There are several VGA demos based on x-nano shipped with ELKS. One of them is a game:
   * nxtetris
 * Using Basic. Currently graphics routines are available only on the PC-98 platform
 * Using direct access to the VGA memory. The code below can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. It switches to VGA mode 0x13, draws two lines and then it switches back to text mode
