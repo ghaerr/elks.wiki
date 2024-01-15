@@ -10,7 +10,7 @@ There are 3 ways you can program graphical games on ELKS:
 
   More code samples are available in: /elkscmd/nano-X/demos
 
-* Using Basic. Currently graphics routines are available only on the PC-98 platform
+* Using Basic. Currently graphics routines are available only on the PC-98 platform, but not on a standard IBM PC compatible.
 * Using direct access to the VGA memory. The code below can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. It switches to VGA mode 0x13, draws two lines and then it switches back to text mode
 
 ```
