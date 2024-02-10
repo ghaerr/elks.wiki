@@ -4,11 +4,11 @@ The DF floppy driver communicates directly to the floppy controller without pass
 * compile the kernel with ...
 * set root=/dev/df0 in /bootopts
 
-## Advantages:
+## Advantages
 * the CPU does not wait for the read/write operation to complete. This frees up CPU cycles. This is specifically useful for real-time applications such as networking
 * will help with porting to non-standard 8088/80086 systems that do not have a BIOS or not an IBM compatible one such as: Sanyo MBC 555 and Apricot F1,F2,F10
 
-## Supported floppy controllers:
+## Supported floppy controllers
 
 | Chip | System |
 | :---: | :---: |
