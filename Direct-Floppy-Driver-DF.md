@@ -1,4 +1,4 @@
-The DF (direct to hardware floppy) driver communicates directly to the floppy controller without passing through the BIOS first. This driver is not enabled by default.
+The DF (direct to hardware floppy) driver communicates directly to the floppy controller without passing through the BIOS, allowing for asynchronous floppy I/O within the kernel. This driver is not enabled by default.
 
 ## Configuration
 * configure the kernel with "Direct to hw floppy support" in Block Device Drivers using `make menuconfig`. This will set CONFIG_BLK_DEV_FD and CONFIG_ASYNCIO in `.config`.
