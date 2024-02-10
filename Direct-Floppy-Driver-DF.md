@@ -1,4 +1,4 @@
-This floppy driver DF communicates directly to the floppy controller without passing through the BIOS first. This driver is not enabled by default.
+The DF floppy driver communicates directly to the floppy controller without passing through the BIOS first. This driver is not enabled by default.
 
 ## Configuration
 * compile the kernel with ...
