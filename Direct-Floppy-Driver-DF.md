@@ -6,7 +6,7 @@ The DF floppy driver communicates directly to the floppy controller without pass
 
 ## Advantages:
 * the CPU does not wait for the read/write operation to complete. This frees up CPU cycles. This is specifically useful for real-time applications such as networking
-* will help with porting to non-standard 8088/80086 systems that do not have a BIOS or not a compatible one such as: Sanyo MBC 555 and Apricot F1,F2,F10
+* will help with porting to non-standard 8088/80086 systems that do not have a BIOS or not an IBM compatible one such as: Sanyo MBC 555 and Apricot F1,F2,F10
 
 ## Supported floppy controllers:
 
