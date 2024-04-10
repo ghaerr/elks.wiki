@@ -7,7 +7,7 @@ Example: `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=
 ### Mode 1
 You can do the compilation inside WSL2 and access your C files with your favorite Windows editor by using: `\\wsl.localhost\` or `\\wsl$`.
 ### Mode 2
-Using VS Code with WSL2 plugin to run GCC as explained here: https://code.visualstudio.com/docs/cpp/config-wsl If you can not run the step `code .` then you can try `/mnt/c/users/YOUR_USER/AppData/Local/Programs/Microsoft\ VS\ Code/bin/code .`. You can either use a WSL2 terminal inside the VS Code or you should be able to configure Compile and Run by configuring the 16 bit gcc compiler that we use (not tried yet). After the initial installation and `code .` in WSL2 you should be able to do everything without leaving VS Code.
+Using VS Code with WSL2 plugin to run GCC as explained here: https://code.visualstudio.com/docs/cpp/config-wsl If you can not run the step `code .` then you can try `/mnt/c/users/YOUR_USER/AppData/Local/Programs/Microsoft\ VS\ Code/bin/code .`. You can either use "Open integrated terminal" in VS Code or you should be able to configure Compile to use the 16 bit gcc compiler that we use (not tried yet). After the initial installation and `code .` in WSL2 you should be able to do Edit/Compile without leaving VS Code on Windows.
 
 ### Mode 3 
 Using MS Visual Studio with remote execution plugin through SSH.
