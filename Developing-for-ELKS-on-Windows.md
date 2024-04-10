@@ -20,7 +20,7 @@ net use y: \\wsl$\Ubuntu-20.04
 copy y:\home\YOUR_USER\elks\image\fd1440-fat.img c:\temp
 ```
 
-After compilation you can use the following script that will take a newly created 1440-fat ELKS image, mount it, copy your executable (vgatest), unmount it and store it to `c:\Temp`. 
+After compilation you can use the following script that will take a newly created 1440-fat ELKS image, mount it, add your executable (vgatest), unmount the image and store it to `c:\Temp`. 
 
 ```
 rm /mnt/c/Temp/fd1440-fat.img
