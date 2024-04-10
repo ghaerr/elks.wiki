@@ -14,7 +14,7 @@ Using MS Visual Studio with remote execution plugin through SSH.
 
 ## Execute
 
-You can copy an image to Windows using: `cp ./image/fd1440-fat.img /mnt/c/Temp` to `c:\temp`. The alternative is:
+You can copy an image to Windows using: `cp ./image/fd1440-fat.img /mnt/c/Temp` inside WSL. The alternative is in Windows:
 ```
 net use y: \\wsl$\Ubuntu-20.04
 copy y:\home\YOUR_USER\elks\image\fd1440-fat.img c:\temp
