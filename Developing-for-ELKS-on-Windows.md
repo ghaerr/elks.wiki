@@ -31,7 +31,9 @@ sudo umount /mnt/elksimage
 cp ../image/fd1440-fat.img /mnt/c/Temp
 ```
 
-Note that you will need to adapt this script. Next you can either use qemu to boot the image or write it to a floppy drive. You can also directly mount the image that is already in `c:\test` and add your executable to it:
+Note that you will need to adapt this script. Next you can either use qemu to boot the image or write it to a floppy drive. 
+
+You can also directly mount the image that is already in `c:\test` and add your executable to it:
 
 ```
 sudo mount -t vfat /mnt/c/Temp/fd1440-fat.img /mnt/elksimage
