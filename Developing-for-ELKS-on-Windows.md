@@ -5,8 +5,7 @@ Example: `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=
 
 ## Edit source code
 ### Mode 1
-You can do the compilation inside WSL2 and access your C files with your favorite Windows editor by using: `\\wsl.localhost\`.
-
+You can do the compilation inside WSL2 and access your C files with your favorite Windows editor by using: `\\wsl.localhost\` or `\\wsl$`.
 ### Mode 2
 Using VS Code with WSL2 plugin
 
