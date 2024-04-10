@@ -3,7 +3,7 @@ You can clone and compile ELKS inside WSL2 (Windows Subsystem for Linux). It wor
 ## Compile
 Example: `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`
 
-## Edit
+## Edit source code
 ### Mode 1
 You can do the compilation inside WSL2 and access your C files with your favorite Windows editor by using: `\\wsl.localhost\`.
 
