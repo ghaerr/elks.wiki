@@ -17,7 +17,7 @@ There are several VGA demos based on [X-nano](https://github.com/ghaerr/microwin
 Currently graphics routines are available only on the PC-98 platform, but not on a standard IBM PC compatible.
 
 ### Using direct access to the VGA memory
-The code below can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. It switches to VGA mode 0x13, draws two lines, waits 3 seconds and then it switches back to text mode.
+The following code switches to VGA mode 0x13, draws two lines, waits 3 seconds and then it switches back to text mode. It can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`.
 
 ```
 #include <stdio.h>
