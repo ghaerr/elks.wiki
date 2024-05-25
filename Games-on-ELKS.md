@@ -6,17 +6,14 @@
 
 ## There are 3 ways you can program graphical games on ELKS
 
-### Using x-nano
+### 1. Using x-nano
 There are several VGA demos based on [X-nano](https://github.com/ghaerr/microwindows) shipped with ELKS. There are at least two games available:
   * nxtetris
   * landmine
 
   More code samples are available in: /elkscmd/nano-X/demos
 
-### Using Basic 
-Currently graphics routines are available only on the PC-98 platform, but not on a standard IBM PC compatible.
-
-### Using direct access to the VGA memory
+### 2. Using direct access to the VGA memory
 The following code switches to VGA mode 0x13, draws two lines, waits 3 seconds and then it switches back to text mode. It can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. Start it with `./vgatest`. It uses the ia16-elf-gcc compiler used to compile the entire ELKS project. 
 
 ```
@@ -96,5 +93,8 @@ int main()
 }
 ```
 You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/vga/shapes.html) and draw whatever you need on the screen. 
+
+### 3. Using Basic 
+Currently graphics routines are available only on the PC-98 platform, but not on a standard IBM PC compatible.
 
 Discussion on programming games for ELKS is here: https://github.com/ghaerr/elks/issues/871
