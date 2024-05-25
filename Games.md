@@ -96,3 +96,4 @@ int main()
 }
 ```
 You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/vga/shapes.html) and draw whatever you need on the screen. 
+Discussion on programming games for ELKS is here: https://github.com/ghaerr/elks/issues/871
