@@ -1,17 +1,23 @@
-Several text based games are available for ELKS:
+## Several text (ASCII art) based games are available for ELKS:
 * [ELKSmoria](https://github.com/tyama501/ELKSmoria) port
 * [Advent](https://en.wikipedia.org/wiki/Colossal_Cave_Adventure) port
+* [ttytetris](https://github.com/ghaerr/elks/elkscmd/tui/ttytetris.c) 
+* [ttypong](https://github.com/ghaerr/elks/elkscmd/tui/ttypong.c)
 
-There are 3 ways you can program graphical games on ELKS:
+## There are 3 ways you can program graphical games on ELKS:
 
-* Using x-nano. There are several VGA demos based on [X-nano](https://github.com/ghaerr/microwindows) shipped with ELKS. There are at least two games available:
+### Using x-nano
+There are several VGA demos based on [X-nano](https://github.com/ghaerr/microwindows) shipped with ELKS. There are at least two games available:
   * nxtetris
   * landmine
 
   More code samples are available in: /elkscmd/nano-X/demos
 
-* Using Basic. Currently graphics routines are available only on the PC-98 platform, but not on a standard IBM PC compatible.
-* Using direct access to the VGA memory. The code below can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. It switches to VGA mode 0x13, draws two lines and then it switches back to text mode
+### Using Basic 
+Currently graphics routines are available only on the PC-98 platform, but not on a standard IBM PC compatible.
+
+### Using direct access to the VGA memory
+The code below can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. It switches to VGA mode 0x13, draws two lines, waits 3 seconds and then it switches back to text mode.
 
 ```
 #include <stdio.h>
@@ -30,7 +36,7 @@ There are 3 ways you can program graphical games on ELKS:
 typedef unsigned char  byte;
 typedef unsigned short word;
 
-byte __far *VGA=(byte __far *)0xA0000000L;        /* this points to video memory. */
+byte __far *VGA=(byte __far *)0xA0000000L;        /* this points to video VGA memory. */
 
 /**************************************************************************
  *  set_mode                                                              *
@@ -74,7 +80,7 @@ void plot_pixel(int x,int y,byte color)
 
 int main()
 {
-  set_mode(VGA_256_COLOR_MODE);       /* set the video mode to  256 colors 320 x 200 */
+  set_mode(VGA_256_COLOR_MODE);       /* set the video mode to 256 colors 320 x 200 */
 								 
   for (int i=0;i<60;i++)
   	plot_pixel(100+i,100,5);
