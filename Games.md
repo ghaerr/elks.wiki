@@ -1,10 +1,10 @@
-## Several text (ASCII art) based games are available for ELKS:
+## Several text (ASCII art) based games are available for ELKS
 * [ELKSmoria](https://github.com/tyama501/ELKSmoria) port of Moria 1983
 * [ELKSAdvent](https://github.com/ghaerr/elks/tree/master/elkscmd/advent/advent.c) port of [Advent](https://en.wikipedia.org/wiki/Colossal_Cave_Adventure) 
 * [ttytetris](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttytetris.c) 
 * [ttypong](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttypong.c)
 
-## There are 3 ways you can program graphical games on ELKS:
+## There are 3 ways you can program graphical games on ELKS
 
 ### Using x-nano
 There are several VGA demos based on [X-nano](https://github.com/ghaerr/microwindows) shipped with ELKS. There are at least two games available:
