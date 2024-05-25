@@ -97,4 +97,5 @@ You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/
 ### 3. Using Basic 
 Currently graphics routines are available only on the PC-98 platform, but not on a standard IBM PC compatible.
 
-Discussion on programming games for ELKS is here: https://github.com/ghaerr/elks/issues/871
+## Discussion
+More on programming games for ELKS is here: https://github.com/ghaerr/elks/issues/871
