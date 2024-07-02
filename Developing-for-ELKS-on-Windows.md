@@ -43,6 +43,9 @@ sudo umount /mnt/elksimage
 ## Execute in QEMU
 Download the 64 bit version of QEMU: https://qemu.weilnetz.de/w64/
 
+Next start the image that contains your newly compiled executable from Windows in 386 mode:
+`C:\Progra~1\qemu\qemu-system-i386w.exe -fda c:\temp\fd1440-fat.img`
+
 
 
 
