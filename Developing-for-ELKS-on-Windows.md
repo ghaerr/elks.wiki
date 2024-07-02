@@ -40,7 +40,7 @@ sudo mount -t vfat /mnt/c/Temp/fd1440-fat.img /mnt/elksimage
 sudo cp vgatest /mnt/elksimage/
 sudo umount /mnt/elksimage
 ```
-## Execute in QEMU
+## Execute in QEMU for Windows
 Download the 64 bit version of QEMU: https://qemu.weilnetz.de/w64/
 
 Next start the image that contains your newly compiled executable from Windows in 386 mode:
