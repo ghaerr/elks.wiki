@@ -1,4 +1,4 @@
-ELKS is experimentally supporting using the OpenWatcom C toolchain for creating programs in small, medium, compact and large models. Currently, only compact model is tested.
+ELKS supports using the OpenWatcom C toolchain for creating and executing programs in small, medium, compact and large models. When compact or large models are built, ELKS supports the loading of multiple code and data segments, with a current adjustable default limit of five segments, allowing programs of 320k+ size to run.
 
 In order to build programs using Watcom C, first either install OpenWatcom C v2 or clone the repo from https://github.com/open-watcom/open-watcom-v2.
 
@@ -51,28 +51,33 @@ add_path "$WATCOM"
 
 echo PATH set to $PATH
 ```
-After that, the ELKS C library needs to be built using OpenWatcom:
+After that, the ELKS C library needs to be built using OpenWatcom. The default compilation model is large, but can be changed by editing the file `elks/libc/watcom.model`:
 ```
 cd $TOPDIR            # ELKS top-level directory
 cd libc
-make -f watcom.mk     # creates libc.lib
+make -f watcom.mk     # creates elks/libc/libc.lib, used by `ewlink`
 ```
-ELKS provides two scripts to more easily compile and link programs with OpenWatcom C for testing under ELKS. These are `ewcc` and `ewlink` - very simple scripts to compile a single .c file for each file in a project, and then link them into a final ELKS executable. The source for these scripts is in elks/tools/objtools/ewcc and ewlink.
+ELKS provides two scripts to more easily compile and link programs with OpenWatcom C. These are `ewcc` and `ewlink` - simple scripts to compile a single .c file for each file in a project, and then link them into a final executable. The executable format created is technically an OS/2 v1.x 16-bit binary; ELKS has the ability to natively load and execute these binaries. For the time being, the extension of OS/2-formatted binaries is ".os2".
+
+The source for these scripts is in elks/tools/objtools/ewcc and ewlink.
 
 For a tested example, the following will build ELKS `basic` from scratch using OpenWatcom:
 ```
 . ./wcenv.sh
 cd $TOPDIR/libc
 make -f watcom.mk clean
-make -f watcom.mk    (produces libc/libc.lib, required for linking)
+make -f watcom.mk            # produces $TOPDIR/libc/libc.lib, required for ewlink
 cd $TOPDIR/elkscmd/basic
 ewcc basic.c
 ewcc host.c
 ewcc host-stubs.c
-ewlink basic.obj host.obj host-stubs.obj
-cp basic $TOPDIR/elkscmd/rootfs_template/root
+ewlink basic.obj host.obj host-stubs.obj    # creates basic.os2
+# optionally convert to ELKS a.out format (no longer needed)
+#os2toelks -f elks -o basic basic.os2
+cp basic.os2 $TOPDIR/elkscmd/rootfs_template/root
 ```
 ... then, in ELKS:
 ```
-# ./basic
+# ./basic.os2
 ```
+Of course, the .os2 extension may be renamed or removed if desired, but is currently left on to differentiate OS/2 and ELKS a.out binaries. The `file` command can also be used to determine the type of executable, if desired.
