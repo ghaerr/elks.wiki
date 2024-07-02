@@ -13,7 +13,7 @@ Using VS Code with WSL2 plugin to run GCC as explained here: https://code.visual
 ### Mode 3 
 Using MS Visual Studio with remote execution plugin through SSH: https://learn.microsoft.com/en-us/cpp/linux/connect-to-your-remote-linux-computer
 
-## Execute
+## Copy to your Windows drive
 
 You can copy an ELKS boot image from inside WSL to your Windows drive using: `cp ./image/fd1440-fat.img /mnt/c/Temp` inside WSL. The alternative is to do it inside Windows:
 ```
@@ -40,6 +40,8 @@ sudo mount -t vfat /mnt/c/Temp/fd1440-fat.img /mnt/elksimage
 sudo cp vgatest /mnt/elksimage/
 sudo umount /mnt/elksimage
 ```
+## Execute in QEMU
+Download the 64 bit version of QEMU: https://qemu.weilnetz.de/w64/
 
 
 
