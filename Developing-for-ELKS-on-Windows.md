@@ -15,7 +15,7 @@ Using MS Visual Studio with remote execution plugin through SSH: https://learn.m
 
 ## Execute
 
-You can copy an image to Windows using: `cp ./image/fd1440-fat.img /mnt/c/Temp` inside WSL. The alternative is in Windows:
+You can copy an ELKS boot image from inside WSL to your Windows drive using: `cp ./image/fd1440-fat.img /mnt/c/Temp` inside WSL. The alternative is to do it inside Windows:
 ```
 net use y: \\wsl$\Ubuntu-20.04
 copy y:\home\YOUR_USER\elks\image\fd1440-fat.img c:\temp
