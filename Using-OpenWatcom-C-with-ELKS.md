@@ -71,6 +71,8 @@ ewcc host.c
 ewcc host-stubs.c
 ewlink basic.obj host.obj host-stubs.obj
 cp basic $TOPDIR/elkscmd/rootfs_template/root
+```
 ... then, in ELKS:
+```
 # ./basic
 ```
