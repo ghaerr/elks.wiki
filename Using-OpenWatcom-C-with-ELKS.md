@@ -30,7 +30,13 @@ index 81a0614a68..c822246db9 100755
 ```
 Running `./build.sh rel` built the entire system, which then was copied into open-watcom-v2/rel/bino64.
 
-After building or installing OpenWatcomm, the WATCOM and WATDIR environment variables need to be setup by sourcing a script like the following with the full path to the OpenWatcom binary directory (WATCOM) and top-level directory (WATDIR). This is available in ELKS libc/wcenv.sh and executed via `cd libc; . ./wcenv.sh`. The WATDIR= line will need to be modified to the top directory of the OpenWatcom repository:
+After building or installing OpenWatcom, the WATCOM and WATDIR environment variables need to be setup by sourcing a script like the following with the full path to the OpenWatcom binary directory (WATCOM) and top-level directory (WATDIR). This is available in ELKS libc/wcenv.sh and executed via `cd libc; . ./wcenv.sh`. The WATDIR= line will need to be modified to the top directory of the OpenWatcom repository:  
+If OpenWatcom is installed from the installer to linux and the repository is not available,  
+then the WATDIR can be /bin/watcom and the WATCOM can be WATDIR/binl64.  
+Also, you may need to modify  
+INCLUDES += -I$(WATDIR)/bld/hdr/dos/h to  
+INCLUDES += -I$(WATDIR)/h  
+in `elks/libc/watcom.inc`
 ```
 #!/usr/bin/env bash
 
@@ -59,7 +65,12 @@ make -f watcom.mk     # creates elks/libc/libc.lib, used by `ewlink`
 ```
 ELKS provides two scripts to more easily compile and link programs with OpenWatcom C. These are `ewcc` and `ewlink` - simple scripts to compile a single .c file for each file in a project, and then link them into a final executable. The executable format created is technically an OS/2 v1.x 16-bit binary; ELKS has the ability to natively load and execute these binaries. For the time being, the extension of OS/2-formatted binaries is ".os2".
 
-The source for these scripts is in elks/tools/objtools/ewcc and ewlink.
+The source for these scripts is in elks/tools/objtools/ewcc and ewlink.  
+If OpenWatcom is installed from the installer to linux,  
+you may need to modify  
+WATCINCLUDE=$WATDIR/bld/hdr/dos/h to  
+WATCINCLUE=$WATDIR/h  
+in the ewcc.  
 
 For a tested example, the following will build ELKS `basic` from scratch using OpenWatcom:
 ```
