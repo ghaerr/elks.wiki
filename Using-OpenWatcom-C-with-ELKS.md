@@ -64,7 +64,7 @@ Next set the **`PATH`** for your host system by uncommenting the appropriate lin
 
 ### ELKS Building
 
-After that, the ELKS C library needs to be built using OpenWatcom. The default compilation model is large, but can be changed by editing the file `elks/libc/watcom.model`:
+After that, the ELKS C library needs to be built using OpenWatcom. The default compilation model is large, but can be changed by editing the file **`elks/libc/watcom.model`**:
 ```
 cd $TOPDIR            # ELKS top-level directory
 cd libc
@@ -74,7 +74,7 @@ ELKS provides two scripts to more easily compile and link programs with OpenWatc
 
 The source for these scripts is in elks/tools/objtools/ewcc and ewlink.  
 
-For a tested example, the following will build ELKS `basic` from scratch using OpenWatcom:
+For a tested example, the following will build ELKS **`basic`** from scratch using OpenWatcom:
 ```
 . ./wcenv.sh
 cd $TOPDIR/libc
@@ -93,4 +93,4 @@ cp basic.os2 $TOPDIR/elkscmd/rootfs_template/root
 ```
 # ./basic.os2
 ```
-Of course, the .os2 extension may be renamed or removed if desired, but is currently left on to differentiate OS/2 and ELKS a.out binaries. The `file` command can also be used to determine the type of executable, if desired.
+Of course, the .os2 extension may be renamed or removed if desired, but is currently left on to differentiate OS/2 and ELKS a.out binaries. The **`file`** command can also be used to determine the type of executable, if desired.
