@@ -58,7 +58,7 @@ add_path "$WATCOM/bino64"   # for macOS    (Intel CPU)
 echo PATH set to $PATH
 ```
 - If you use the OpenWatcom installer or binary snapshot, set **`WATCOM=<installation location path>`**.
-- If you are building OpenWatcom from sources, then the OpenWatcom build is located the rel subdirectory, set **`WATCOM=<OpenWatcom source location path>/rel`**.
+- If you are building OpenWatcom from sources, then the OpenWatcom build is located in the rel subdirectory, set **`WATCOM=<OpenWatcom source location path>/rel`**.
 
 Next set the **`PATH`** for your host system by uncommenting the appropriate line in this file.
 
