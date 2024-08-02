@@ -64,6 +64,12 @@ Next set the **`PATH`** for your host system by uncommenting the appropriate lin
 
 ### ELKS Building
 
+Make sure that the ELKS tools directory is in your path, as the next step requires the ELKS `TOPDIR` environment variable to be set. If you haven't already setup ELKS. This can be done by:
+```
+cd {ELKS top-level directory}
+. ./env.sh    # sets TOPDIR and adds $TOPDIR/elks/tools/bin to path
+```
+
 After that, the ELKS C library needs to be built using OpenWatcom. The default compilation model is large, but can be changed by editing the file **`elks/libc/watcom.model`**:
 ```
 cd $TOPDIR            # ELKS top-level directory
