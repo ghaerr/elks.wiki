@@ -26,7 +26,7 @@ Before you start OpenWatcom build run your configuration script **`. ./myow.sh`*
 
 Running **`./build.sh rel`** built the entire system, which then is copied into **`OWROOT/rel`**.
 
-## Build ELKS
+## Build the ELKS C Library
 
 Before you build ELKS, you need to configure OpenWatcom depending on your installation.
 
@@ -62,7 +62,7 @@ echo PATH set to $PATH
 
 Next set the **`PATH`** for your host system by uncommenting the appropriate line in this file.
 
-### ELKS Building
+### Building the C Library using OpenWatcom
 
 Make sure that the ELKS tools directory is in your path, as the next step requires the ELKS `TOPDIR` environment variable to be set. If you haven't already setup ELKS. This can be done by:
 ```
