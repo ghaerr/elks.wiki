@@ -78,6 +78,7 @@ cd $TOPDIR            # ELKS top-level directory
 cd libc
 make -f watcom.mk     # creates elks/libc/libc.lib, used by ewlink
 ```
+### Building an example program using OpenWatcom
 ELKS provides two scripts to more easily compile and link programs with OpenWatcom C. These are **`ewcc`** and **`ewlink`** - simple scripts to compile a single .c file for each file in a project, and then link them into a final executable. The executable format created is technically an OS/2 v1.x 16-bit binary; ELKS has the ability to natively load and execute these binaries. For the time being, the extension of OS/2-formatted binaries is ".os2".
 
 The source for these scripts is in elks/tools/objtools/ewcc and ewlink.  
