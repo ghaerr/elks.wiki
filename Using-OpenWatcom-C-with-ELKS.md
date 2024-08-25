@@ -28,7 +28,7 @@ Running **`./build.sh rel`** built the entire system, which then is copied into 
 
 ## Build the ELKS C Library
 
-Before you build ELKS, you need to configure OpenWatcom depending on your installation.
+Before you build ELKS C library, you need to configure OpenWatcom depending on your installation.
 
 ### Configure for OpenWatcom
 
