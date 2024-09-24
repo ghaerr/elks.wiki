@@ -8,14 +8,14 @@ task=6 buf=8 cache=4 file=20 inode=24 heap=15000 n
 in order to decrease the system memory occupied by Elks.
 
 ### Load an application with init
-You skip bash to free so additional memory. 
+You skip `bash` at start-up to free additional memory and reduce fragmentation of memory. 
 Instead of:
 ```
-#init=/bin/sash
+init=/bin/sash
 ```
 you can put:
 ```
-#init=/elksdoom.os2
+init=/elksdoom.os2
 ```
 The disadvantage is that if you decide to exit Elks Doom you won't be able to return to the console.
 
