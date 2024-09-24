@@ -8,7 +8,7 @@ task=6 buf=8 cache=4 file=20 inode=24 heap=15000 n
 in order to decrease the system memory occupied by Elks.
 
 ### Load an application with init
-You skip `bash` at start-up to free additional memory and reduce fragmentation of memory. 
+You can skip `bash` at start-up to free additional memory and reduce fragmentation of memory. 
 Instead of:
 ```
 init=/bin/sash
