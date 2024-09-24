@@ -1,4 +1,4 @@
-There are cases when we want to increase the memory available for applications. One such case is [Elks Doom](https://github.com/FrenkelS/elksdoom/)
+There are cases when we want to increase the memory available for applications. One such case is [Elks Doom](https://github.com/FrenkelS/elksdoom/).
 
 ### Configure the kernel
 In /bootopts you can set the following parameters: 
