@@ -5,7 +5,7 @@ In `/bootopts` file you can set the following parameters:
 ```
 task=6 buf=8 cache=4 file=20 inode=24 heap=15000 n 
 ```
-in order to decrease the system memory occupied by Elks.
+in order to decrease the system memory occupied by ELKS. The 'n' at the end is passed to /bin/init and says not run /etc/rc.sys.
 
 ### Load an application with init
 You can skip `bash` at start-up to free additional memory and reduce fragmentation of memory. 
@@ -15,14 +15,14 @@ init=/bin/sash
 ```
 you can put:
 ```
-init=/elksdoom.os2
+init=/pathto/elksdoom.os2
 ```
-The disadvantage is that if you decide to exit ElksDoom you won't be able to return to the console.
+The disadvantage is that if you decide to exit Doom you won't be able to return to the console.
 
 ### Disable unused features
 This requires a recompilation of the kernel. In the case of ElksDoom you can disable:
-* networking - network drivers are included by default
-* floppy track caching using CONFIG_TRACK_CACHE in .config, which will slow down program loading, but will save an additional 9K of RAM 
+* networking by disabling CONFIG_INET and/or CONFIG_ETH in .config (enabled by default).
+* floppy track caching by disabling CONFIG_TRACK_CACHE in .config, which will slow down program loading, but will save an additional 9K of RAM.
 
 ### Use UMB memory ###
-If your hardware or emulator allow it, you can use unused UMB memory. Please see the dedicated page: [Access-to-UMB-memory](https://github.com/ghaerr/elks/wiki/Access-to-UMB-memory)
+If your hardware or emulator allow it, you can use unused UMB memory. This can sometimes allow for up to 96K additional RAM. Please see the dedicated page: [Access-to-UMB-memory](https://github.com/ghaerr/elks/wiki/Access-to-UMB-memory)
