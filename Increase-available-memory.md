@@ -21,5 +21,5 @@ The disadvantage is that if you decide to exit Elks Doom you won't be able to re
 
 ### Disable unused features
 In the case of Elks Doom you can disable:
-* disable networking
-* turn off floppy track caching using CONFIG_TRACK_CACHE in .config, which will slow down program loading, but will save an additional 9K of RAM 
+* networking
+* floppy track caching using CONFIG_TRACK_CACHE in .config, which will slow down program loading, but will save an additional 9K of RAM 
