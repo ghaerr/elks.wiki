@@ -1,4 +1,4 @@
-There are cases when we want to increase the memory available for applications. One such case is [Elks Doom](https://github.com/FrenkelS/elksdoom/). The amount of free memory can be seen with the command `meminfo`.
+There are cases when we want to increase the memory available for applications. One such case is [ElksDoom](https://github.com/FrenkelS/elksdoom/). The amount of free memory can be seen with the command `meminfo`.
 
 ### Configure the kernel at boot
 In /bootopts you can set the following parameters: 
@@ -17,11 +17,11 @@ you can put:
 ```
 init=/elksdoom.os2
 ```
-The disadvantage is that if you decide to exit Elks Doom you won't be able to return to the console.
+The disadvantage is that if you decide to exit ElksDoom you won't be able to return to the console.
 
 ### Disable unused features
-This requires a recompilation of the kernel. In the case of Elks Doom you can disable:
-* networking
+This requires a recompilation of the kernel. In the case of ElksDoom you can disable:
+* networking - network drivers are included by default
 * floppy track caching using CONFIG_TRACK_CACHE in .config, which will slow down program loading, but will save an additional 9K of RAM 
 
 ### Use UMB memory ###
