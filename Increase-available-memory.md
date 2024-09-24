@@ -1,4 +1,4 @@
-There are cases when we want to increase the memory available for applications. One such example is [ElksDoom](https://github.com/FrenkelS/elksdoom/). We can either decrease the memory used by Elks or utilize previously unused memory. The amount of free memory can be seen with the command `meminfo`.
+There are cases when we want to increase the memory available to applications. One such example is [ElksDoom](https://github.com/FrenkelS/elksdoom/). We can either decrease the memory used by Elks or utilize previously unused memory. The amount of free memory can be seen with the command `meminfo`.
 
 ### Configure the kernel at boot
 In /bootopts you can set the following parameters: 
