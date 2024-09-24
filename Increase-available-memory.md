@@ -23,3 +23,6 @@ The disadvantage is that if you decide to exit Elks Doom you won't be able to re
 In the case of Elks Doom you can disable:
 * networking
 * floppy track caching using CONFIG_TRACK_CACHE in .config, which will slow down program loading, but will save an additional 9K of RAM 
+
+###Use UMB memory###
+Please see the dedicated page: [Access-to-UMB-memory](https://github.com/ghaerr/elks/wiki/Access-to-UMB-memory)
