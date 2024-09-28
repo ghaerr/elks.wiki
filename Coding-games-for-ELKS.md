@@ -1,17 +1,21 @@
 There is currently an optimized port of Doom 1 that runs on 8088. [Doom](https://github.com/FrenkelS/elksdoom) uses direct VGA programming as explained below. Playing the game requires some configuration explained [here](https://github.com/ghaerr/elks/wiki/Increase-available-memory). A bootable downloadable image ELKS + DOOM can be found [here](https://github.com/FrenkelS/elksdoom/issues/2#issuecomment-2331922934).
 
+## Supported Graphics modes
+* VGA
+* CGA (potentially Tandy's TGA as well)
+* PC98
+
+For the CGA you need to also recompile the x-nano apps with the CGA driver enabled (instead of the default VGA). This is done by unsetting the CONFIG_HW_VGA in your .config. CGA mode means that the IBM 5153 monitor should be supported when used with suitable CGA card.
+
+## Supported compilers
+* gcc16 - only small and (experimental) medium model
+* Open Watcom - all memory models (compiles [Doom](https://github.com/FrenkelS/elksdoom))
+
 ## Several text (ASCII art) based games are available for ELKS
 * [ELKSmoria](https://github.com/tyama501/ELKSmoria) port of Moria 1983
 * [ELKSAdvent](https://github.com/ghaerr/elks/tree/master/elkscmd/advent/advent.c) port of [Advent](https://en.wikipedia.org/wiki/Colossal_Cave_Adventure) 
 * [ttytetris](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttytetris.c)
 * [ttypong](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttypong.c)
-
-### Supported Graphics modes
-* VGA
-* CGA (potentially Tandy's TGA as well)
-* PC98
- 
-For the CGA you need to also recompile the x-nano apps with the CGA driver enabled (instead of the default VGA). This is done by unsetting the CONFIG_HW_VGA in your .config.
 
 ## There are 3 ways you can program graphical games on ELKS
 
@@ -107,7 +111,7 @@ int main()
 You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/vga/shapes.html) and draw whatever you need on the screen. 
 
 ### 3. Using Basic 
-Currently graphics routines are available on the IBM PC in CGA mode and the PC-98 platform. CGA mode means that the IBM 5153 monitor should be supported. 
+Currently graphics routines are available on the IBM PC in CGA mode and the PC-98 platform.
 
 Here are some sample codes to draw lines in the CGA mode.  
 MODE 1 gets to the graphic mode and MODE 0 gets back to the text mode.  
