@@ -1,8 +1,16 @@
 ## Several text (ASCII art) based games are available for ELKS
+* [Doom](https://github.com/FrenkelS/elksdoom)
 * [ELKSmoria](https://github.com/tyama501/ELKSmoria) port of Moria 1983
 * [ELKSAdvent](https://github.com/ghaerr/elks/tree/master/elkscmd/advent/advent.c) port of [Advent](https://en.wikipedia.org/wiki/Colossal_Cave_Adventure) 
 * [ttytetris](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttytetris.c) 
 * [ttypong](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttypong.c)
+
+### Supported Graphics modes
+* VGA
+* CGA (potentially Tandy's TGA as well)
+* PC98
+ 
+For the CGA you need to also recompile the x-nano apps with the CGA driver enabled (instead of the default VGA). This is done by unsetting the CONFIG_HW_VGA in your .config.
 
 ## There are 3 ways you can program graphical games on ELKS
 
@@ -14,7 +22,7 @@ There are several VGA demos based on [X-nano](https://github.com/ghaerr/microwin
   More code samples are available in: /elkscmd/nano-X/demos
 
 ### 2. Using direct access to the VGA memory
-The following code switches to VGA mode 0x13, draws two lines, waits 3 seconds and then it switches back to text mode. It can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. Start it with `./vgatest`. It uses the ia16-elf-gcc compiler used to compile the entire ELKS project. 
+This is used by [Doom](https://github.com/FrenkelS/elksdoom). The following code switches to VGA mode 0x13, draws two lines, waits 3 seconds and then it switches back to text mode. It can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. Start it with `./vgatest`. It uses the ia16-elf-gcc compiler used to compile the entire ELKS project. 
 
 ```
 #include <stdio.h>
@@ -95,7 +103,7 @@ int main()
 You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/vga/shapes.html) and draw whatever you need on the screen. 
 
 ### 3. Using Basic 
-Currently graphics routines are available only on the PC-98 platform, but not on a standard IBM PC compatible.
+Currently graphics routines are available on the IBM PC in CGA mode and the PC-98 platform. CGA mode means that the IBM 5153 monitor should be supported. 
 
 ## Discussion
 More on programming games for ELKS is here: https://github.com/ghaerr/elks/issues/871
