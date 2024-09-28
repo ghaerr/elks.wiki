@@ -29,7 +29,7 @@ More code samples are available in: /elkscmd/nano-X/demos
 If the nxlandmine is compiled with the CGA driver enabled (VGA disabled), you need to execute `export MONOMODE` (sets the MONOMODE environment variable). For nxtetris, unsetting this variable gets better graphics.  
 
 ### 2. Using direct access to the VGA memory
-This is used by [Doom](https://github.com/FrenkelS/elksdoom). The following code switches to VGA mode 0x13, draws two lines, waits 3 seconds and then it switches back to text mode. It can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. Start it with `./vgatest`. It uses the ia16-elf-gcc compiler used to compile the entire ELKS project. 
+This method used by [Doom](https://github.com/FrenkelS/elksdoom). The following code switches to VGA mode 0x13, draws two lines, waits 3 seconds and then it switches back to text mode. It can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. Start it with `./vgatest`. It uses the ia16-elf-gcc compiler used to compile the entire ELKS project. 
 
 ```
 #include <stdio.h>
