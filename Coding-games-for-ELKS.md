@@ -3,7 +3,7 @@
 * [ELKSmoria](https://github.com/tyama501/ELKSmoria) port of Moria 1983
 * [ELKSAdvent](https://github.com/ghaerr/elks/tree/master/elkscmd/advent/advent.c) port of [Advent](https://en.wikipedia.org/wiki/Colossal_Cave_Adventure) 
 * [ttytetris](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttytetris.c) ascii based tetris
-* [ttypong](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttypong.c) ascii based pong (demo, not a complete game)
+* [ttypong](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttypong.c) ascii based pong (actually a demo, not a complete game)
 
 ### Supported Graphics modes
 * VGA
