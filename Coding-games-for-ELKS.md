@@ -1,8 +1,8 @@
 There is currently an optimized port of Doom 1 that runs on 8088. [Doom](https://github.com/FrenkelS/elksdoom) uses direct VGA programming as explained below. Playing the game requires some configuration explained [here](https://github.com/ghaerr/elks/wiki/Increase-available-memory). A bootable downloadable image ELKS + DOOM can be found [here](https://github.com/FrenkelS/elksdoom/issues/2#issuecomment-2331922934).
 
-## Supported Graphics modes
+## Supported graphics modes
 * VGA
-* CGA (potentially Tandy's TGA as well)
+* CGA (potentially [Tandy's TGA as well](https://github.com/ghaerr/elks/issues/1994#issuecomment-2332152947))
 * PC98
 
 For the CGA you need to also recompile the x-nano apps with the CGA driver enabled (instead of the default VGA). This is done by unsetting the CONFIG_HW_VGA in your .config. CGA mode means that the IBM 5153 monitor should be supported when used with suitable CGA card.
