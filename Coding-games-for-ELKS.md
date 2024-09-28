@@ -111,7 +111,11 @@ int main()
 You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/vga/shapes.html) and draw whatever you need on the screen. 
 
 ### 3. Using Basic 
-Currently graphics routines are available on the IBM PC in CGA mode and the PC-98 platform. Here are some sample codes to draw lines in the CGA mode.  
+Currently two platforms are supported:
+* CGA (IBM PC) 
+* PC98
+
+Here are some sample codes to draw lines in the CGA mode.  
 * MODE 1 gets to the graphic mode and MODE 0 gets back to the text mode.  
 * COLOR can set the foreground color (0-3) in the first parameter.  
 * the second parameter is reserved for the background color, but currently it is not supported.  
