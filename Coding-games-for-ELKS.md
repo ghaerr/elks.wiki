@@ -111,10 +111,10 @@ You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/
 
 ### 3. Using Basic 
 Currently two platforms are supported:
-* CGA (IBM PC) 
+* CGA / IBM PC
 * PC98 (Japanese PC-98 computers)
 
-Here are some sample codes to draw lines in the CGA mode.  
+As VGA supports CGA graphics you should be able to run CGA Basic on a VGA monitor. Here are some sample codes to draw lines in the CGA mode.  
 * MODE 1 gets to the graphic mode and MODE 0 gets back to the text mode.  
 * COLOR can set the foreground color (0-3) in the first parameter.  
 * the second parameter is reserved for the background color, but currently it is not supported.  
