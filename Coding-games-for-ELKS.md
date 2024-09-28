@@ -26,7 +26,7 @@ There are several VGA demos based on [X-nano](https://github.com/ghaerr/microwin
 
   More code samples are available in: /elkscmd/nano-X/demos
 
-  If the nxlandmine is compiled with the CGA driver, export MONOMODE to set the environment variable is needed.  
+  If the nxlandmine is compiled with the CGA driver, you need to execute `export MONOMODE` (sets the MONOMODE environment variable).  
   For nxtetris, unsetting this variable gets better graphic.  
 
 ### 2. Using direct access to the VGA memory
