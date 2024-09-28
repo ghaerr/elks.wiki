@@ -5,7 +5,7 @@ There is currently an optimized port of Doom 1 that runs on 8088. [Doom](https:/
 * CGA (potentially [Tandy's TGA as well](https://github.com/ghaerr/elks/issues/1994#issuecomment-2332152947))
 * PC98
 
-For the CGA you need to also recompile the x-nano apps with the CGA driver enabled (instead of the default VGA). This is done by unsetting the CONFIG_HW_VGA in your .config. CGA mode means that the IBM 5153 monitor should be supported when used with suitable CGA card.
+For the CGA you need to also recompile the x-nano apps with the CGA driver enabled (instead of the default VGA). This is done by unsetting the CONFIG_HW_VGA in your .config. CGA mode means that the IBM 5153 monitor should be supported when used with [suitable CGA card](https://github.com/ghaerr/elks/discussions/1940#discussioncomment-10423727).
 
 ## Supported compilers
 * gcc16 - only small and (experimental) medium model
