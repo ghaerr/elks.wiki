@@ -22,6 +22,9 @@ There are several VGA demos based on [X-nano](https://github.com/ghaerr/microwin
 
   More code samples are available in: /elkscmd/nano-X/demos
 
+  If the nxlandmine is compiled with the CGA driver, export MONOMODE to set the environment variable is needed.  
+  For nxtetris, unsetting this variable gets better graphic.  
+
 ### 2. Using direct access to the VGA memory
 This is used by [Doom](https://github.com/FrenkelS/elksdoom). The following code switches to VGA mode 0x13, draws two lines, waits 3 seconds and then it switches back to text mode. It can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. Start it with `./vgatest`. It uses the ia16-elf-gcc compiler used to compile the entire ELKS project. 
 
@@ -105,6 +108,28 @@ You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/
 
 ### 3. Using Basic 
 Currently graphics routines are available on the IBM PC in CGA mode and the PC-98 platform. CGA mode means that the IBM 5153 monitor should be supported. 
+
+Here are some sample codes to draw lines in the CGA mode.  
+MODE 1 gets to the graphic mode and MODE 0 gets back to the text mode.  
+COLOR can set the foreground color (0-3) in the first parameter.  
+The second parameter is reserved for the background color, but currently it is not supported.  
+
+```
+10 MODE 1
+20 COLOR 1,0
+30 PLOT 100,50
+40 DRAW 200,50
+50 DRAW 200,100
+60 DRAW 100,100
+70 DRAW 100,50
+80 COLOR 2,0
+90 PLOT 150,150
+100 DRAW 100,100
+110 PLOT 150,150
+120 DRAW 200,100
+130 INPUT A$
+140 MODE 0
+```
 
 ## Discussion
 More on programming games for ELKS is here: https://github.com/ghaerr/elks/issues/871
