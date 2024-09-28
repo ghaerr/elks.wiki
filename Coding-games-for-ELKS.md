@@ -1,4 +1,4 @@
-There is currently an optimized port of Doom 1 that runs on 8088 [Doom](https://github.com/FrenkelS/elksdoom) that uses direct VGA programming as explained below. Playing the game requires some configuration as explained here: https://github.com/ghaerr/elks/wiki/Increase-available-memory. A downloadable image ELKS + DOOM can be found [here](https://github.com/FrenkelS/elksdoom/issues/2#issuecomment-2331922934).
+There is currently an optimized port of Doom 1 that runs on 8088. [Doom](https://github.com/FrenkelS/elksdoom) uses direct VGA programming as explained below. Playing the game requires some configuration explained here: https://github.com/ghaerr/elks/wiki/Increase-available-memory. A bootable downloadable image ELKS + DOOM can be found [here](https://github.com/FrenkelS/elksdoom/issues/2#issuecomment-2331922934).
 
 ## Several text (ASCII art) based games are available for ELKS
 * [ELKSmoria](https://github.com/tyama501/ELKSmoria) port of Moria 1983
