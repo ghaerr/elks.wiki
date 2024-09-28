@@ -132,7 +132,7 @@ Currently graphics routines are available on the IBM PC in CGA mode and the PC-9
 130 INPUT A$
 140 MODE 0
 ```
-Reference for other basic command can be found in Basic's [README](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/README.md). You can also have a look at [snakecga.bas](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/snakecga.bas) port.
+Reference for other Basic commands can be found in Basic's [README](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/README.md). You can also have a look at [snakecga.bas](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/snakecga.bas) port.
 
 ## Discussion
 More on programming games for ELKS is here: https://github.com/ghaerr/elks/issues/871
