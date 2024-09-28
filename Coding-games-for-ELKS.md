@@ -24,10 +24,9 @@ There are several VGA demos based on [X-nano](https://github.com/ghaerr/microwin
   * nxtetris
   * landmine
 
-  More code samples are available in: /elkscmd/nano-X/demos
+More code samples are available in: /elkscmd/nano-X/demos
 
-  If the nxlandmine is compiled with the CGA driver, you need to execute `export MONOMODE` (sets the MONOMODE environment variable).  
-  For nxtetris, unsetting this variable gets better graphic.  
+If the nxlandmine is compiled with the CGA driver enabled (VGA disabled), you need to execute `export MONOMODE` (sets the MONOMODE environment variable). For nxtetris, unsetting this variable gets better graphic.  
 
 ### 2. Using direct access to the VGA memory
 This is used by [Doom](https://github.com/FrenkelS/elksdoom). The following code switches to VGA mode 0x13, draws two lines, waits 3 seconds and then it switches back to text mode. It can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. Start it with `./vgatest`. It uses the ia16-elf-gcc compiler used to compile the entire ELKS project. 
