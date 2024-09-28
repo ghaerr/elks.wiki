@@ -8,7 +8,7 @@ There is currently an optimized port of Doom 1 that runs on 8088. [Doom](https:/
 For the CGA you need to also recompile the x-nano apps with the CGA driver enabled (instead of the default VGA). This is done by unsetting the CONFIG_HW_VGA in your .config. CGA mode means that the IBM 5153 monitor should be supported when used with [suitable CGA card](https://github.com/ghaerr/elks/discussions/1940#discussioncomment-10423727).
 
 ## Supported compilers
-* gcc16 - only small and (experimental) medium model
+* ia16-gcc - only small and (experimental) medium model
 * Open Watcom - all memory models (compiles [Doom](https://github.com/FrenkelS/elksdoom))
 
 ## Several text (ASCII art) based games are available for ELKS
