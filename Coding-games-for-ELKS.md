@@ -1,9 +1,10 @@
+There is currently an optimized port of Doom 1 that runs on 8088 [Doom](https://github.com/FrenkelS/elksdoom) that uses direct VGA programming as explained below. Playing the game requires some configuration as explained here: https://github.com/ghaerr/elks/wiki/Increase-available-memory. A downloadable image ELKS + DOOM can be found [here](https://github.com/FrenkelS/elksdoom/issues/2#issuecomment-2331922934).
+
 ## Several text (ASCII art) based games are available for ELKS
-* [Doom](https://github.com/FrenkelS/elksdoom) an optimized port of Doom 1 that runs on 8088
 * [ELKSmoria](https://github.com/tyama501/ELKSmoria) port of Moria 1983
 * [ELKSAdvent](https://github.com/ghaerr/elks/tree/master/elkscmd/advent/advent.c) port of [Advent](https://en.wikipedia.org/wiki/Colossal_Cave_Adventure) 
-* [ttytetris](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttytetris.c) ascii based tetris
-* [ttypong](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttypong.c) ascii based pong (actually a demo, not a complete game)
+* [ttytetris](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttytetris.c)
+* [ttypong](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttypong.c)
 
 ### Supported Graphics modes
 * VGA
