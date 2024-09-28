@@ -131,5 +131,7 @@ The second parameter is reserved for the background color, but currently it is n
 140 MODE 0
 ```
 
+* [snakecga.bas](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/snakecga.bas) port
+
 ## Discussion
 More on programming games for ELKS is here: https://github.com/ghaerr/elks/issues/871
