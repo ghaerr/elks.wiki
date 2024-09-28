@@ -3,7 +3,7 @@ There is currently an optimized port of Doom 1 that runs on 8088. [Doom](https:/
 ## Supported graphics modes
 * VGA
 * CGA (potentially [Tandy's TGA as well](https://github.com/ghaerr/elks/issues/1994#issuecomment-2332152947))
-* PC98
+* PC98 (Japanese PC-98 computers)
 
 For the CGA you need to also recompile the x-nano apps with the CGA driver enabled (instead of the default VGA). This is done by unsetting the CONFIG_HW_VGA in your .config. CGA mode means that the IBM 5153 monitor should be supported when used with [suitable CGA card](https://github.com/ghaerr/elks/discussions/1940#discussioncomment-10423727).
 
@@ -113,7 +113,7 @@ You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/
 ### 3. Using Basic 
 Currently two platforms are supported:
 * CGA (IBM PC) 
-* PC98
+* PC98 (Japanese PC-98 computers)
 
 Here are some sample codes to draw lines in the CGA mode.  
 * MODE 1 gets to the graphic mode and MODE 0 gets back to the text mode.  
