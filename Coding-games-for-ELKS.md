@@ -111,12 +111,10 @@ int main()
 You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/vga/shapes.html) and draw whatever you need on the screen. 
 
 ### 3. Using Basic 
-Currently graphics routines are available on the IBM PC in CGA mode and the PC-98 platform.
-
-Here are some sample codes to draw lines in the CGA mode.  
-MODE 1 gets to the graphic mode and MODE 0 gets back to the text mode.  
-COLOR can set the foreground color (0-3) in the first parameter.  
-The second parameter is reserved for the background color, but currently it is not supported.  
+Currently graphics routines are available on the IBM PC in CGA mode and the PC-98 platform. Here are some sample codes to draw lines in the CGA mode.  
+* MODE 1 gets to the graphic mode and MODE 0 gets back to the text mode.  
+* COLOR can set the foreground color (0-3) in the first parameter.  
+* the second parameter is reserved for the background color, but currently it is not supported.  
 
 ```
 10 MODE 1
@@ -134,10 +132,7 @@ The second parameter is reserved for the background color, but currently it is n
 130 INPUT A$
 140 MODE 0
 ```
-Reference for other basic command can be found here.  
-[README](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/README.md)
-
-* [snakecga.bas](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/snakecga.bas) port
+Reference for other basic command can be found in Basic's [README](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/README.md). You can also have a look at [snakecga.bas](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/snakecga.bas) port.
 
 ## Discussion
 More on programming games for ELKS is here: https://github.com/ghaerr/elks/issues/871
