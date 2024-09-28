@@ -17,7 +17,7 @@ For the CGA you need to also recompile the x-nano apps with the CGA driver enabl
 * [ttytetris](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttytetris.c)
 * [ttypong](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttypong.c)
 
-## There are 3 ways you can program graphical games on ELKS
+## There are 3 ways you can program graphical games for ELKS
 
 ### 1. Using x-nano
 There are several VGA demos based on [X-nano](https://github.com/ghaerr/microwindows) shipped with ELKS. There are at least two games available:
