@@ -130,6 +130,8 @@ The second parameter is reserved for the background color, but currently it is n
 130 INPUT A$
 140 MODE 0
 ```
+Reference for other basic command can be found here.  
+[README](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/README.md)
 
 * [snakecga.bas](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/snakecga.bas) port
 
