@@ -114,7 +114,7 @@ Currently two platforms are supported:
 * CGA / IBM PC
 * PC98 (Japanese PC-98 computers)
 
-As VGA supports CGA graphics you should be able to run CGA Basic on a VGA monitor. Here are some sample codes to draw lines in the CGA mode.  
+As VGA supports CGA graphics, you will be able to draw on a VGA monitor on an IBM PC. Here are some sample codes to draw lines in CGA mode.  
 * MODE 1 gets to the graphic mode and MODE 0 gets back to the text mode.  
 * COLOR can set the foreground color (0-3) in the first parameter.  
 * the second parameter is reserved for the background color, but currently it is not supported.  
@@ -135,7 +135,10 @@ As VGA supports CGA graphics you should be able to run CGA Basic on a VGA monito
 130 INPUT A$
 140 MODE 0
 ```
+![house](https://github.com/user-attachments/assets/471cf556-66b7-495a-961c-87fd373c0757)
+
 Reference for other Basic commands can be found in Basic's [README](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/README.md). You can also have a look at [snakecga.bas](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/snakecga.bas) port.
 
 ## Discussion
 More on programming games for ELKS is here: https://github.com/ghaerr/elks/issues/871
+
