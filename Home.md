@@ -99,7 +99,7 @@ To create a MINIX partition use mkfs instead.
 
 - Copy the kernel and all basic files required to boot ELKS with the sys commande: `sys /dev/hda1`. Use the -M option to put ELKS boot loader in the MBR. This is required if you are using an empty hard drive and you do not have another boot loader.
 
-- `reboot`
+- `shutdown -r`
 
 #### Remarks
 Please note that using **sys** creates a minimalistic install. For example when installing from a 360kb image you will miss most of the commands from `/bin`, and some config files from `/etc` (such as `net.cfg` and `mount.cfg`). You may need to complement your installation by manually adding these files from another ELKS build image (e.g. hd32-fat.img).
