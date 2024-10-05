@@ -95,7 +95,7 @@ Use the `n` command to create a partition /dev/hda1 of size 200MB. Make it boota
 
 - Format the partition as FAT32 of size 180MB:
 `mkfat -fat32 /dev/hda1 180000`
-To create a MINIX partition use mkfs instead.
+To create a MINIX partition use mkfs instead: `mkfs /dev/hda1 180000`
 
 - Copy the kernel and all basic files required to boot ELKS with the sys commande: `sys /dev/hda1`. Use the -M option to put ELKS boot loader in the MBR. This is required if you are using an empty hard drive and you do not have another boot loader.
 
