@@ -102,9 +102,13 @@ To create a MINIX partition use mkfs instead: `mkfs /dev/hda1 180000`
 - `shutdown -r`
 
 #### Remarks
+From MINIX install floppy you can install only to a MINIX partition and same for FAT.
+
 Please note that using **sys** creates a minimalistic install. For example when installing from a 360kb image you will miss most of the commands from `/bin`, and some config files from `/etc` (such as `net.cfg` and `mount.cfg`). You may need to complement your installation by manually adding these files from another ELKS build image (e.g. hd32-fat.img).
 
 For partitions less than 32MB FAT16 will be selected automatically by mkfat. Once you booted into your new installation you will need to copy yourself some additional commands to the hdd. If the ELKS boot manager does not know where is your new installation you can instruct it to boot from /dev/hda1 by pressing 1. You can also format a partition as FAT16 or FAT32 using Windows 10. Windows puts extra hidden files on the formatted drive such as the folder "System Volume Information". Normally ELKS sys tool is capable of installing ELKS on a drive with "System Volume Information", but in case of failed install, you can try formatting the partition under Linux to remove this folder. [Dual boot of ELKS and DOS](Dual-boot-ELKS-and-DOS) might also be possible. You can also try to [write an HD image of ELKS directly to your hard drive](Installing-HD-image-on-physical-media).
+
+You do not need to set the type ID of the partition with fdisk. The `sys` command through `makeboot` checks if a MINIX magic block exists at the beginning of the partition and otherwise it is considered as FAT.
 
 ### Building
 
