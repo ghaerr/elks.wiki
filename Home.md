@@ -102,7 +102,7 @@ To create a MINIX partition use mkfs instead: `mkfs /dev/hda1 180000`
 - `shutdown -r`
 
 #### Remarks
-From MINIX install floppy you can install only to a MINIX partition and same for FAT. The `sys` command through `makeboot` checks if a MINIX magic block exists at the beginning of the target partition and otherwise it is considered as FAT target. An error message is displayed if source and target do not match.
+From MINIX install floppy you can install only to a MINIX partition and same for FAT. The `sys` command through `makeboot` checks if a MINIX magic block exists at the beginning of the target partition, otherwise it is considered as FAT target. An error message is displayed if source and target do not match.
 
 Please note that using **sys** creates a minimalistic install. For example when installing from a 360kb image you will miss most of the commands from `/bin`, and some config files from `/etc` (such as `net.cfg` and `mount.cfg`). You may need to complement your installation by manually adding these files from another ELKS build image (e.g. hd32-fat.img).
 
