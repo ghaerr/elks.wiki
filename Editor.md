@@ -1,0 +1,1 @@
+Fastest editor in ELKS is the command `edit`. Use "CTRL+X" when done. It will ask you if you want to save the changes. Other editors such as `vi` are also available.
