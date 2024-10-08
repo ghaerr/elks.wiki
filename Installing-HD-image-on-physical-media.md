@@ -1,4 +1,4 @@
-One way to install ELKS on physical media is to use the HD images. Let's take the hd32mbr-fat.img. This is a fat image with MBR. A physical media could be an old MFM drive, IDE drive, XT-IDE or scsi2sd.
+One way to install ELKS on physical media is to use the HD images. Let's take the hd32mbr-fat.img. This is a fat image with MBR. Your target physical media could be an old MFM drive, IDE drive, XT-IDE or scsi2sd.
 
 ### Method 1
 
