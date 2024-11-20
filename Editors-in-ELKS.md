@@ -4,4 +4,4 @@ Fastest editor in ELKS is the command `edit`. Use "CTRL+X" when done. It will as
 
 Other editors such as `vi` are also available. `vi` is actually a port of Elvis - an enhanced clone of `vi`.
 
-Versions of `nano` and `kilo` also exist, but they consume a lot of memory and are slow.
+Versions of `nano` and `kilo` are also ported to ELKS, but they consume a lot of memory and are slow.
