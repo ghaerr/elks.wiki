@@ -9,7 +9,7 @@ The procedure is:
 Example writing to micro SD card from Windows:
 - You can use the [dd command](http://www.chrysocome.net/dd) for Windows. First list your drives with `dd --list`. Find the ID of your drive. It should be something like `\\?\Device\HarddiskVolume66` and marked as "removeable media". Then use the command: `dd if=.\hd32mbr-fat.img of=\\?\Device\HarddiskVolume66 bs=1024 --size --progress`. If you see an error then first format the drive as fat32 and remove the assigned drive letter (from Disk Management) and try again. Next connect your physical media to the target computer. Alternatively on Windows try [win32diskimager](https://sourceforge.net/projects/win32diskimager/).
 - Boot ELKS from floppy with your physical hard drive attached. You need to set the geometry CHS of the image (you have had written in the previous step) to the correct one. This is done with the `makeboot `command with one single parameter. Execute the command: `makeboot /dev/hda1` where `/dev/hda1` is your HDD.
-- `reboot`
+- sync and reboot
 
 You should have a bootable ELKS installation on your hard drive.
 Method 1 has been tested and known to work at least one time.
