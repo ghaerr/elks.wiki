@@ -4,7 +4,7 @@ One way to install ELKS on physical media is to use the HD images. Let's take th
 
 The procedure is:
 - write the image to the HDD (or the SD card in case of XT IDE)
-- boot from floppy on the target computer and adjust the CHS (Cylinders/Heads/Sectors)
+- boot from floppy on the target computer and adjust the CHS (Cylinders/Heads/Sectors) on the target media/hdd (the one you previously wrote)
 
 Example writing to micro SD card from Windows:
 - You can use the [dd command](http://www.chrysocome.net/dd) for Windows. First list your drives with `dd --list`. Find the ID of your drive. It should be something like `\\?\Device\HarddiskVolume66` and marked as "removeable media". Then use the command: `dd if=.\hd32mbr-fat.img of=\\?\Device\HarddiskVolume66 bs=1024 --size --progress`. If you see an error then first format the drive as fat32 and remove the assigned drive letter (from Disk Management) and try again. Next connect your physical media to the target computer. Alternatively on Windows try [win32diskimager](https://sourceforge.net/projects/win32diskimager/).
