@@ -2,7 +2,7 @@ On anything but very old IBM PCs running ancient BIOSes, ELKS doesn't need a CHS
 
 ## Adjusting the CHS on ancient systems:
 
-One way (the alternative is the _sys_ installer) to install ELKS on physical media is to use the ELSK provided HD images, but the CHS must be adjusted. Let's take the hd32mbr-fat.img. This is a fat image with MBR. Your target physical media could be an old MFM drive, IDE drive, XT-IDE or scsi2sd.
+One way to install ELKS on physical media is to use the ELSK provided HD images, but the CHS must be adjusted. Let's take the hd32mbr-fat.img. This is a fat image with MBR. Your target physical media could be an old MFM drive, IDE drive, XT-IDE or scsi2sd. An alternative to using the HD images for HDD installation is to use the _sys_ installer/command.
 
 ### Method 1
 
