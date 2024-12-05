@@ -1,4 +1,4 @@
-On anything but very old IBM PCs running ancient BIOSes, ELKS doesn't need a CHS (Cylinders/Heads/Sectors) specification, as it asks the BIOS for it, using two ways (BIOS and direct IDE probe), but otherwise it is necessary to (re)configure ELKS for a specific HD. However, for ancient systems that don't support BIOS INT 13h function 8 "Get Drive Parameters", the system can appear to be fine but then get nasty read (or other) errors.
+On anything but very old IBM PCs running ancient BIOSes, ELKS doesn't need a CHS (Cylinders/Heads/Sectors) specification, as it asks the BIOS for it, using two ways (BIOS and direct IDE probe), but otherwise it is necessary to (re)configure ELKS for a specific HD. For systems that don't support BIOS INT 13h function 8 "Get Drive Parameters", the system can appear to be fine first, but then get nasty read (or other) errors.
 
 ## Adjusting the CHS on ancient systems:
 
