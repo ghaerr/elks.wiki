@@ -9,7 +9,7 @@ If something is missing you'd like to know about, please let us know.
 
 3. [Building](#Building)
     - [Toolchain]()
-    - [Configuration Options]()
+    - [Configuration Options](#configuration-options)
 4. [Booting](#Booting)
     - [Boot options]()
     - [Serial console]()
