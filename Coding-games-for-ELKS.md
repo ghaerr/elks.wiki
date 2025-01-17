@@ -109,7 +109,7 @@ int main()
 }
 ```
 You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/vga/shapes.html) and draw whatever you need on the screen. 
-If you are using the ELKS' 8086-toolchain then the code must be re-written as described here: https://github.com/ghaerr/elks/issues/2184#issuecomment-2599143080
+If you are using the native ELKS' 8086-toolchain then the code must be re-written as described here: https://github.com/ghaerr/elks/issues/2184#issuecomment-2599143080
 
 ### 3. Using Basic 
 Currently two platforms are supported:
