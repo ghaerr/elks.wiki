@@ -89,14 +89,14 @@ Use the `n` command to create a partition /dev/hda1 of size 200MB. Make it boota
 
 - Format the partition as FAT32 of size 180MB:
 `mkfat -fat32 /dev/hda1 180000`
-To create a MINIX partition use mkfs instead: `mkfs /dev/hda1 180000`
+To create a MINIX partition use mkfs instead: `mkfs /dev/hda1 30000`
 
 - Copy the kernel and all basic files required to boot ELKS with the sys commande: `sys /dev/hda1`. Use the -M option to put ELKS boot loader in the MBR. This is required if you are using an empty hard drive and you do not have another boot loader.
 
 - `shutdown -r`
 
 #### Remarks
-From a MINIX install floppy you can install only to a MINIX partition and same for FAT. If your disk has more than 1024 cylinders, it can't be made to work at the moment. The max size able to be given to mkfs is 65535. The `sys` command through `makeboot` checks if a MINIX magic block exists at the beginning of the target partition, otherwise it is considered as FAT target. An error message is displayed if source and target do not match.
+From a MINIX install floppy you can install only to a MINIX partition and same for FAT. If your disk has more than 1024 cylinders, it can't be made to work at the moment. The max size able to be given to mkfs (MINIX) is 65535. The `sys` command through `makeboot` checks if a MINIX magic block exists at the beginning of the target partition, otherwise it is considered as FAT target. An error message is displayed if source and target do not match.
 
 Please note that using **sys** creates a minimalistic install. For example when installing from a 360kb image you will miss most of the commands from `/bin`, and some config files from `/etc` (such as `net.cfg` and `mount.cfg`). You may need to complement your installation by manually adding these files from another ELKS build image (e.g. hd32-fat.img).
 
