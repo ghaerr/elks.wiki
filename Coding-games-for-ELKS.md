@@ -114,10 +114,10 @@ If you are using the native [ELKS' 8086-toolchain](https://github.com/rafael2k/8
 
 ### 3. Using Basic 
 Currently two graphics platforms are supported:
-* CGA mode on IBM compatible PC
+* CGA mode on IBM compatible PC (with one exception)
 * PC98 (Japanese PC-98 computers)
 
-As VGA supports CGA graphics, you will be able to draw on a VGA monitor on an IBM PC. 
+As VGA supports CGA graphics, you will be able to draw on a VGA monitor on an IBM PC. There is currently one missing function - CIRCLE.
 
 Here are some sample codes to draw lines in CGA mode.  
 * MODE 1 gets to the graphic mode and MODE 0 gets back to the text mode
