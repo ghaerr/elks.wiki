@@ -113,11 +113,13 @@ You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/
 If you are using the native [ELKS' 8086-toolchain](https://github.com/rafael2k/8086-toolchain) then the code must be re-written as described here: https://github.com/ghaerr/elks/issues/2184#issuecomment-2599414853
 
 ### 3. Using Basic 
-Currently two platforms are supported:
-* CGA mode on IBM PC
+Currently two graphics platforms are supported:
+* CGA mode on IBM compatible PC
 * PC98 (Japanese PC-98 computers)
 
-As VGA supports CGA graphics, you will be able to draw on a VGA monitor on an IBM PC. Here are some sample codes to draw lines in CGA mode.  
+As VGA supports CGA graphics, you will be able to draw on a VGA monitor on an IBM PC. 
+
+Here are some sample codes to draw lines in CGA mode.  
 * MODE 1 gets to the graphic mode and MODE 0 gets back to the text mode
 * COLOR can set the foreground color (0-3) in the first parameter 
 * the second parameter is reserved for the background color, but currently it is not supported
