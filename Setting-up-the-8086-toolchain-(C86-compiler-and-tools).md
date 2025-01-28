@@ -1,5 +1,9 @@
 This topic covers getting the [8086 toolchain](https://github.com/ghaerr/8086-toolchain) compiled on the host, and using it to cross-compile applications for ELKS.
 
+Some additional information is available here:
+* https://github.com/ghaerr/elks/pull/2201
+* https://github.com/ghaerr/elks/pull/2203
+
 Compiling the toolchain, then cross-compiling an example, require some setup, as there are three compilers involved:
 - ia16-elf-gcc (GCC): used to compile ELKS and some ELKS applications. Setup with `. env.sh` in ELKS root.
 - Open Watcom (OWC): used to compile most of the 8086 toolchain. Setup with `. wcenv.sh` in ELKS libc.
