@@ -3,6 +3,7 @@ This topic covers getting the [8086 toolchain](https://github.com/ghaerr/8086-to
 Some additional information is available here:
 * https://github.com/ghaerr/elks/pull/2201
 * https://github.com/ghaerr/elks/pull/2203
+* https://github.com/ghaerr/elks/wiki/Using-OpenWatcom-C-with-ELKS Watcom installation
 
 Compiling the toolchain, then cross-compiling an example, require some setup, as there are three compilers involved:
 - ia16-elf-gcc (GCC): used to compile ELKS and some ELKS applications. Setup with `. env.sh` in ELKS root.
