@@ -112,7 +112,8 @@ You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/
 
 If you are using the native [ELKS' 8086-toolchain](https://github.com/rafael2k/8086-toolchain) then the code must be re-written as described here: https://github.com/ghaerr/elks/issues/2184#issuecomment-2599414853
 
-### 3. Using Basic 
+### 3. Using Basic
+Reference for Basic commands can be found in Basic's [README](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/README.md). 
 Currently two graphics platforms are supported:
 * CGA mode on IBM compatible PC (with one exception)
 * PC98 (Japanese PC-98 computers)
@@ -142,7 +143,7 @@ Here are some sample codes to draw lines in CGA mode.
 ```
 ![house](https://github.com/user-attachments/assets/471cf556-66b7-495a-961c-87fd373c0757)
 
-Reference for other Basic commands can be found in Basic's [README](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/README.md). You can also have a look at [snakecga.bas](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/snakecga.bas) port.
+You can also have a look at examples such as [snakecga.bas](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/snakecga.bas).
 
 ## Discussion
 More on programming games for ELKS is here: https://github.com/ghaerr/elks/issues/871
