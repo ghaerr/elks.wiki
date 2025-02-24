@@ -10,8 +10,8 @@ Compiling the toolchain, then cross-compiling an example, require some setup, as
 - Open Watcom (OWC): used to compile most of the 8086 toolchain. Setup with `. wcenv.sh` in ELKS libc.
 - 8086 Toolchain (C86): used to both cross-compile and natively compile ELKS apps. Setup with `. c86env.sh` in ELKS libc.
 
-First, the location of the OWC installation directory (WATCOM=) must be set by editing libc/wcenv.sh.
-Second, the location of the C86 repo (C86=) must be set by editing libc/c86.sh.
+First, the location of the OWC installation directory (WATCOM=) must be set by editing libc/wcenv.sh and the `add_path` depending on your OS.
+Second, the location of the C86 repo (C86=) must be set by editing libc/c86env.sh.
 Then the following steps are used to build each piece in order:
 ```
 $ cd ELKS
