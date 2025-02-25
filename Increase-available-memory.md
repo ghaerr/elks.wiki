@@ -5,7 +5,7 @@ In `/bootopts` file you can set the following parameters:
 ```
 task=6 buf=8 cache=4 file=20 inode=24 heap=15000 n 
 ```
-in order to decrease the system memory occupied by ELKS. The 'n' at the end is passed to /bin/init and says not run /etc/rc.sys.
+in order to decrease the system memory occupied by ELKS. The 'n' at the end is passed to /bin/init and says not run /etc/rc.sys. Note that this can interfere with some applications such as nxstart.
 
 ### Load an application with init
 You can skip `bash` at start-up to free additional memory and reduce fragmentation of memory. 
