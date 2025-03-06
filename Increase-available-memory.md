@@ -25,4 +25,4 @@ This requires a recompilation of the kernel. In the case of ElksDoom you can dis
 * floppy track caching by disabling CONFIG_TRACK_CACHE in .config, which will slow down program loading, but will save an additional 9K of RAM.
 
 ### Use UMB memory ###
-If your hardware or emulator allow it, you can use unused UMB memory. This can sometimes allow for up to 96K additional RAM. Please see the dedicated page: [Access-to-UMB-memory](https://github.com/ghaerr/elks/wiki/Access-to-UMB-memory)
+If your hardware or emulator allows it, you can use unused UMB memory. This can sometimes allow for up to 96K additional RAM. Please see the dedicated page: [Access-to-UMB-memory](https://github.com/ghaerr/elks/wiki/Access-to-UMB-memory)
