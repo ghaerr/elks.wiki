@@ -10,7 +10,7 @@ For the CGA you need to also recompile the x-nano apps with the CGA driver enabl
 ## Supported compilers
 * ia16-gcc - only small and (experimental) medium model
 * Open Watcom - all memory models (compiles [Doom](https://github.com/FrenkelS/elksdoom))
-
+* Lua 5.1 and 5.5
 ## Several text (ASCII art) based games are available for ELKS
 * [ELKSmoria](https://github.com/tyama501/ELKSmoria) port of Moria 1983
 * [ELKSAdvent](https://github.com/ghaerr/elks/tree/master/elkscmd/advent/advent.c) port of [Advent](https://en.wikipedia.org/wiki/Colossal_Cave_Adventure) 
