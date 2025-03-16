@@ -145,7 +145,7 @@ Here are some sample codes to draw lines in CGA mode.
 
 You can also have a look at examples such as [snakecga.bas](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/snakecga.bas).
 
-### 3. Using Basic
+### 3. Using Lua
 Lua has been ported to ELKS in https://github.com/rafael2k/lua/. Additional VGA graphics functions have been added to Lua ELKS such as plot_pixel() and plot_line(). Check the drawcube.lua script that displays a rotating 3d cube.
 
 ## Discussion
