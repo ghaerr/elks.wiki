@@ -26,3 +26,19 @@ This requires a recompilation of the kernel. In the case of ElksDoom you can dis
 
 ### Use UMB memory ###
 If your hardware or emulator allows it, you can use unused UMB memory. This can sometimes allow for up to 96K additional RAM. Please see the dedicated page: [Access-to-UMB-memory](https://github.com/ghaerr/elks/wiki/Access-to-UMB-memory)
+
+### Use HMA memory ###
+On 286 and above you can use the 64 kb after the first 1MB by enabling `hma=kernel` in `/bootopts`
+
+### Use XMS memory ###
+On 286 and above you can use XMS memory used disk buffers and RAM drive. Use `xms=on` in `/bootopts`
+On a 16MB 386 you can get 3MB of RAM disk:
+
+`ramdisk /dev/ssd make 3072`
+`mkfs /dev/ssd 3072`
+`fsck -lvf /dev/ssd`
+`mount /dev/ssd /mnt `
+`df /dev/ssd`
+`...`
+`umount /dev/ssd`
+`ramdisk /dev/ssd kill`
