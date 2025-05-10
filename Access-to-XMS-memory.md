@@ -1,0 +1,39 @@
+The XMS memory is the one after the first 1024 + 64 KB of memory and usually available only on 286 and above.
+
+## Different configure options
+* Set xms=on in /bootopts
+* on 286
+* on PC-98
+
+## Configure RAM disk
+
+```
+ramdisk /dev/ssd make 3072 #map /dev/ssd as a RAM disk with size 3MB
+mkfs /dev/ssd 3072 #create minix filesystem
+mount /dev/ssd /mnt
+df /dev/ssd
+...
+umount /dev/ssd
+ramdisk /dev/ssd kill #do not use /dev/ssd as RAM disk 
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
