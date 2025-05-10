@@ -1,6 +1,6 @@
 The XMS memory is the one after the first 1024 + 64 KB of memory and usually available only on 286 and above.
 
-## Different configure options
+## Boot options
 * Set xms=on in /bootopts
 * on 286
 * on PC-98
