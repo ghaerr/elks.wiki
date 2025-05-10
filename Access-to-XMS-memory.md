@@ -2,7 +2,7 @@ The XMS memory is the one after the first 1024 + 64 KB of memory and usually ava
 
 ## Boot options
 * Set xms=on in /bootopts
-* on 286
+* on 286 (xms=int15)
 * on PC-98
 
 ## Configure RAM disk
