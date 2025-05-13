@@ -2,7 +2,7 @@ The XMS memory is the one after the first 1024 + 64 KB of memory and usually ava
 
 ## Boot options
 * Set `xms=on` in /bootopts to enable XMS memory access
-* `xms=int15` - forces the use of XMS using the INT 15
+* `xms=int15` - forces the use of XMS using the INT 15 (required on some platforms)
 
 ## Configure RAM disk 
 
