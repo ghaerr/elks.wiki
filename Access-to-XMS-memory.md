@@ -2,7 +2,8 @@ The XMS memory is the one after the first 1024 + 64 KB of memory and usually ava
 
 ## Boot options
 * Set `xms=on` in /bootopts to enable XMS memory access
-* `xms=int15` - forces the use of XMS using the INT 15 (required on some platforms)
+
+ELKS XMS support is totally automatic when `xms=on` is set, and the proper mode of operation, i.e. unreal mode (for 80386+) or LOADALL (for 80286) is used when xms=on in /bootopts. To force INT 15 on real hardware, use `xms=int15`.
 
 ## Configure RAM disk 
 
