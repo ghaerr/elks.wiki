@@ -1,4 +1,4 @@
-The XMS memory is the one after the first 1024 + 64 KB of memory and usually available only on 286 and above.
+The XMS memory is the one after the first 1024 + 64 KB of memory and usually available only on 286 and above. XMS can be used for disk buffers and/or RAM drive.
 
 ## Boot options
 * Set `xms=on` in /bootopts to enable XMS memory access
