@@ -1,6 +1,6 @@
 ## NEWS
 * There is now a C toolchain running under ELKS: https://github.com/ghaerr/8086-toolchain 
-* There is a graphics and mouse event library available for programming under ELKS. Check the Paint application in /elkscmd/gui that works with mouse.
+* There is a VGA graphics and mouse event library available for programming under ELKS. Check the Paint application in /elkscmd/gui that works with mouse.
 * There is also Lua for game programming! There is a rotating cube demo! 
 
 There is currently an optimized port of Doom 1 that runs on 8088. [Doom](https://github.com/FrenkelS/elksdoom) uses direct VGA programming as explained below. Playing the game requires some configuration explained [here](https://github.com/ghaerr/elks/wiki/Increase-available-memory). A bootable downloadable image ELKS + DOOM can be found [here](https://github.com/FrenkelS/elksdoom/issues/2#issuecomment-2331922934).
@@ -23,7 +23,7 @@ For the CGA you need to also recompile the x-nano apps with the CGA driver enabl
 * [ttypong](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttypong.c)
 * [Ascii Invaders](https://github.com/ghaerr/elks/blob/master/elkscmd/tui/invaders.c)
 
-## There are 3 ways you can program graphical games for ELKS
+## There are 4 ways you can program graphical games for ELKS
 
 ### 1. Using x-nano
 There are several VGA demos based on [X-nano](https://github.com/ghaerr/microwindows) shipped with ELKS. There are at least two games available:
@@ -150,7 +150,7 @@ Here are some sample codes to draw lines in CGA mode.
 
 You can also have a look at examples such as [snakecga.bas](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/snakecga.bas).
 
-### 3. Using Lua
+### 4. Using Lua
 Lua has been ported to ELKS in https://github.com/rafael2k/lua/. Additional VGA graphics functions have been added to Lua ELKS such as plot_pixel() and plot_line(). Check the drawcube.lua script that displays a rotating 3d cube.
 
 ## Discussion
