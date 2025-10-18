@@ -13,9 +13,9 @@ Modes are set in `/bootopts`. Mode 0 is for any standard ATA IDE hard drive - a 
 Once you select the correct XTIDE you need to:
 ```
 disable=hda
-root=cfa1
+root=cfa
 ```
-This will disable the BIOS hda driver and set your root partition to work with the CFA driver. Disabling is needed to avoid interference between drivers. If you make a mistake you won't be able to complete the boot process.
+This will disable the BIOS hda driver and set your root partition to work with the CFA driver. Use cfa1 if you are using partition 1 of cfa. Disabling is needed to avoid interference between drivers. If you make a mistake you won't be able to complete the boot process.
 
 More info on XTIDE v1 vs v2 is available here: https://github.com/86Box/86Box/discussions/5797
 More info on `disable`: https://github.com/ghaerr/elks/pull/2364
