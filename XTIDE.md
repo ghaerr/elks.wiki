@@ -25,5 +25,7 @@ root=cfa1
 ```
 
 More info on XTIDE v1 vs v2 is available here: https://github.com/86Box/86Box/discussions/5797
+
 More info on `disable`: https://github.com/ghaerr/elks/pull/2364
+
 Extras: to boot from direct floppy, use root=df0 in /bootopts.
