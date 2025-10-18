@@ -11,10 +11,10 @@ The `cfa` driver is both a standard ATA driver and an XT IDE driver. If you are 
 Mode 0 is for any ATA IDE hard drive. Mode 3 is for the version of XT IDE with built-in compact flash card reader. Modes 1 and 2 are XT IDE cards that expose an IDE HDD header.
 
 Once you select the correct XTIDE you need to:
-
-`disable=hda`
-`root=cfa`
-
+```
+disable=hda
+root=cfa
+```
 This will disable the BIOS hda driver and set your root partition to work with the CFA driver. Disabling is needed to avoid interference between drivers.  
 
 More info on `disable`: https://github.com/ghaerr/elks/pull/2364
