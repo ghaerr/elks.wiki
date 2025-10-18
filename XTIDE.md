@@ -17,7 +17,7 @@ root=cfa1
 ```
 This will disable the BIOS hda driver and set your root partition to work with the CFA driver. Disabling is needed to avoid interference between drivers. If you make a mistake you won't be able to complete the boot process.
 
-86box seems to implement XTIDE v1. The https://copy.sh/v86 provides a standard ATA hard drive so the configuration is:
+86box seems to implement XTIDE v1. The https://copy.sh/v86 emulator provides a standard ATA hard drive, so the configuration is:
 ```
 xtide=0
 disable=hda
