@@ -1,7 +1,7 @@
 In general ELKS works on all 16 bit 8086 compatible computers. Below is a list of computers where ELKS has been tested and known to work:
 | Name | ELKS version | Description
 | --- | --- | --- |
-| Toshiba T1100 | 0.8 | Memory: 512 KB,  CPU: 8088 4 Mhz (clone) |
+| Toshiba T1100 | 0.8 | Memory: 512 KB,  CPU: 8088 4 Mhz |
 | PC-98 | 0.7 | |
 | M.P.M Computer | 0.6 | 640 KB memory + 384 KB extended, 10 MHz, AMD CPU but Intel 80286-based |
 | Pravetz 16 | 0.6 | Motherboard CPU-12 (clone of JUKO), 640 KB memory, 8 MHz |
