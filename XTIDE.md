@@ -3,12 +3,12 @@ The `cfa` driver is both a standard ATA driver and an XT IDE driver. If you are 
 ```
 /* hardware controller access modes, override using xtide= in /bootopts */
 xtide=0    standard ATA (default for PC/AT (80286+) systems)
-xtide=1    XTIDE rev 1 (pre 2012), ATA at ports 0x300/0x30E, 8-bit I/O
+xtide=1    XTIDE rev 1 (before 2012), ATA at ports 0x300/0x30E, 8-bit I/O
 xtide=2    XTIDE rev 2 (now standard for XTIDE), XTIDE v1 with registers a0/a3 swapped
 xtide=3    XTCF (automatically set for 8088/8086 systems)
 ```
 
-Modes are set in `/bootopts`. Mode 0 is for any standard ATA IDE hard drive - a physical IDE disk on a 286/386 with built-in IDE controller. Mode 3 is for the version of XT IDE with built-in compact flash card reader. Modes 1 and 2 are for XT IDE cards that expose an IDE HDD header. On this header you can attach a real IDE disk or an IDE to sdcard converter.
+Modes are set in `/bootopts`. Mode 0 is for any standard ATA IDE hard drive - a physical IDE disk on a 286/386 with built-in IDE controller. Mode 3 is for the version of XT IDE with built-in compact flash card reader. Modes 1 and 2 are usually for XT IDE cards that expose an IDE HDD header. On this header you can attach a real IDE disk or an IDE to sdcard converter.
 
 Once you select the correct XTIDE you need to:
 ```
