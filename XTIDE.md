@@ -2,7 +2,7 @@ The `cfa` driver is both a standard ATA driver and a driver for the XT-IDE ISA c
 
 ```
 /* hardware controller access modes, override using xtide= in /bootopts */
-xtide=0    standard ATA (default for PC/AT (80286+) systems)
+xtide=0    standard ATA (default for PC/AT (80286+) systems), ATA at ports 0x300/0x30E, 8-bit I/O
 xtide=1    XTIDE rev 1 (before 2012), ATA at ports 0x300/0x30E, 8-bit I/O
 xtide=2    XTIDE rev 2 (now standard for XTIDE), XTIDE v1 with registers a0/a3 swapped
 xtide=3    XTCF (automatically set for 8088/8086 systems)
