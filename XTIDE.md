@@ -1,4 +1,4 @@
-The `cfa` driver is both a standard ATA driver and an XT IDE driver. If you are using an emulator then you need to know which version of XTIDE is emulated. 86box seems to implement XTIDE v1. Observe the messages related to cfa while ELKS boots.
+The `cfa` driver is both a standard ATA driver and an XT IDE driver. If you are using an emulator then you need to know which version of XTIDE is emulated. Observe the messages related to cfa while ELKS boots.
 
 ```
 /* hardware controller access modes, override using xtide= in /bootopts */
@@ -13,9 +13,16 @@ Modes are set in `/bootopts`. Mode 0 is for any standard ATA IDE hard drive - a 
 Once you select the correct XTIDE you need to:
 ```
 disable=hda
-root=cfa
+root=cfa1
 ```
-This will disable the BIOS hda driver and set your root partition to work with the CFA driver. Use cfa1 if you are using partition 1 of cfa. Disabling is needed to avoid interference between drivers. If you make a mistake you won't be able to complete the boot process.
+This will disable the BIOS hda driver and set your root partition to work with the CFA driver. Disabling is needed to avoid interference between drivers. If you make a mistake you won't be able to complete the boot process.
+
+86box seems to implement XTIDE v1. The https://copy.sh/v86 provides a standard ATA hard drive so the configuration is:
+```
+xtide=0
+disable=hda
+root=cfa1
+```
 
 More info on XTIDE v1 vs v2 is available here: https://github.com/86Box/86Box/discussions/5797
 More info on `disable`: https://github.com/ghaerr/elks/pull/2364
