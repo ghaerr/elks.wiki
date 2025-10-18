@@ -1,4 +1,4 @@
-The `cfa` driver is both a standard ATA driver and an XT IDE driver. If you are using an emulator then you need to know which version of XTIDE is emulated. Observe the messages related to cfa while ELKS boots.
+The `cfa` driver is both a standard ATA driver and a driver for the XT-IDE ISA card. If you are using an emulator then you need to know which version of XTIDE is emulated. Observe the messages related to cfa while ELKS boots.
 
 ```
 /* hardware controller access modes, override using xtide= in /bootopts */
