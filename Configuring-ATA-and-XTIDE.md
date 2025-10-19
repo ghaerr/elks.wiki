@@ -12,7 +12,7 @@ xtide=2    XTIDE rev 2 (now standard for XTIDE), XTIDE v1 with registers a0/a3 s
 xtide=3    XTCF (automatically set for 8088/8086 systems)
 ```
 
-Modes are set in `/bootopts` with `edit`. Mode 0 is for any standard ATA IDE hard drive - usually a physical IDE disk on a 286/386 with built-in IDE controller. Mode 3 is for the version of XT IDE with built-in compact flash card reader. Modes 0 and 3 are currently the only ones tested on real hardware. Mode 1 is probably obsolete, so use mode 2 if your card is an XTIDE without built-in CF card reader. 
+Modes are set in `/bootopts` with `edit`. Mode 0 is for any standard ATA IDE hard drive - usually a physical IDE disk on a 286/386 with built-in IDE controller. Mode 3 is for the version of XT IDE with built-in compact flash card reader. Modes 0 and 3 are currently the only ones tested. Mode 1 is probably obsolete, so use mode 2 if your card is an XTIDE without built-in CF card reader. 
 
 ```
 disable=hda
