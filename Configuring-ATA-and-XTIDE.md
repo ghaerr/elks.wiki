@@ -1,6 +1,6 @@
 The `/dev/cfa` driver is both a standard direct ATA driver and a driver for the XT-IDE ISA card. The `cfa` direct driver should be faster than the `hda` driver because it skips the BIOS' HDD routines. If you are using an emulator then you need to know which version of XTIDE is emulated. 
 
-Using the `cfa` driver requires setting an exact operational mode. Four modes have been defined + an automatic default mode.
+Using the `cfa` driver requires setting an exact access mode. Four modes have been defined + an automatic default mode.
 
 Observe the cf: kernel boot messages for details. Boot from floppy and ensure the ATA CF driver is working correctly by reconfiguring in `/bootopts` the `xtide=` variable between boots until a `mount /dev/cfa1` is successful. After that works, add `root=cfa1` in `/bootopts` and ELKS should boot using the `cfa` driver.
 
