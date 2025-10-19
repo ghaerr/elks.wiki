@@ -1,4 +1,4 @@
-The `cfa` driver is both a standard direct ATA driver and a driver for the XT-IDE ISA card. The `cfa` direct driver should be faster than the `hda` driver because it skips the BIOS' HDD routines. If you are using an emulator then you need to know which version of XTIDE is emulated.
+The `/dev/cfa` driver is both a standard direct ATA driver and a driver for the XT-IDE ISA card. The `cfa` direct driver should be faster than the `hda` driver because it skips the BIOS' HDD routines. If you are using an emulator then you need to know which version of XTIDE is emulated.
 
 ```
 /* hardware controller access modes, override using xtide= in /bootopts */
