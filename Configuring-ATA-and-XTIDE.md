@@ -1,4 +1,4 @@
-The `cfa` driver is both a standard direct ATA driver and a driver for the XT-IDE ISA card. The `cfa` direct driver should be faster than the `hda` driver because it skips the BIOS' HDD routines. If you are using an emulator then you need to know which version of XTIDE is emulated. Observe the messages related to cfa while ELKS boots.
+The `cfa` driver is both a standard direct ATA driver and a driver for the XT-IDE ISA card. The `cfa` direct driver should be faster than the `hda` driver because it skips the BIOS' HDD routines. If you are using an emulator then you need to know which version of XTIDE is emulated.
 
 ```
 /* hardware controller access modes, override using xtide= in /bootopts */
@@ -8,7 +8,7 @@ xtide=2    XTIDE rev 2 (now standard for XTIDE), XTIDE v1 with registers a0/a3 s
 xtide=3    XTCF (automatically set for 8088/8086 systems)
 ```
 
-Modes are set in `/bootopts` with `edit`. Mode 0 is for any standard ATA IDE hard drive - usually a physical IDE disk on a 286/386 with built-in IDE controller. Mode 3 is for the version of XT IDE with built-in compact flash card reader. Modes 1 and 2 are usually for XT IDE cards that expose an IDE HDD header. On this header you can attach a real IDE disk or an IDE to sdcard converter. Mode 1 is probably obsolete, so use mode 2.
+Modes are set in `/bootopts` with `edit`. Mode 0 is for any standard ATA IDE hard drive - usually a physical IDE disk on a 286/386 with built-in IDE controller. Mode 3 is for the version of XT IDE with built-in compact flash card reader. Modes 1 and 2 are usually for XT IDE cards that expose an IDE HDD header. On this header you can attach a real IDE disk or an IDE to sdcard converter. Mode 1 is probably obsolete, so use mode 2. The proper setting can be confirmed after booting from floppy and observing the cf: kernel boot messages, and mounting the HD with mount `/dev/cfa1 /mnt`.
 
 Once you select the correct XTIDE you need to:
 ```
