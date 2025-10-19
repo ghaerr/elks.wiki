@@ -17,7 +17,7 @@ root=cfa1
 ```
 This will disable the BIOS hda driver and set your root partition to work with the CFA driver. Disabling is needed to avoid interference between drivers. If you make a mistake you won't be able to complete the boot process.
 
-86box seems to implement XTIDE v1. 
+86box and PCem are both capable of emulating a version of XT-IDE. You need to know which version they are emulating and if further adjustments of the IO ports are needed. You can try adjust the configurations of the emulators to match mode 1 or 2 or you need to re-compile ELKS with the IO ports adjusted.
 
 The https://copy.sh/v86 emulator provides a standard ATA hard drive, so the configuration is:
 ```
