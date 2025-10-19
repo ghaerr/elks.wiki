@@ -15,7 +15,7 @@ Once you select the correct XTIDE you need to:
 disable=hda
 root=cfa1
 ```
-This will disable the BIOS hda driver and set your root partition to work with the CFA driver. Disabling is needed to avoid interference between drivers. If you make a mistake you won't be able to complete the boot process.
+This will disable the BIOS hda driver and set your root partition to work with the CFA driver. Disabling is needed to avoid interference between drivers. If you make a mistake you won't be able to complete the boot process or you will get boot delays in the case of both drivers querying the hardware.
 
 86box and PCem are both capable of emulating a version of XT-IDE. You need to know which version they are emulating and if further adjustments of the IO ports are needed. You can try adjust the configurations of the emulators to match mode 1 or 2 or you need to re-compile ELKS with the IO ports adjusted.
 
