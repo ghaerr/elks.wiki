@@ -26,12 +26,31 @@ disable=cfa
 ```
 This will disable the cfa driver. Good if you want to skip the 1-2 seconds of ATA probing during boot when using the hda driver, or just want to eliminate three lines from the kernel startup screen when not using ATA CF.
 
-Here is an example. The https://copy.sh/v86 emulator provides a standard ATA hard drive, so the configuration is:
 ```
-xtide=0
-disable=hda
 root=cfa1
 ```
-Note: it isn't recommended to use the ATA CF driver for real hardware drives, as the ATA CF driver doesn't perform retries (the controller may internally retry though), while the BIOSHD driver will retry 5 times. This can matter on very old real hardware hard drives.
+This will boot using the ATA CF driver from /dev/cfa1, instead of floppy or the BIOS hard drive. 
+To boot from direct floppy, use root=df0 in /bootopts.
 
-Extras: to boot from direct floppy, use root=df0 in /bootopts.
+**Examples**
+
+Test an XTIDE v1 card on real hardware, or when using PCem or 86Box:
+```
+xtide=1
+```
+This will force the ATA CF driver to use XTIDE v1 at ports 0x300-0x30E, 8-bit I/O. After booting from floppy, a `mount /dev/cfa1 /mnt` can be used to check that the CF card can be accessed before adding `root=cfa1` to boot from CF when all is working.
+
+Boot from an XTCF card on an 8086/8088 machine:
+```
+xtide=3
+root=cfa1
+disable=hda
+```
+
+The https://copy.sh/v86 emulator provides a standard ATA hard drive, so a configuration to test booting from ATA CF while not using the BIOSHD driver would be:
+```
+xtide=0
+root=cfa1
+disable=hda
+```
+Note: it isn't recommended to use the ATA CF driver for real hardware drives, as the ATA CF driver doesn't perform retries (the controller may internally retry though), while the BIOSHD driver will retry 5 times. This can matter on very old real hardware hard drives.
