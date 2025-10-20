@@ -1,3 +1,5 @@
+Page contributors: @toncho11 (original version lost due to github renaming), @ghaerr
+
 The ATA CF (`/dev/cfa`) driver is used to access XT-IDE ISA cards with removable compact flash, but can also optionally be used as a direct ATA driver for hard drives. If an XTIDE BIOS is present, this can also be used with the ELKS BIOSHD driver, but the ATA CF driver is preferred since it can use the newer Logical Block Addressing (LBA) found in compact flash cards, rather than having to configure the BIOS for a particular CHS setting. The ATA CF driver can be used without an XTIDE BIOS to access CF cards, although booting won't be possible since that still requires an XTIDE BIOS in ROM.
 
 The ATA CF driver supports four slightly different XTIDE card types (four access modes), known as XTIDE v1, XTIDE v2, XTCF, and standard ATA. When using an emulator or real hardware, you may have to know either the card type or which version of XTIDE is emulated. By default, ELKS tries to automatically determine the card type based on CPU type. Your specific XTIDE card type can be set in /bootopts using the `xtide=n` option, using the table below.
