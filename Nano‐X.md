@@ -2,9 +2,8 @@
 In general Nano-X requires VGA support to be enabled in the kernel compilation: `CONFIG_HW_VGA=y`. But CGA support is [known to work](https://github.com/ghaerr/elks/discussions/1939#discussioncomment-10235745). And as Tandy graphics is an extension of CGA it should work on Tandy as well.
 
 # Compilation
-
+Clone: `https://github.com/ghaerr/microwindows`
 Go to ELKS' root folder. Type: `. ./env.sh`
-
 Go to `microwindows/src` and type: `make -f Makefile.elks`
 
 Binaries from: `bin/nano-X` will be automatically copied to `/root/elks/elkscmd/rootfs_template/bin`. This means that once you build a new ELKS image the Nano-X binaries will be in ELKS' /bin.
