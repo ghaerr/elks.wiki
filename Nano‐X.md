@@ -27,3 +27,6 @@ Any client application checks to see if the Nano-X server is running, by checkin
 
 A desktop app exists called `nxstart`. It creates a graphical desktop with a window manager and a menu that allows you to start other Nano-X applications. You need to have a serial COM mouse on `/dev/ttyS0` (default port unless MOUSE_PORT= environ variable is set) in either real hardware or an emulator.
 
+# Notes
+
+* The mouse cursor has been made smaller 8x8 pixels on ELKS instead of 16x16. This has improved the performance on old systems. 
