@@ -13,7 +13,7 @@ Go to `microwindows/src` and type: `make -f Makefile.elks`
 
 Binaries from: `bin/nano-X` will be automatically copied to `/root/elks/elkscmd/rootfs_template/bin`. This means that once you build a new ELKS image the Nano-X binaries will be in ELKS' /bin.
 
-Configuration for ELKS is available in: `microwindows/blob/master/src/Configs/config.elks`
+Configuration for ELKS is available in: `microwindows/src/Configs/config.elks`
 
 If there is a problem, perform clean:
 ```
