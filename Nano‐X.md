@@ -29,4 +29,4 @@ A desktop app exists called `nxstart`. It creates a graphical desktop with a win
 
 # Notes
 
-* The mouse cursor has been made smaller 8x8 pixels on ELKS instead of 16x16. This has improved the performance on old systems. 
+* The mouse cursor has been made smaller 8x8 pixels on ELKS instead of 16x16 using the `-DUSE_SMALL_CURSOR=1` option in Makefile.elks. This has improved the performance on old systems. 
