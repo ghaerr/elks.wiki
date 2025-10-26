@@ -18,7 +18,7 @@ $ make -f Makefile.elks clean
 
 # Usage
 
-A desktop app exists called `nxstart`. It creates a graphical desktop a menu that allows you to start other Nano-X applications. You need to have a serial com mouse available in either real hardware or emulator.
+A desktop app exists called `nxstart`. It creates a graphical desktop with a menu that allows you to start other Nano-X applications. You need to have a serial COM mouse available in either real hardware or an emulator.
 
 # Screenshots
 
