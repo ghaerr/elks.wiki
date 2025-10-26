@@ -5,7 +5,7 @@ In general Nano-X requires VGA support to be enabled in the kernel compilation: 
 
 Go to ELKS root. Type: `. ./env.sh`
 
-Go to microwindows/src and type: make -f Makefile.elks
+Go to `microwindows/src` and type: `make -f Makefile.elks`
 
 Binaries from: `bin/nano-X` will be automatically copied to `/root/elks/elkscmd/rootfs_template/bin`. This means that once you build a new ELKS image the Nano-X binaries will be in /bin.
 
