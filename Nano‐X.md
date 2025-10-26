@@ -25,5 +25,5 @@ $ make -f Makefile.elks clean
 
 Any client application checks to see if the Nano-X server is running, by checking the existence of the shared named socket at /tmp/nxsock. If it doesn't exist, then it fork/execs bin/nano-x to start the server, then connects to it via the named socket. After the nano-X server is running, then subsequent applications do the same check but don't start the server because they see it is already running, and just connect to it to start sending graphics commands.
 
-A desktop app exists called `nxstart`. It creates a graphical desktop with a window manager and a menu that allows you to start other Nano-X applications. You need to have a serial COM mouse available in either real hardware or an emulator.
+A desktop app exists called `nxstart`. It creates a graphical desktop with a window manager and a menu that allows you to start other Nano-X applications. You need to have a serial COM mouse on `/dev/ttyS0` (default port unless MOUSE_PORT= environ variable is set) in either real hardware or an emulator.
 
