@@ -225,7 +225,7 @@ Two shells are available on ELKS. The standard shell `sh` is used when logging i
 
 ### Serial-Connectivity
 
-ELKS supports up to 4 serial ports, /dev/ttyS0 thru /dev/ttyS3 (COM1 - COM4) for use as logins, outbound terminal emulation to other systems, network connections (`slip/cslip`, see the [Networking](#Networking) section below) and mouse connections for the Nano-X graphical window system. 
+ELKS supports up to 4 serial ports, /dev/ttyS0 thru /dev/ttyS3 (COM1 - COM4) for use as logins, outbound terminal emulation to other systems, network connections (`slip/cslip`, see the [Networking](#Networking) section below) and mouse connections for the [Nano-X](https://github.com/ghaerr/elks/wiki/Nano%E2%80%90X) graphical window system. 
 
 Hardware flow Control is not supported. Serial speed up to 115200 is possible if the hardware can handle it. Speeds 38400 and 57600 have been found to work on vintage 286 and 386 based systems.
 
@@ -262,7 +262,7 @@ To use the mouse with QEMU for ELKS, uncomment the following line in qemu.sh:
 
     SERIAL="-chardev msmouse,id=chardev1 -device isa-serial,chardev=chardev1,id=serial1"
 
-The host mouse will be setup as a serial mouse connected to /dev/ttyS0, which is the default for running the Nano-X graphical demos, such as `nxlandmine`, `nxdemo` or `nxclock`.
+The host mouse will be setup as a serial mouse connected to /dev/ttyS0, which is the default for running the [Nano-X](https://github.com/ghaerr/elks/wiki/Nano%E2%80%90X) graphical demos, such as `nxlandmine`, `nxdemo` or `nxclock`.
 
 ### Networking
 
