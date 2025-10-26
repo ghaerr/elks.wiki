@@ -9,6 +9,12 @@ Go to `microwindows/src` and type: `make -f Makefile.elks`
 
 Binaries from: `bin/nano-X` will be automatically copied to `/root/elks/elkscmd/rootfs_template/bin`. This means that once you build a new ELKS image the Nano-X binaries will be in ELKS' /bin.
 
+If there is a problem, perform clean:
+```
+$ make clean
+$ make -f Makefile.elks clean
+```
+
 # Usage
 
 A desktop app exists called `nxstart`. It creates a graphical desktop a menu that allows you to start other Nano-X applications. You need to have a serial com mouse available in either real hardware or emulator.
