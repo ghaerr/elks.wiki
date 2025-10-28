@@ -29,4 +29,4 @@ A desktop app exists called `nxstart`. It creates a graphical desktop with a win
 
 # Notes
 
-* In some cases a smaller 8x8 pixels cursor instead of 16x16 using the `-DUSE_SMALL_CURSOR=1` option does improve the performance on old systems. Currently the small cursor is used on EGA and CGA.
+* In some cases a smaller [8x8 pixels cursor](https://github.com/ghaerr/microwindows/pull/141) instead of 16x16 using the `-DUSE_SMALL_CURSOR=1` option does improve the performance on old systems.
