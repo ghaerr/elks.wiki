@@ -122,12 +122,10 @@ If you are using the native [ELKS' 8086-toolchain](https://github.com/rafael2k/8
 ### 3. Using Basic
 Reference for Basic commands can be found in Basic's [README](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/README.md). 
 Currently two graphics platforms are supported:
-* CGA mode on IBM compatible PC (with one exception)
+* CGA mode on IBM compatible PC, [VGA and EGA](https://github.com/ghaerr/elks/pull/2440)
 * PC98 (Japanese PC-98 computers)
 
-As VGA supports CGA graphics, you will be able to draw on a VGA monitor on an IBM PC. There is currently one missing function - CIRCLE.
-
-Here are some sample codes to draw lines in CGA mode.  
+Here are some sample codes to draw lines:  
 * MODE 1 gets to the graphic mode and MODE 0 gets back to the text mode
 * COLOR can set the foreground color (0-3) in the first parameter 
 * the second parameter is reserved for the background color, but currently it is not supported
