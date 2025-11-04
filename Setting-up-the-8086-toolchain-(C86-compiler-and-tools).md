@@ -1,16 +1,11 @@
 This topic covers getting the [8086 toolchain](https://github.com/ghaerr/8086-toolchain) compiled on the host, and using it to cross-compile applications for ELKS.
 
-Some additional information is available here:
-* https://github.com/ghaerr/elks/pull/2201
-* https://github.com/ghaerr/elks/pull/2203
-* https://github.com/ghaerr/elks/wiki/Using-OpenWatcom-C-with-ELKS Watcom installation
-
 Compiling the toolchain, then cross-compiling an example, require some setup, as there are three compilers involved:
 - ia16-elf-gcc (GCC): used to compile ELKS and some ELKS applications. Setup with `. env.sh` in ELKS root.
 - Open Watcom (OWC): used to compile most of the 8086 toolchain. Setup with `. wcenv.sh` in ELKS libc.
 - 8086 Toolchain (C86): used to both cross-compile and natively compile ELKS apps. Setup with `. c86env.sh` in ELKS libc.
 
-First, the location of the OWC installation directory (WATCOM=) must be set by editing libc/wcenv.sh and the `add_path` depending on your OS.
+Here is how to set a [Watcom installation](https://github.com/ghaerr/elks/wiki/Using-OpenWatcom-C-with-ELK). Then, the location of the OWC installation directory (WATCOM=) must be set by editing libc/wcenv.sh and the `add_path` depending on your OS.
 Second, the location of the C86 repo (C86=) must be set by editing libc/c86env.sh.
 Then the following steps are used to build each piece in order:
 ```
@@ -56,4 +51,8 @@ $ git pull ...
 $ make clean
 $ make                # builds both host and elks C86
 $ cd examples; make   # builds examples
+
+Some additional information is available here:
+* https://github.com/ghaerr/elks/pull/2201
+* https://github.com/ghaerr/elks/pull/2203
 ```
