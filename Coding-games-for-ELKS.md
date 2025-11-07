@@ -122,8 +122,18 @@ If you are using the native [ELKS' 8086-toolchain](https://github.com/rafael2k/8
 ### 3. Using Basic
 Reference for Basic commands can be found in Basic's [README](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/README.md). 
 Currently two graphics platforms are supported:
-* CGA mode on IBM compatible PC, [VGA and EGA](https://github.com/ghaerr/elks/pull/2440)
+* IBM compatible PC, [VGA,EGA,CGA](https://github.com/ghaerr/elks/pull/2443)
 * PC98 (Japanese PC-98 computers)
+
+```
+MODE 0  # text mode
+MODE 1  # default graphics (EGA if EGAMODE in environment, otherwise VGA)
+MODE 2  # VGA 640x480 16 color
+MODE 3  # EGA 640x350 16 color
+MODE 4  # CGA 320x200 4 color
+MODE n  # BIOS mode number n (decimal). This mode doesn't support CLS and also positions 0,0 at top left
+```
+PC-98 BASIC only supports a single graphics resolution, which is the same using MODE n: 0=text, any n=graphics.
 
 Here are some sample codes to draw lines:  
 * MODE 1 gets to the graphic mode and MODE 0 gets back to the text mode
