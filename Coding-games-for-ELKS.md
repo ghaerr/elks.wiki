@@ -7,6 +7,7 @@ There is currently an optimized port of Doom 1 that runs on 8088. [Doom](https:/
 
 ## Supported graphics modes
 * VGA
+* EGA
 * CGA (potentially [Tandy's TGA as well](https://github.com/ghaerr/elks/issues/1994#issuecomment-2332152947))
 * PC98 (Japanese PC-98 computers)
 
@@ -18,23 +19,33 @@ For the CGA you need to also recompile the x-nano apps with the CGA driver enabl
 * A [C toolchain](https://github.com/ghaerr/8086-toolchain) that can run under ELKS and produces ELKS binaries. In some respects it is your best option as it allows you to compile and execute directly inside ELKS.
 * Lua 5.1 and 5.5
 
-## Several text (ASCII art) based games are available for ELKS
+## Some graphical utilities and games in are available for ELKS EGA and VGA:
+* [paint](https://github.com/ghaerr/elks/tree/master/elkscmd/gui)
+* [doom](https://github.com/FrenkelS/elksdoom)
+
+## Several text (ASCII or ANSI 3.64 tty) based games or utilities are available for ELKS
 * [ELKSmoria](https://github.com/tyama501/ELKSmoria) port of Moria 1983
-* [ELKSAdvent](https://github.com/ghaerr/elks/tree/master/elkscmd/advent/advent.c) port of [Advent](https://en.wikipedia.org/wiki/Colossal_Cave_Adventure) 
-* [ttytetris](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttytetris.c)
+* [advent](https://github.com/ghaerr/elks/tree/master/elkscmd/advent/advent.c) port of [Adventure](https://en.wikipedia.org/wiki/Colossal_Cave_Adventure) 
+* [tetris](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/tetris.c)
 * [ttypong](https://github.com/ghaerr/elks/tree/master/elkscmd/tui/ttypong.c)
-* [Ascii Invaders](https://github.com/ghaerr/elks/blob/master/elkscmd/tui/invaders.c)
+* [invaders](https://github.com/ghaerr/elks/blob/master/elkscmd/tui/invaders.c)
+* [matrix](https://github.com/ghaerr/elks/blob/master/elkscmd/tui/matrix.c)
+* [sl](https://github.com/ghaerr/elks/blob/master/elkscmd/tui/sl.c)
+* [ttyclock](https://github.com/ghaerr/elks/blob/master/elkscmd/tui/ttyclock.c)
 
 ## There are 4 ways you can program graphical games for ELKS
 
-### 1. Using x-nano
-There are several VGA demos based on [X-nano](https://github.com/ghaerr/microwindows) shipped with ELKS. There are at least two games available:
+### 1. Using Nano-X
+There are several graphical games and utilities built using Nano-X from the [Microwindows Project](https://github.com/ghaerr/microwindows). These include:
   * nxtetris
-  * landmine
+  * nxmine
+  * nxworld
+  * nxclock
+  * nxcalc
 
-More code samples are available in: /elkscmd/nano-X/demos
+Nano-X normally runs on VGA at 640x480 resolution, but will work on EGA 640x350 if EGAMODE=1 is set in the environment. 
 
-If the nxlandmine is compiled with the CGA driver enabled (VGA disabled), you need to execute `export MONOMODE` (sets the MONOMODE environment variable). For nxtetris, unsetting this variable gets better graphics.  
+CGA 320x200 support is available by recompiling the Nano-X applications with CGA_DRIVER=y set in microwindows/src/Makefile.elks. If running nxmine, execute `export MONOMODE=1` to display using two colors for a better look. For nxtetris on CGA, unsetting this variable gets better graphics (320x200 with four colors).  
 
 ### 2. Using direct access to the VGA memory
 This method used by [Doom](https://github.com/FrenkelS/elksdoom). The following code switches to VGA mode 0x13, draws two lines, waits 3 seconds and then it switches back to text mode. It can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. Start it with `./vgatest`. It uses the ia16-elf-gcc compiler used to compile the entire ELKS project. 
@@ -136,7 +147,7 @@ MODE n  # BIOS mode number n (decimal). This mode doesn't support CLS and also p
 PC-98 BASIC only supports a single graphics resolution, which is the same using MODE n: 0=text, any n=graphics.
 
 Here are some sample codes to draw lines:  
-* MODE 1 gets to the graphic mode and MODE 0 gets back to the text mode
+* MODE 1 changes the display to graphics mode and MODE 0 gets back to the text mode
 * COLOR can set the foreground color (0-3) in the first parameter 
 * the second parameter is reserved for the background color, but currently it is not supported
 
