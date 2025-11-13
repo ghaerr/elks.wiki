@@ -2,8 +2,7 @@
 * There is now a C toolchain running under ELKS: https://github.com/ghaerr/8086-toolchain 
 * There is a VGA graphics and mouse event library available for programming under ELKS. Check the Paint application in /elkscmd/gui that works with mouse.
 * There is also Lua for game programming! There is a rotating cube demo! 
-
-There is currently an optimized port of Doom 1 that runs on 8088. [Doom](https://github.com/FrenkelS/elksdoom) uses direct VGA programming as explained below. Playing the game requires some configuration explained [here](https://github.com/ghaerr/elks/wiki/Increase-available-memory). A bootable downloadable image ELKS + DOOM can be found [here](https://github.com/FrenkelS/elksdoom/issues/2#issuecomment-2331922934).
+* There is currently an optimized port of Doom 1 that runs on 8088. [Doom](https://github.com/FrenkelS/elksdoom) uses direct VGA programming as explained below. Playing the game requires some configuration explained [here](https://github.com/ghaerr/elks/wiki/Increase-available-memory). A bootable downloadable image ELKS + DOOM can be found [here](https://github.com/FrenkelS/elksdoom/issues/2#issuecomment-2331922934).
 
 ## Supported graphics modes
 * VGA
