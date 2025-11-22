@@ -27,6 +27,14 @@ Any client application checks to see if the Nano-X server is running, by checkin
 
 A desktop app exists called `nxstart`. It creates a graphical desktop with a window manager and a menu that allows you to start other Nano-X applications. You need to have a serial COM mouse on `/dev/ttyS0` (default port unless MOUSE_PORT= environ variable is set) in either real hardware or an emulator.
 
+# Troubleshooting
+
+If Nano-x does not start:
+
+* use export `MOUSE_PORT=none` to disable the mouse temporally
+* by default target display is VGA. If you see a black screen, it might mean that you are writing at A000H, but there is no video memory at this address on your computer. Other display drivers do exist.
+* You do not have unix sockets enabled in ELKS' kernel
+
 # Notes
 
 * The size of the cursor and its implementation do affect overall performance as discussed [here](https://github.com/ghaerr/microwindows/pull/141).
