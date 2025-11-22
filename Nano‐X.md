@@ -4,6 +4,10 @@ The Nano-X screen driver is built for VGA or EGA cards. If "EGAMODE=1" is set in
 
 Nano-X can be built to use CGA, which was done with some experimentation for IBM PC using a special driver. There is no CGA support for IBM PC using the standard build. The PC98 version of Nano-X uses a driver specific for PC98 and runs in 640x400 resolution. More info on CGA is [available here](https://github.com/ghaerr/elks/discussions/1939#discussioncomment-10235745). And as Tandy graphics is an extension of CGA it could work on Tandy as well.
 
+# Mouse
+
+You need to have a serial COM mouse on `/dev/ttyS0` (default port unless MOUSE_PORT= environ variable is set) in either real hardware or an emulator. If you configure COM1 in your emulator then this corresponds to `export MOUSE_PORT=/dev/ttyS0` in ELKS.
+
 # Compilation
 Clone: `https://github.com/ghaerr/microwindows`
 
@@ -25,7 +29,7 @@ $ make -f Makefile.elks clean
 
 Any client application checks to see if the Nano-X server is running, by checking the existence of the shared named socket at /tmp/nxsock. If it doesn't exist, then it fork/execs bin/nano-x to start the server, then connects to it via the named socket. After the nano-X server is running, then subsequent applications do the same check but don't start the server because they see it is already running, and just connect to it to start sending graphics commands.
 
-A desktop app exists called `nxstart`. It creates a graphical desktop with a window manager and a menu that allows you to start other Nano-X applications. You need to have a serial COM mouse on `/dev/ttyS0` (default port unless MOUSE_PORT= environ variable is set) in either real hardware or an emulator.
+A desktop app exists called `nxstart`. It creates a graphical desktop with a window manager and a menu that allows you to start other Nano-X applications.
 
 # Troubleshooting
 
