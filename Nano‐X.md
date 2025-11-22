@@ -31,6 +31,8 @@ Any client application checks to see if the Nano-X server is running, by checkin
 
 A desktop app exists called `nxstart`. It creates a graphical desktop with a window manager and a menu that allows you to start other Nano-X applications.
 
+Use CTRL+A to exit.
+
 # Troubleshooting
 Error messages are sometimes hidden - they are printed, but Nano-X switches quickly to graphics mode and hides them. Incorrect mouse port is usually the main problem.
 
