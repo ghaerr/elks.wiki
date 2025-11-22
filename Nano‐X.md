@@ -6,7 +6,7 @@ Nano-X can be built to use CGA, which was done with some experimentation for IBM
 
 # Mouse
 
-You need to have a serial COM mouse on ttyS0 on real hardware, but ttyS1 on QEMU or when QEMU=1 is set in the environment. Nano-x does not start if mouse is not detected. Basically this means that if you use an emulator than the mouse port might not be correct for you. If the mouse port is incorrect then you might get a silent exit where the error message is hidden. If you configure COM1 in your emulator then this corresponds to `export MOUSE_PORT=/dev/ttyS0` in ELKS. You can also set the MOUSE_PORT in /bootopts file. Check Troubleshooting below.
+You need to have a serial COM mouse on ttyS0 on real hardware, but ttyS1 on QEMU or when QEMU=1 is set in the environment. Nano-x does not start if mouse is not detected. Basically this means that if you use an emulator than the mouse port might not be correct for you. If the mouse port is incorrect then you might get a silent exit where the error message is hidden. If you configure COM1 in your emulator then this corresponds to `export MOUSE_PORT=/dev/ttyS0` in ELKS. You can also set the MOUSE_PORT in /bootopts file. Check [https://github.com/ghaerr/elks/wiki/Nano%E2%80%90X#troubleshooting](Troubleshooting) below.
 
 # Compilation
 Clone: `https://github.com/ghaerr/microwindows`
