@@ -6,7 +6,7 @@ Nano-X can be built to use CGA, which was done with some experimentation for IBM
 
 # Mouse
 
-You need to have a serial COM mouse on `/dev/ttyS0` (default port unless MOUSE_PORT= environ variable is set) in either real hardware or an emulator. If you configure COM1 in your emulator then this corresponds to `export MOUSE_PORT=/dev/ttyS0` in ELKS.
+You need to have a serial COM mouse on `/dev/ttyS0` (default port unless MOUSE_PORT= environ variable is set) in either real hardware or an emulator. If you configure COM1 in your emulator then this corresponds to `export MOUSE_PORT=/dev/ttyS0` in ELKS. You can also set the MOUSE_PORT in /bootopts file.
 
 # Compilation
 Clone: `https://github.com/ghaerr/microwindows`
