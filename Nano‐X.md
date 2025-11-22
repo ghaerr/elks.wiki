@@ -6,7 +6,7 @@ Nano-X can be built to use CGA, which was done with some experimentation for IBM
 
 # Mouse
 
-You need to have a serial COM mouse on `/dev/ttyS0` (default port unless MOUSE_PORT= environ variable is set) in either real hardware or an emulator. If you configure COM1 in your emulator then this corresponds to `export MOUSE_PORT=/dev/ttyS0` in ELKS. You can also set the MOUSE_PORT in /bootopts file.
+You need to have a serial COM mouse on ttyS0 on real hardware, but ttyS1 on QEMU or when QEMU=1 is set in the environment. Basically this means that if you use an emulator than the mouse port might not be correct for you. If the mouse port is incorrect than you might get a silent exit where the error message is hidden. If you configure COM1 in your emulator then this corresponds to `export MOUSE_PORT=/dev/ttyS0` in ELKS. You can also set the MOUSE_PORT in /bootopts file.
 
 # Compilation
 Clone: `https://github.com/ghaerr/microwindows`
@@ -32,14 +32,17 @@ Any client application checks to see if the Nano-X server is running, by checkin
 A desktop app exists called `nxstart`. It creates a graphical desktop with a window manager and a menu that allows you to start other Nano-X applications.
 
 # Troubleshooting
+Error messages are sometimes hidden - they are printed, but Nano-X switches quickly to graphics mode and hides them.
 
 If Nano-x does not start:
 
 * use `export MOUSE_PORT=none` to disable the mouse temporally and only test if Nano-X can access video memory, change video modes, etc.
-* set mouse port to where your mouse is  - `export MOUSE_PORT=/dev/ttyS0` 
+* try both `export MOUSE_PORT=/dev/ttyS0` and `export MOUSE_PORT=/dev/ttyS1`
 * by default target display is VGA. If you see a black screen, it might mean that you are writing at A000H, but there is no video memory at this address on your computer. Other display drivers do exist.
 * You do not have unix sockets enabled in ELKS' kernel
 * remove the `/tmp/nxsock` if you get "Cannot connect to Nano-X". It indicates that the nano-x is already running and it does not need to be started again (which might be false in you case).
+
+It is possible that your mouse port is incorrect and you get a silent exit which will also leave the /tmp/nxsock. Once you select the correct mouse port than the left /tmp/nxsock will still prevent you from starting - meaning that you need to fix both problems. 
 
 # Notes
 
