@@ -498,12 +498,6 @@ Here's a useful list of block device names, useful for mounting, or using the ro
 /dev/ssd       SSD (ram or flash) disk
 ```
 
-### Graphics
-
-You can program for ELKS: https://github.com/ghaerr/elks/wiki/Coding-games-for-ELKS
-
-And you have the graphical environment for ELKS: https://github.com/ghaerr/elks/wiki/Nano%E2%80%90X
-
 ### Useful-Commands-and-Directories
 
 The following programs are useful for getting the most out of ELKS:
