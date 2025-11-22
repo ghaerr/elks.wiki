@@ -35,7 +35,7 @@ A desktop app exists called `nxstart`. It creates a graphical desktop with a win
 
 If Nano-x does not start:
 
-* use `export MOUSE_PORT=none` to disable the mouse temporally
+* use `export MOUSE_PORT=none` to disable the mouse temporally and only test if Nano-X can access video memory, change video modes, etc. 
 * by default target display is VGA. If you see a black screen, it might mean that you are writing at A000H, but there is no video memory at this address on your computer. Other display drivers do exist.
 * You do not have unix sockets enabled in ELKS' kernel
 * remove the `/tmp/nxsock` if you get "Cannot connect to Nano-X". It indicates that the nano-x is already running and it does not need to be started again (which might be false in you case).
