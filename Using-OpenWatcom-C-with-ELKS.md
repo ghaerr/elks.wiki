@@ -74,9 +74,9 @@ cd {ELKS top-level directory}
 
 Now you can proceed with compilation using OWC. As explained in https://github.com/ghaerr/elks/pull/2260 all four compilation models for the ELKS OpenWatcom C libraries are built and named libc/libc{c,s,m,l}.lib. So you need to specify to which libc you will want to link to later when developing your program with OWC.
 ```
-cd $TOPDIR            # ELKS top-level directory
+cd $TOPDIR                    # ELKS top-level directory
 cd libc
-make -f watcom.mk     # creates elks/libc/libc.lib, used by ewlink
+make -f watcom.mk MODEL=l     # creates elks/libc/libcl.lib, used by ewlink
 ```
 ## Building an example program using OpenWatcom
 ELKS provides two scripts to more easily compile and link programs with OpenWatcom C. These are **`ewcc`** and **`ewlink`** - simple scripts to compile a single .c file for each file in a project, and then link them into a final executable. The executable format created is technically an OS/2 v1.x 16-bit binary; ELKS has the ability to natively load and execute these binaries. For the time being, the extension of OS/2-formatted binaries is ".os2".
@@ -88,7 +88,7 @@ For a tested example, the following will build ELKS **`basic`** from scratch usi
 . ./wcenv.sh
 cd $TOPDIR/libc
 make -f watcom.mk clean
-make -f watcom.mk            # produces $TOPDIR/libc/libc.lib, required for ewlink
+make -f watcom.mk MODEL=l           # produces $TOPDIR/libc/libcl.lib, required for ewlink
 cd $TOPDIR/elkscmd/basic
 ewcc basic.c
 ewcc host.c
