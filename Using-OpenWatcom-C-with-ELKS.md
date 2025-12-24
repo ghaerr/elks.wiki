@@ -72,7 +72,7 @@ cd {ELKS top-level directory}
 . ./env.sh    # sets TOPDIR and adds $TOPDIR/elks/tools/bin to path
 ```
 
-Now you can proceed with compilation using OWC. As explained in https://github.com/ghaerr/elks/pull/2260 all four compilation models for the ELKS OpenWatcom C libraries are built and named libc/libc{c,s,m,l}.lib. So you need to specify to which libc you will want to link to later.
+Now you can proceed with compilation using OWC. As explained in https://github.com/ghaerr/elks/pull/2260 all four compilation models for the ELKS OpenWatcom C libraries are built and named libc/libc{c,s,m,l}.lib. So you need to specify to which libc you will want to link to later when developing your program with OWC.
 ```
 cd $TOPDIR            # ELKS top-level directory
 cd libc
