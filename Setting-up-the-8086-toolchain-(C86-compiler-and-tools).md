@@ -56,3 +56,14 @@ Some additional information is available here:
 * https://github.com/ghaerr/elks/pull/2201
 * https://github.com/ghaerr/elks/pull/2203
 ```
+
+Once you are on ELKS you can compile natively
+```
+cd /usr/src #the location of the toolchain
+make # or /usr/bin/make -f Makefile all
+```
+This will compile all the sources in /usr/src and generate binaries in /usr/src/.
+If you want to compile only chess for example:
+```
+make chess
+```
