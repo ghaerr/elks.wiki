@@ -5,8 +5,7 @@ The Nano-X screen driver is built for VGA or EGA cards. If "EGAMODE=1" is set in
 Nano-X can be built to use CGA, which was done with some experimentation for IBM PC using a special driver. There is no CGA support for IBM PC using the standard build. The PC98 version of Nano-X uses a driver specific for PC98 and runs in 640x400 resolution. More info on CGA is [available here](https://github.com/ghaerr/elks/discussions/1939#discussioncomment-10235745). And as Tandy graphics is an extension of CGA it could work on Tandy as well.
 
 # Mouse
-
-You need to have a serial COM mouse on ttyS0 on real hardware, but ttyS1 on QEMU or when QEMU=1 is set in the environment. Nano-x does not start if mouse is not detected. Basically this means that if you use an emulator than the mouse port might not be correct for you. If the mouse port is incorrect then you might get a silent exit where the error message is hidden. If you configure COM1 in your emulator then this corresponds to `export MOUSE_PORT=/dev/ttyS0` in ELKS. You can also set the MOUSE_PORT in /bootopts file. Check [Troubleshooting](https://github.com/ghaerr/elks/wiki/Nano%E2%80%90X#troubleshooting) below.
+You can use both COM mouse and PS2 mouse. PS2 mouse is set with `export MOUSE_TYPE=ps2`. For COM mouse you need to have the serial COM mouse on ttyS0 on real hardware, but ttyS1 on QEMU or when QEMU=1 is set in the environment. Nano-x does not start if mouse is not detected. Basically this means that if you use an emulator than the mouse port might not be correct for you. If the mouse port is incorrect then you might get a silent exit where the error message is hidden. If you configure COM1 in your emulator then this corresponds to `export MOUSE_PORT=/dev/ttyS0` in ELKS. You can also set the MOUSE_PORT in /bootopts file. Check [Troubleshooting](https://github.com/ghaerr/elks/wiki/Nano%E2%80%90X#troubleshooting) below.
 
 # Compilation
 Clone: `https://github.com/ghaerr/microwindows`
@@ -39,7 +38,7 @@ Error messages are sometimes hidden - they are printed, but Nano-X switches quic
 If Nano-x does not start:
 
 * use `export MOUSE_PORT=none` to disable the mouse temporally and only test if Nano-X can access video memory, change video modes, etc.
-* try BOTH `export MOUSE_PORT=/dev/ttyS0` and `export MOUSE_PORT=/dev/ttyS1`
+* try BOTH `export MOUSE_PORT=/dev/ttyS0` and `export MOUSE_PORT=/dev/ttyS1` for COM mouse
 * there is a `mouse` program in ELKS. It also checks for MOUSE_PORT variable. Start it, move the mouse. Test both `export MOUSE_PORT=/dev/ttyS0` and `export MOUSE_PORT=/dev/ttyS1` with `mouse`.
 * remove the `/tmp/nxsock` if you get "Cannot connect to Nano-X". It indicates that the nano-x is already running and it does not need to be started again (which might be false in you case).
 * by default target display is VGA. If you see a black screen, it might mean that you are writing at A000H, but there is no video memory at this address on your computer. Other display drivers do exist.
