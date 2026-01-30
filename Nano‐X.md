@@ -28,7 +28,7 @@ $ make -f Makefile.elks clean
 
 Any client application checks to see if the Nano-X server is already running, by checking the existence of the shared named socket at /tmp/nxsock. If it doesn't exist, then it fork/execs bin/nano-x to start the server, then connects to it via the named socket. After the nano-X server is running, then subsequent applications do the same check but don't start the server because they see it is already running, and just connect to it to start sending graphics commands.
 
-A desktop app exists called `nxstart`. It creates a graphical desktop with a window manager and a menu that allows you to start other Nano-X applications.
+A graphical desktop environment for ELKS called [NXDSKTOP](https://github.com/toncho11/microwindows) can be started with `nxdsktop`. Another desktop app exists called `nxstart`. Both allow starting other Nano-X applications.
 
 Use CTRL+A to exit.
 
