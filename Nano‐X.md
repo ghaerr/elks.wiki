@@ -26,7 +26,7 @@ $ make -f Makefile.elks clean
 
 # Usage
 
-Any client application checks to see if the Nano-X server is already running, by checking the existence of the shared named socket at /tmp/nxsock. If it doesn't exist, then it fork/execs bin/nano-x to start the server, then connects to it via the named socket. After the nano-X server is running, then subsequent applications do the same check but don't start the server because they see it is already running, and just connect to it to start sending graphics commands.
+Any client application checks to see if the Nano-X server is already running, by checking the existence of the shared named socket at `/tmp/nxsock`. If it doesn't exist, then it fork/execs bin/nano-x to start the server, then connects to it via the named socket. After the nano-X server is running, then subsequent applications do the same check but don't start the server because they see it is already running, and just connect to it to start sending graphics commands.
 
 A graphical desktop environment for ELKS called [NXDSKTOP](https://github.com/toncho11/microwindows) can be started with `nxdsktop`. Another desktop app exists called `nxstart`. Both allow starting other Nano-X applications.
 
@@ -40,12 +40,11 @@ If Nano-x does not start:
 * use `export MOUSE_PORT=none` to disable the mouse temporally and only test if Nano-X can access video memory, change video modes, etc.
 * try BOTH `export MOUSE_PORT=/dev/ttyS0` and `export MOUSE_PORT=/dev/ttyS1` for COM mouse
 * there is a `mouse` program in ELKS. It also checks for MOUSE_PORT variable. Start it, move the mouse. Test both `export MOUSE_PORT=/dev/ttyS0` and `export MOUSE_PORT=/dev/ttyS1` with `mouse`.
-* remove the `/tmp/nxsock` if you get "Cannot connect to Nano-X". It indicates that the nano-x is already running and it does not need to be started again (which might be false in you case).
+* remove the `/tmp/nxsock` if you get "Cannot connect to Nano-X". It indicates that the nano-x is already running and it does not need to be started again (which might be false in you case). Use `rm /tmp/nxsock`.
 * by default target display is VGA. If you see a black screen, it might mean that you are writing at A000H, but there is no video memory at this address on your computer. Other display drivers do exist.
 * You do not have unix sockets enabled in ELKS' kernel
 
-
-It is possible that your mouse port is incorrect and you get a silent exit which will also leave the /tmp/nxsock the first time you try. Once you select the correct mouse port then the left /tmp/nxsock will still prevent you from starting - meaning that you need to fix both problems. 
+It is possible that your mouse port is incorrect and you get a silent exit which will also leave the `/tmp/nxsock` the first time you try. Once you select the correct mouse port then the left `/tmp/nxsock` will still prevent you from starting - meaning that you need to fix both problems. 
 
 # Notes
 
