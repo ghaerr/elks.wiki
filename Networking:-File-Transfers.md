@@ -39,7 +39,8 @@ Transferring text or uuencoded binary files from ELKS via serial is usually easy
 
 Mechanisms to make serial transfers binary and fully reliable - X/Y/Z-modem etc. - are forthcoming.
 
-E-Kermit has been ported. See [README](https://github.com/ghaerr/elks/blob/master/elkscmd/ekermit/README.md)
+E-Kermit has been ported. See [README](https://github.com/ghaerr/elks/blob/master/elkscmd/ekermit/README.md)  
+More information on https://github.com/ghaerr/elks/discussions/2495
 
 ### ELKS networking
 As mentioned above, ELKS now supports several different ISA-based Ethernet interfaces and a solid TCP/IP implementation in the `ktcp` user space process. Application level `telnet`, `ftp` and `http` protocols are supported. The quality and diversity of this support is improving constantly. Until recently, the `urlget` program was the key to move files into ELKS. Now, the availability of `ftp` (client and server) opens `ELKS` to the world so to speak. The `ftp` user application and the `ftpd` server deamon implement most basic `ftp` commands, enabling the use of visual file managers like FileZilla with ELKS.
