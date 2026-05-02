@@ -37,6 +37,7 @@ If Nano-x does not start:
 
 * use `export MOUSE_PORT=none` to disable the mouse temporally and only test if Nano-X can access video memory, change video modes, etc.
 * try BOTH `export MOUSE_PORT=/dev/ttyS0` and `export MOUSE_PORT=/dev/ttyS1` for COM mouse
+* try export `MOUSE_TYPE=ps2` if your emulator suuports PS2 mouse, [copy86](https://copy.sh/v86) does
 * there is a `mouse` program in ELKS. It also checks for MOUSE_PORT variable. Start it, move the mouse. Test both `export MOUSE_PORT=/dev/ttyS0` and `export MOUSE_PORT=/dev/ttyS1` with `mouse`.
 * remove the `/tmp/nxsock` if you get "Cannot connect to Nano-X". It indicates that the nano-x is already running and it does not need to be started again (which might be false in you case). Use `rm /tmp/nxsock`.
 * by default target display is VGA. If you see a black screen, it might mean that you are writing at A000H, but there is no video memory at this address on your computer. Other display drivers do exist.
