@@ -66,8 +66,6 @@ echo PATH set to $PATH
   - If you are building OpenWatcom from sources, then the OpenWatcom build is located in the rel subdirectory, set **`WATCOM=<OpenWatcom source location path>/rel`**.
 - Next set the **`PATH`** for your host system by uncommenting the appropriate line in this file. For example, on 64 bit Linux you need only the line `#add_path "$WATCOM/binl64"  # for Linux-64 (Intel CPU)` to be uncommented.
 
-run `/elks/libc/wcenv.sh`
-
 ### Building the C Library using OpenWatcom
 
 Make sure that the ELKS tools directory is in your path, as the next step requires the ELKS `TOPDIR` environment variable to be set. If you haven't already setup ELKS. This can be done by:
@@ -80,6 +78,7 @@ Now you can proceed with compilation using OWC. As explained in https://github.c
 ```
 cd $TOPDIR                    # ELKS top-level directory
 cd libc
+. ./wcenv.sh
 make -f watcom.mk MODEL=l     # creates elks/libc/libcl.lib, used by ewlink
 ```
 ## Building an example program using OpenWatcom
