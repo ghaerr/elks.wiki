@@ -36,7 +36,7 @@ Before you build ELKS C library, you need to configure OpenWatcom depending on y
 
 ### Configure for OpenWatcom
 
-The WATCOM and PATH variables must be set correctly in the **`libc/wcenv.sh`** file. 
+The WATCOM and PATH variables must be set correctly in the **`/elks/libc/wcenv.sh`** file. 
 ```
 #!/usr/bin/env bash
 #
