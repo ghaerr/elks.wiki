@@ -62,7 +62,7 @@ add_path "$WATCOM/bino64"   # for macOS    (Intel CPU)
 echo PATH set to $PATH
 ```
 - set **`WATCOM`** variable to the correct path
-  - If you use the OpenWatcom installer or binary snapshot, set **`WATCOM=<installation location path>`**.
+  - If you use the OpenWatcom installer or binary snapshot, set **`WATCOM=<installation location path>`**. On Linux your default install path is `/usr/bin/watcom`.
   - If you are building OpenWatcom from sources, then the OpenWatcom build is located in the rel subdirectory, set **`WATCOM=<OpenWatcom source location path>/rel`**.
 - Next set the **`PATH`** for your host system by uncommenting the appropriate line in this file. For example, on 64 bit Linux you need only the line `#add_path "$WATCOM/binl64"  # for Linux-64 (Intel CPU)` to be uncommented.
 
