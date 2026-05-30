@@ -1,8 +1,9 @@
 ELKS supports using the OpenWatcom C toolchain for creating and executing programs in small, medium, compact and large models. When compact or large models are built, ELKS supports the loading of multiple code and data segments, with a current adjustable default limit of five segments, allowing programs of 320k+ size to run.
 
 In order to build programs using Watcom C you need to:
-* first either install OpenWatcom C v2 or binary snapshot, both you can download from https://github.com/open-watcom/open-watcom-v2/releases.
-Another possibility is to clone the repo from https://github.com/open-watcom/open-watcom-v2 and build OpenWatcom from this repo.
+* you can either install OpenWatcom C v2 binary snapshot from https://github.com/open-watcom/open-watcom-v2/releases.
+  * look for [Current-build] and verify that it has 17 assets, where one of them will be [open-watcom-2_0-c-linux-x64]
+* or build it from source by either downloading a source snapshot or cloning the OWC repo from https://github.com/open-watcom/open-watcom-v2 and build OpenWatcom
 * build an OpenWatcom version of the ELKS C library
 
 If you have already installed OpenWatcom or use prebuild OpenWatcom installer or binary snapshot then you can skip next sections about OpenWatcom build.
