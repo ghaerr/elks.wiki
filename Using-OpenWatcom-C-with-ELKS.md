@@ -3,6 +3,7 @@ ELKS supports using the OpenWatcom C toolchain for creating and executing progra
 In order to build programs using Watcom C you need to:
 * you can either install OpenWatcom C v2 binary snapshot from https://github.com/open-watcom/open-watcom-v2/releases.
   * look for [Current-build] and verify that it has 17 assets, where one of them will be [open-watcom-2_0-c-linux-x64]
+  * default install folder is `/usr/bin/watcom`
 * or build it from source by either downloading a source snapshot or cloning the OWC repo from https://github.com/open-watcom/open-watcom-v2 and build OpenWatcom
 * build an OpenWatcom version of the ELKS C library
 
