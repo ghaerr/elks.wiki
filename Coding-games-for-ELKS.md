@@ -10,7 +10,7 @@
 * CGA (potentially [Tandy's TGA as well](https://github.com/ghaerr/elks/issues/1994#issuecomment-2332152947))
 * PC98 (Japanese PC-98 computers)
 
-For the CGA you need to also recompile the x-nano apps with the CGA driver enabled (instead of the default VGA). This is done by unsetting the CONFIG_HW_VGA in your .config. CGA mode means that the IBM 5153 monitor should be supported when used with [suitable CGA card](https://github.com/ghaerr/elks/discussions/1940#discussioncomment-10423727).
+For the CGA you need to also recompile the Nano-x apps with the CGA driver enabled (instead of the default VGA). This is done by unsetting the CONFIG_HW_VGA in your .config. CGA mode means that the IBM 5153 monitor should be supported when used with [suitable CGA card](https://github.com/ghaerr/elks/discussions/1940#discussioncomment-10423727).
 
 ## Supported compilers
 * ia16-gcc - only small and (experimental) medium model
@@ -175,6 +175,7 @@ Lua has been ported to ELKS in https://github.com/rafael2k/lua/. Additional VGA 
 
 <img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/c5013f16-cf97-412a-a72b-256a83c3550e" />
 
+To switch from VGA to Nano-x you need to set these variables` USE_NANOX_BACKEND=1`, `NANOX_DIR=/root/microwindows/src` and recompile. Currently Nano-x support in Lua works best with Lua 5.1.
 
 ## Discussion
 More on programming games for ELKS is here: https://github.com/ghaerr/elks/issues/871
