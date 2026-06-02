@@ -16,7 +16,7 @@ For the CGA you need to also recompile the x-nano apps with the CGA driver enabl
 * ia16-gcc - only small and (experimental) medium model
 * Open Watcom - all memory models (compiles [Doom](https://github.com/FrenkelS/elksdoom))
 * A [C toolchain](https://github.com/ghaerr/8086-toolchain) that can run under ELKS and produces ELKS binaries. In some respects it is your best option as it allows you to compile and execute directly inside ELKS.
-* Lua 5.1 and 5.5
+* Lua 5.1 and 5.5 with initial support for VGA and Nano-X graphics. 
 
 ## Some graphical utilities and games in are available for ELKS EGA and VGA:
 * [paint](https://github.com/ghaerr/elks/tree/master/elkscmd/gui)
