@@ -4,6 +4,7 @@
 * There is also Lua for game programming! There is a rotating cube demo! 
 * There is currently an optimized port of Doom 1 for ELKS that runs on 8088. [Doom](https://github.com/FrenkelS/elksdoom) uses direct VGA programming as explained below. Playing the game requires some configuration explained [here](https://github.com/ghaerr/elks/wiki/Increase-available-memory). A bootable downloadable image ELKS + DOOM can be found [here](https://github.com/FrenkelS/elksdoom/issues/2#issuecomment-2331922934).
 * Lua supports now both VGA and Nano-x graphics.
+* A second compiler that can run ELSK is called DCC is available: https://github.com/ghaerr/dcc
 
 ## Supported graphics modes
 * VGA
@@ -17,7 +18,8 @@ For the CGA you need to also recompile the Nano-x apps with the CGA driver enabl
 * ia16-gcc - only small and (experimental) medium model
 * Open Watcom - all memory models (compiles [Doom](https://github.com/FrenkelS/elksdoom))
 * A [C toolchain](https://github.com/ghaerr/8086-toolchain) that can run under ELKS and produces ELKS binaries. In some respects it is your best option as it allows you to compile and execute directly inside ELKS.
-* Lua 5.1 and 5.5 with initial support for VGA and Nano-X graphics. 
+* Lua 5.1 and 5.5 with initial support for VGA and Nano-X graphics.
+* DeSmet C for ELKS https://github.com/ghaerr/dcc
 
 ## Some graphical utilities and games in are available for ELKS EGA and VGA:
 * [paint](https://github.com/ghaerr/elks/tree/master/elkscmd/gui)
