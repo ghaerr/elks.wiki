@@ -279,13 +279,26 @@ The defaults are set in the header file `elks/include/arch/ports.h`, for example
 #define WD_RAM          0xCE00   /* RAM base address */
 ```
 
-If you make changes, recompile and use the new kernel. However, configuring the network interfaces via `/bootopts` is strongly recommended and much simpler. Use `ne0=irq,base,,flags`, `wd0=irq,base,ram,flags` or `3c0=irq,base,,flags` to set the correct values. The IRQ is a decimal number, the port address and shared memory address are hexadecimal and must be preceded by '0x'. Flags are optional, their value varying between the interfaces, refer til the man-pages (as in `man ne0`) for details. 0x80 is common and means 'use verbose boot messages'. 
+If you make changes, recompile and use the new kernel. However, configuring the network interfaces via `/bootopts` is strongly recommended and much simpler. Use `ne0=irq,base,,flags`, `wd0=irq,base,ram,flags` or `3c0=irq,base,,flags` to set the correct values. The IRQ is a decimal number, the port address and shared memory address are hexadecimal and must be preceded by '0x'. Flags are optional, their value varying between the interfaces, refer to the man-pages (as in `man ne` or `man wd` or `man 3c`) for details. 0x80 is common and means 'use verbose boot messages'. 
 
-Make sure the changes don't cause the size of the `bootopts` file to exceed 511 bytes. Also keep an eye on the boot messages while booting the system, to verify that the card is found and configured correctly.
+Make sure the changes don't cause the size of the `bootopts` file to exceed 1023 bytes. Also keep an eye on the boot messages while booting the system, to verify that the card is found and configured correctly.
 
 For the `ne0` and `wd0` cards, the configuration values you use must match those set in the card, either via soft-configuration (set via a software configuration tool) or via jumpers. The 3Com `3c0` (EL3/3C509) card uses the values you provide regardless of the setting on/in the card.
 
-The `ne0` and `wd0` drivers will recognize an 8bit vs a 16bit card and configure the card and internal driver settings correspondingly. If you use a 16bit card in an 8bit bus, you need to tell the driver about it. Do that by setting the low bit of the 'flags' field in `/bootopts`. E.g. `0x81` for forced 8bit and verbose messages.
+The `ne0` and `wd0` drivers will recognize an 8bit vs a 16bit card and configure the card and internal driver settings correspondingly. If you use a 16bit card in an 8bit bus, you need to tell the driver about it. Do that by setting bit 0x10 of the 'flags' field in `/bootopts`. E.g. `0x90` for forced 8bit and verbose messages.
+
+Following is a complete list of NIC /bootopts flag options:
+```
+#define ETHF_DEF_BUF    0x00    /* Use default (i.e. max) NIC buffer */
+#define ETHF_8K_BUF     0x01    /* Force  8K NIC (default on SMC/WD memory mapped NICs) */
+#define ETHF_16K_BUF    0x02    /* Force 16k NIC buffer */
+#define ETHF_32K_BUF    0x03    /* Force 32k NIC buffer */
+#define ETHF_4K_BUF     0x04    /* Force  4k NIC buffer */
+#define ETHF_BUF_MASK   0x07    /* mask for all buffer sizes */
+#define ETHF_8BIT_BUS   0x10    /* Force  8 bit bus */
+#define ETHF_16BIT_BUS  0x20    /* Force 16 bit bus */
+#define ETHF_VERBOSE    0x80    /* turn on verbose console error messages */
+```
 
 All network cards will report overruns and/or lost packets under heavy load. This is unavoidable and rarely a problem except for performance. The the verbose flag is set, some cards will add more details to the error messages.
 
