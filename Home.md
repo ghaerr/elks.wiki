@@ -129,40 +129,75 @@ Here's an example of the distribution /bootopts file, with everything commented 
 ##      
 #console=ttyS0 root=fd0 net=ne0 3 # condensed
 #TZ=MDT7            # timezone
-#QEMU=1             # to use ftp/ftpd in qemu
 #init=/bin/init 3   # multiuser serial
 #init=/bin/sh       # singleuser shell
 #LOCALIP=10.0.2.16
 #HOSTNAME=elks16
 #comirq=,,10,7      # IRQ-settings for COM1-4
-#ne0=9,0x300,,0x80
+#ne0=12,0x300,,0x80 # 16-bit NE2K network card
+#ne0=12,0x300,,0x90 # 8-bit NE2K network card
 #wd0=3,0x280,0xD000,0x80
-#3c0=9,0x330,,0x80
+#3c0=11,0x330,,0x80
 #bufs=2500          # number of kernel buffers (XMS max 2500, EXT max 256)
 #umb=0xC000:0x800,0xD000:0x1000
+#hma=kernel
+#xms=on
+#xms=int15
+#xmsbuf=0
+#disable=hda,cfa,df0,fd0
+#disable=cfa
+#disable=hda
+#xtide=3 # 0=ATA, 1=XTIDEv1, 2=XTIDEv2 (high speed), 3=XTCF
+#xtide=1    # for PCem
+#disable=hda
+#root=cfa1
+#root=hda1 ro
+#root=df0
+#enable=df0
+#disable=fd0
+#task=16 buf=64 cache=8 file=64 inode=96 heap=44000 # std
+#task=6 buf=8 cache=4 file=20 inode=24 heap=15000 # min
 #sync=30            # seconds per auto-sync
+#3  # multiuser serial
+#n  # no rc.sys
 #console=ttyS0,19200 # serial console
 #console=tty2       # alt2 console
 #root=hda1          # hd partition 1
 #ro                 # read-only root
+#net=ne0
 #net=slip
+#kstack
+#istack
+#strace
+#FTRACE=1
+#debug=1
+#console=ttyS0,19200 3
+#MOUSE_PORT=/dev/ttyS1
+#DEBUG_PORT=none
 ```
-For validation, the /bootopts file must start with ## and file size less than 512 bytes.
+For validation, the /bootopts file must start with ## and file size less than 1024 bytes.
 \# = comment, options are space separated, multiple lines ok.
 Devices can be specified by /dev/ prefix or without.
 Non-reserved options without '=' inside them are treated as arguments to /bin/init or init=, and options with '=' are passed as environment variables to the init (or other init=) process.
 
+To boot the system in minimal memory (e.g. 256k RAM), or use minimal memory to allow large programs to execute, such as Doom, the number of tasks, buffers and files, etc can be set to small values, and the system started in single user mode, using:
+```
+task=6 buf=8 cache=4 file=20 inode=24 heap=15000 # minimum system configuration
+init=/bin/sh # run /bin/sh instead of /bin/init at boot
+```
+
 Here are more examples, hopefully self-explanatory:
 ```
-init=/bin/init 3 or just 3
+init=/bin/init 3 or just 3 # startup in multiuser serial run level 3
+init=/bin/init n or just n # skip running /etc/rc.sys on startup
 init=/bin/sh HOME=/ TERM=ansi
 console=ttyS0, console=/dev/tty2, etc
 console=ttyS0,38400
 console=tty1
 root=fd1, root=/dev/fd1, root=hda[1-4], hdb[1-4], hdc[1-4]
-net=eth, net=slip, net=cslip  starts predefined network configurations
+net=eth, net=slip, net=cslip  # starts predefined network configurations
 ro, rw
-comirq=,7            sets non-standard IRQ (7) on COM2
+comirq=,7            # sets non-standard IRQ (7) on COM2
 ```
 
 To use, edit the file elkscmd/rootfs_template/bootopts and run "make" to create another image, or edit /bootopts when running ELKS and reboot. More about runtime configuration options for network interface cards below. Also check out the manual pages for the interface(s) of interest: `man ne` to see the ne1k/ne2k manual page if you have manual pages installed (2.88M floppy image or disk images only). Or you can use the `eman` command from the source tree on your development hos: `eman wd` for example.
