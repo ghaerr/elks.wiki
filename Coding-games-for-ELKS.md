@@ -52,7 +52,7 @@ CGA 320x200 support is available by recompiling the Nano-X applications with CGA
 ### 2. Using direct access to the VGA memory
 This method used by [Doom](https://github.com/FrenkelS/elksdoom). The following code switches to VGA mode 0x13, draws two lines, waits 3 seconds and then it switches back to text mode. It can be compiled with `../cross/bin/ia16-elf-gcc ./vgatest.c -o vgatest -melks-libc -mcmodel=small`. Start it with `./vgatest`. It uses the ia16-elf-gcc compiler used to compile the entire ELKS project. 
 
-```
+```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -128,9 +128,9 @@ int main()
   return 0;
 }
 ```
-You can adapt code from [David Brackeen's VGA tutorial](http://www.brackeen.com/vga/shapes.html) and draw whatever you need on the screen. 
+You can adapt code from [David Brackeen's VGA tutorial](https://web.archive.org/web/20260203132612/http://www.brackeen.com/vga/shapes.html) and draw whatever you need on the screen. 
 
-If you are using the native [ELKS' 8086-toolchain](https://github.com/rafael2k/8086-toolchain) then the code must be re-written as described here: https://github.com/ghaerr/elks/issues/2184#issuecomment-2599414853
+If you are using the native [ELKS' 8086-toolchain](https://github.com/rafael2k/8086-toolchain) then the code must be re-written as described [here](https://github.com/ghaerr/elks/issues/2184#issuecomment-2599414853).
 
 ### 3. Using Basic
 Reference for Basic commands can be found in Basic's [README](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/README.md). 
@@ -138,7 +138,7 @@ Currently two graphics platforms are supported:
 * IBM compatible PC, [VGA,EGA,CGA](https://github.com/ghaerr/elks/pull/2443)
 * PC98 (Japanese PC-98 computers)
 
-```
+```basic
 MODE 0  # text mode
 MODE 1  # default graphics (EGA if EGAMODE in environment, otherwise VGA)
 MODE 2  # VGA 640x480 16 color
@@ -149,11 +149,11 @@ MODE n  # BIOS mode number n (decimal). This mode doesn't support CLS and also p
 PC-98 BASIC only supports a single graphics resolution, which is the same using MODE n: 0=text, any n=graphics.
 
 Here are some sample codes to draw lines:  
-* MODE 1 changes the display to graphics mode and MODE 0 gets back to the text mode
-* COLOR can set the foreground color (0-3) in the first parameter 
+* `MODE 1` changes the display to graphics mode and `MODE 0` gets back to the text mode
+* `COLOR` can set the foreground color (0-3) in the first parameter 
 * the second parameter is reserved for the background color, but currently it is not supported
 
-```
+```basic
 10 MODE 1
 20 COLOR 1,0
 30 PLOT 100,50
@@ -174,12 +174,12 @@ Here are some sample codes to draw lines:
 You can also have a look at examples such as [snakecga.bas](https://github.com/ghaerr/elks/blob/master/elkscmd/basic/snakecga.bas).
 
 ### 4. Using Lua
-Lua has been ported to ELKS in https://github.com/rafael2k/lua/. Additional VGA graphics functions have been added to Lua ELKS such as plot_pixel() and plot_line(). Check the drawcube.lua script that displays a rotating 3D cube. You can also compile Lua 5.1 with Nano-X support instead of VGA and run the same drawcube.lua under Nano-X:
+Lua has been ported to ELKS in https://github.com/rafael2k/lua/. Additional VGA graphics functions have been added to Lua ELKS such as `plot_pixel()` and `plot_line()`. Check the `drawcube.lua` script that displays a rotating 3D cube. You can also compile Lua 5.1 with Nano-X support instead of VGA and run the same `drawcube.lua` under Nano-X:
 
 <img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/c5013f16-cf97-412a-a72b-256a83c3550e" />
 
-To switch from VGA to Nano-x you need to set these variables` USE_NANOX_BACKEND=1`, `NANOX_DIR=/root/microwindows/src` and recompile. Currently Nano-x support in Lua works best with Lua 5.1.
+To switch from VGA to Nano-x you need to set these variables` USE_NANOX_BACKEND=1`, `NANOX_DIR=/root/microwindows/src` and recompile. Currently Nano-X support in Lua works best with Lua 5.1.
 
 ## Discussion
-More on programming games for ELKS is here: https://github.com/ghaerr/elks/issues/871
+More on programming games for ELKS is [here](https://github.com/ghaerr/elks/issues/871).
 
