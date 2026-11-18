@@ -426,6 +426,60 @@ $ telnet localhost
 $ telnet elks15
 ```
 
+#### Setting the time from the network
+
+Many older 8088 systems have no real-time clock, so ELKS boots with the wrong date and time. If networking is running and the system can reach the internet, the clock can be set at startup from a simple HTTP time server using the `curl` and `date` commands. A commented out line for this is provided in the `custom_poststart_network()` function in `/etc/net.cfg`, which is run by `net start` once networking is up:
+```
+# custom code executed after network startup
+custom_poststart_network()
+{
+        # network time
+        #date -s `curl http://ntp.samwarr.dev/America/Chicago`
+        #echo "Network started"
+}
+```
+To enable it, uncomment the `date` line and replace `America/Chicago` with your own time zone name from the [tz database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), e.g. `Europe/Berlin` or `UTC`. The server returns the current local time for that zone, already adjusted for daylight saving time, in the format `date -s` expects. The same commands can be run from the command line at any time:
+```
+# curl http://ntp.samwarr.dev/Europe/Berlin               [show current time in Berlin]
+2026-11-18T19:39:31
+# date -s `curl http://ntp.samwarr.dev/Europe/Berlin`     [set the system time, must be root]
+```
+When using network time, make sure `TZ=` is not set in `/bootopts` or `/etc/profile`. `date -s` treats the time given as local time, so the system clock then simply runs on local time, as DOS does, and `date`, `ls -l` and FAT filesystem timestamps all show the correct local time.
+
+Note: The time is set only when networking starts. ELKS does not adjust the clock when daylight saving time begins or ends, so a system left running across the change will be an hour off until it is rebooted or `date -s` is run again.
+
+#### Running your own network time server with Cloudflare
+
+The time server above is a small Cloudflare Worker, which anyone can run for free on Cloudflare's free plan. To set up your own:
+
+1. Log in to the Cloudflare dashboard, go to `Workers & Pages` and create a new Worker.
+2. Select `Edit code`, replace the default code with the script below, and select `Deploy`.
+3. Optionally, attach a custom domain to the Worker under its `Settings`.
+4. Replace `ntp.samwarr.dev` in `/etc/net.cfg` with your Worker's address.
+```
+export default {
+  fetch(req) {
+    const zone = decodeURIComponent(new URL(req.url).pathname.slice(1)) || "UTC";
+    const headers = { "content-type": "text/plain", "cache-control": "no-store" };
+    let now;
+    try {
+      // sv-SE formats as "2026-11-18 19:39:31"
+      now = new Date().toLocaleString("sv-SE", { timeZone: zone }).replace(" ", "T");
+    } catch {
+      return new Response("unknown time zone\n", { status: 400, headers });
+    }
+    return new Response(now + "\n", { headers });
+  },
+};
+```
+ELKS `curl` does not support HTTPS, so the server must answer on plain `http://`. If you use a custom domain, turn off `Always Use HTTPS` for it in the Cloudflare dashboard (`SSL/TLS` > `Edge Certificates`), otherwise requests will be redirected and `curl` will fail. To check the server from Linux or macOS:
+
+```
+$ curl -i http://ntp.example.com/UTC                       [should show "200 OK", not "301"]
+```
+Any other web server can be used instead, as long as it returns the local time as a single line in the form `YYYY-MM-DDTHH:MM:SS`.
+
+
 #### More networking
 
 Check out the **Networking: File transfers** wiki for more information about ELKS and networking, file transfers in particular.
