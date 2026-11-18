@@ -29,6 +29,8 @@ If something is missing you'd like to know about, please let us know.
     - [ktcp options](#ktcp-options)
     - [Netstat / Arp](#netstat-and-arp)
     - [Networking with QEMU](#networking-with-qemu)
+    - [Setting the time from the network](#setting-the-time-from-the-network)
+    - [Running your own network time server with Cloudflare](#running-your-own-network-time-server-with-cloudflare)
 8. [Processes and Memory](#Processes-and-Memory)
    - [ps](#ps)
    - [meminfo](#meminfo)
